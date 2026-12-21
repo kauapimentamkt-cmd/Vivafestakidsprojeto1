@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Painel Viva Festa Kids</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f6fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Viva Painel">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="i192.png">
+<link rel="apple-touch-icon" href="i180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#0b0c0f;--soft:#5d6470;--line:#e2e7ee;--bg:#f3f6fa;--card:#fff;--ok:#1f7a4d;--bad:#b3261e;--sky:#dcebfa;--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;font:400 16px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100dvh;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+
+/* entrar */
+.login{min-height:100dvh;display:grid;align-content:center;padding:32px 20px calc(32px + var(--safe))}
+.login .box{max-width:400px;width:100%;margin:0 auto}
+.login img{width:72px;height:72px;border-radius:50%;display:block;margin-bottom:20px}
+.login h1{font-size:28px}
+.login p.sub{color:var(--soft);margin:6px 0 26px}
+.f{display:grid;gap:6px;margin-bottom:14px;font-size:14px;color:var(--soft)}
+.f input,.f textarea{width:100%;border:1px solid #cfd8e3;background:#fff;border-radius:14px;padding:13px 14px;font-size:16px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+.f textarea{resize:vertical;min-height:84px;line-height:1.45}
+.f input:focus,.f textarea:focus{border-color:#7aa6d6;box-shadow:0 0 0 3px #7aa6d633}
+.f small{color:var(--soft);font-size:13px}
+.b{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:14px;border:0;background:var(--ink);color:#fff;font-weight:500;cursor:pointer;width:100%;text-decoration:none;transition:transform .15s,opacity .15s}
+.b:active{transform:scale(.98)}.b:disabled{opacity:.5}
+.b.ghost{background:transparent;color:var(--ink);border:1px solid #cfd8e3}
+.b.small{min-height:40px;width:auto;padding:0 14px;font-size:14px;border-radius:12px}
+.link{background:none;border:0;padding:10px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:15px}
+.links{display:flex;justify-content:space-between;margin-top:10px}
+.note{border-radius:14px;padding:12px 14px;font-size:15px;margin-bottom:16px;background:#fff;border:1px solid var(--line)}
+.note.bad{background:#fdeceb;border-color:#f3c7c3;color:#7d1c15}
+.note.ok{background:#e7f5ec;border-color:#bfe3cc;color:#14512f}
+
+/* app */
+header.top{position:sticky;top:0;z-index:10;background:#f3f6faeb;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid #0000;transition:border-color .2s}
+header.top.sc{border-color:var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+header.top img{width:36px;height:36px;border-radius:50%}
+header.top b{font-weight:600;font-size:17px;flex:1;letter-spacing:-.02em}
+header.top a,header.top button{font-size:14px}
+main{padding:18px 0 calc(170px + var(--safe))}
+.tit{margin:6px 0 4px;font-size:26px}
+.lead{color:var(--soft);margin:0 0 20px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.card h2{font-size:17px;margin-bottom:14px}
+.card .f:last-child{margin-bottom:0}
+
+.item{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}
+.ph{position:relative;width:96px;aspect-ratio:.8;border-radius:48px 48px 12px 12px;overflow:hidden;background:var(--sky)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph label{position:absolute;inset:auto 6px 6px;min-height:30px;border-radius:10px;background:#0b0c0fcc;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px)}
+.ph input{position:absolute;width:1px;height:1px;opacity:0}
+.ph.load::after{content:"Enviando…";position:absolute;inset:0;display:grid;place-items:center;background:#ffffffcc;font-size:13px}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ic{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer}
+.ic:disabled{opacity:.35}
+.ic.del{color:var(--bad);margin-left:auto}
+.num{font-size:13px;color:var(--soft);margin-bottom:8px}
+.pos{display:flex;gap:6px;flex-wrap:wrap}.pos button{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:34px;padding:0 10px;font-size:13px;cursor:pointer}.pos button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* barra de publicar e abas */
+.pub{position:fixed;left:0;right:0;bottom:calc(64px + var(--safe));z-index:11;padding:0 12px 10px;pointer-events:none}
+.pub .wrap{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 18px 40px -18px #0b0c0f99;pointer-events:auto;transform:translateY(130%);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.pub.on .wrap{transform:none;opacity:1}
+.pub span{flex:1;font-size:14px;line-height:1.3}
+.pub .b{width:auto;background:#fff;color:var(--ink);min-height:42px;border-radius:12px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:12;background:#ffffffef;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:var(--safe)}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr);height:64px;padding:0 6px}
+nav.tabs button{border:0;background:none;display:grid;justify-items:center;align-content:center;gap:3px;font-size:12px;color:var(--soft);cursor:pointer}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button[aria-current=page]{color:var(--ink);font-weight:500}
+
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-140%);z-index:30;background:var(--ink);color:#fff;padding:11px 16px;border-radius:14px;font-size:14px;transition:transform .3s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{transform:translate(-50%,0)}.toast.bad{background:var(--bad)}
+.inst{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
+.inst img{width:44px;height:44px;border-radius:12px;border:1px solid var(--line)}
+.inst p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.meta{font-size:13px;color:var(--soft);text-align:center;margin:20px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ENTRAR -->
+<section class="login" id="vLogin" hidden>
+ <div class="box">
+  <img src="../img/logo.webp" alt="">
+  <h1 id="lgT">Painel do site</h1>
+  <p class="sub" id="lgS">Entre para alterar textos, fotos e contatos do site da Viva Festa Kids.</p>
+  <div class="note" id="lgMsg" hidden></div>
+  <form id="fLogin">
+   <label class="f">E-mail<input id="em" type="email" autocomplete="username" inputmode="email" required></label>
+   <label class="f" id="pwBox">Senha<input id="pw" type="password" autocomplete="current-password" minlength="6" required></label>
+   <button class="b" id="lgBtn">Entrar</button>
+  </form>
+  <div class="links"><button class="link" id="toCad" type="button">Criar meu acesso</button><button class="link" id="toEsq" type="button">Esqueci a senha</button></div>
+ </div>
+</section>
+
+<!-- NOVA SENHA -->
+<section class="login" id="vNova" hidden>
+ <div class="box">
+  <img src="../img/logo.webp" alt="">
+  <h1>Nova senha</h1>
+  <p class="sub">Escolha a senha que vai usar para entrar no painel.</p>
+  <div class="note" id="nvMsg" hidden></div>
+  <form id="fNova"><label class="f">Nova senha<input id="pw2" type="password" autocomplete="new-password" minlength="6" required><small>Pelo menos 6 caracteres.</small></label><button class="b">Salvar senha</button></form>
+ </div>
+</section>
+
+<!-- APP -->
+<div id="vApp" hidden>
+ <header class="top" id="hd"><div class="wrap"><img src="../img/logo.webp" alt=""><b>Viva Festa Kids</b><a class="b ghost small" href="../" target="_blank" rel="noopener">Ver site</a><button class="b ghost small" id="sair" type="button">Sair</button></div></header>
+ <main><div class="wrap" id="tela"></div></main>
+ <div class="pub" id="pub"><div class="wrap"><span id="pubT">Você tem alterações que ainda não estão no site.</span><button class="b small" id="pubB" type="button">Publicar</button></div></div>
+ <nav class="tabs" aria-label="Seções"><div class="wrap">
+  <button data-t="textos" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Textos</button>
+  <button data-t="turmas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.3-.2 4.1 1.3 4.7 4.3"/></svg>Turmas</button>
+  <button data-t="locais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>Locais</button>
+  <button data-t="contatos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/></svg>Contatos</button>
+ </div></nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="supabase.js"></script>
+<script>
+const SB='https://fddlbdfsfoozknmmiibc.supabase.co',KEY='sb_publishable_NMZN9O-5h5ZGnJDb_J7WMA_VzzPX0RL',BUCKET='vfk';
+const sb=supabase.createClient(SB,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'vfk-painel'}});
+const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const AQUI=location.origin+location.pathname;
+const src=p=>!p?'':/^https?:/.test(p)?p:'../'+p;
+let D=null,salvo='',aba='textos',modo='entrar',recup=false;
+
+function toast(t,mal){const e=$('toast');e.textContent=t;e.classList.toggle('bad',!!mal);e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
+function msg(id,t,tipo){const e=$(id);if(!t){e.hidden=true;return}e.textContent=t;e.className='note '+(tipo||'');e.hidden=false}
+function ver(v){['vLogin','vNova','vApp'].forEach(x=>$(x).hidden=x!==v)}
+const traduz=e=>{const m=(e?.message||'').toLowerCase();
+ if(m.includes('invalid login'))return'E-mail ou senha incorretos.';
+ if(m.includes('email not confirmed'))return'Falta confirmar o e-mail. Abra o link que chegou na sua caixa de entrada.';
+ if(m.includes('already registered'))return'Este e-mail já tem acesso. Use "Entrar" ou "Esqueci a senha".';
+ if(m.includes('rate limit')||m.includes('security purposes'))return'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.';
+ if(m.includes('password should'))return'A senha precisa ter pelo menos 6 caracteres.';
+ if(m.includes('failed to fetch'))return'Sem conexão com a internet.';
+ return e?.message||'Algo deu errado. Tente de novo.'};
+
+/* ---------- entrar, criar acesso, esqueci a senha ---------- */
+function telaLogin(m){modo=m;msg('lgMsg');
+ $('pwBox').hidden=m==='esqueci';$('pw').required=m!=='esqueci';
+ $('pw').autocomplete=m==='criar'?'new-password':'current-password';
+ $('lgT').textContent={entrar:'Painel do site',criar:'Criar meu acesso',esqueci:'Esqueci a senha'}[m];
+ $('lgS').textContent={entrar:'Entre para alterar textos, fotos e contatos do site da Viva Festa Kids.',criar:'Use o e-mail que foi liberado para o painel e crie a sua senha.',esqueci:'Digite seu e-mail. Vamos mandar um link para você criar uma senha nova.'}[m];
+ $('lgBtn').textContent={entrar:'Entrar',criar:'Criar acesso',esqueci:'Enviar link'}[m];
+ $('toCad').textContent=m==='entrar'?'Criar meu acesso':'Voltar para entrar';$('toEsq').hidden=m==='esqueci';ver('vLogin')}
+$('toCad').onclick=()=>telaLogin(modo==='entrar'?'criar':'entrar');
+$('toEsq').onclick=()=>telaLogin('esqueci');
+$('fLogin').onsubmit=async e=>{e.preventDefault();const em=$('em').value.trim().toLowerCase(),pw=$('pw').value,b=$('lgBtn');b.disabled=true;msg('lgMsg');
+ try{
+  if(modo==='entrar'){const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error}
+  else if(modo==='criar'){const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:AQUI}});if(error)throw error;
+   if(!data.session){msg('lgMsg','Pronto. Enviamos um e-mail de confirmação. Abra o link e depois volte aqui para entrar.','ok');telaLoginKeep()}}
+  else{const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:AQUI});if(error)throw error;msg('lgMsg','Se este e-mail tiver acesso, o link chega em instantes. Confira também o spam.','ok')}
+ }catch(err){msg('lgMsg',traduz(err),'bad')}finally{b.disabled=false}};
+function telaLoginKeep(){modo='entrar';$('lgT').textContent='Painel do site';$('lgBtn').textContent='Entrar';$('toCad').textContent='Criar meu acesso';$('toEsq').hidden=false}
+$('fNova').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.updateUser({password:$('pw2').value});
+ if(error)return msg('nvMsg',traduz(error),'bad');recup=false;history.replaceState(null,'',AQUI);toast('Senha salva.');abrir()};
+$('sair').onclick=async()=>{if(sujo()&&!confirm('Você tem alterações não publicadas. Sair mesmo assim?'))return;await sb.auth.signOut();D=null;telaLogin('entrar')};
+
+/* ---------- carregar e publicar ---------- */
+async function abrir(){
+ const{data:{session}}=await sb.auth.getSession();if(!session)return telaLogin('entrar');
+ const{data:ok,error:e1}=await sb.rpc('vfk_is_admin');
+ if(e1||!ok){await sb.auth.signOut();telaLogin('entrar');return msg('lgMsg','Este e-mail ainda não tem permissão para o painel. Peça ao Kauã para liberar.','bad')}
+ const{data,error}=await sb.from('vfk_site').select('data,updated_at,updated_by').eq('id',1).single();
+ if(error){toast(traduz(error),true);return}
+ D=data.data;salvo=JSON.stringify(D);D._em=data.updated_at;D._por=data.updated_by;ver('vApp');desenha()}
+const limpo=()=>{const c=structuredClone(D);delete c._em;delete c._por;return c};
+const sujo=()=>D&&JSON.stringify(limpo())!==JSON.stringify(limpa(JSON.parse(salvo)));
+const limpa=o=>{delete o._em;delete o._por;return o};
+function marca(){$('pub').classList.toggle('on',sujo())}
+$('pubB').onclick=async()=>{const b=$('pubB');b.disabled=true;b.textContent='Publicando…';
+ const novo=limpo();
+ const{data,error}=await sb.from('vfk_site').update({data:novo}).eq('id',1).select('updated_at,updated_by');
+ b.disabled=false;b.textContent='Publicar';
+ if(error||!data?.length)return toast(error?traduz(error):'Sem permissão para publicar.',true);
+ salvo=JSON.stringify(novo);D._em=data[0].updated_at;D._por=data[0].updated_by;marca();toast('Publicado. Já está no site.');if(aba==='textos')desenha()};
+addEventListener('beforeunload',e=>{if(sujo()){e.preventDefault();e.returnValue=''}});
+
+/* ---------- fotos: reduz no celular antes de enviar ---------- */
+async function enviaFoto(file,pasta){
+ const img=await createImageBitmap(file).catch(()=>null);if(!img)throw new Error('Não consegui abrir essa foto. Tente outra.');
+ const M=1400,k=Math.min(1,M/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ let blob=await new Promise(r=>c.toBlob(r,'image/webp',.84));let ext='webp';
+ if(!blob||blob.type!=='image/webp'){blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));ext='jpg'}
+ const nome=`${pasta}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
+ const{error}=await sb.storage.from(BUCKET).upload(nome,blob,{contentType:blob.type,cacheControl:'31536000'});
+ if(error)throw error;return sb.storage.from(BUCKET).getPublicUrl(nome).data.publicUrl}
+async function trocaFoto(inp,obj,pasta){const f=inp.files[0];if(!f)return;const ph=inp.closest('.ph');ph.classList.add('load');
+ try{obj.img=await enviaFoto(f,pasta);ph.querySelector('img').src=obj.img;marca();toast('Foto trocada. Toque em Publicar para ir ao site.')}
+ catch(e){toast(traduz(e),true)}finally{ph.classList.remove('load');inp.value=''}}
+
+/* ---------- telas ---------- */
+const campo=(rot,cam,val,o={})=>`<label class="f">${rot}${o.area?`<textarea data-c="${cam}" rows="${o.rows||3}" maxlength="${o.max||400}">${esc(val)}</textarea>`:`<input data-c="${cam}" value="${esc(val)}" maxlength="${o.max||120}" ${o.tipo?`type="${o.tipo}" inputmode="${o.tipo==='tel'?'tel':'text'}"`:''}>`}${o.dica?`<small>${o.dica}</small>`:''}</label>`;
+const icone={up:'<path d="M12 18V6m-5 5 5-5 5 5"/>',down:'<path d="M12 6v12m-5-5 5 5 5-5"/>',del:'<path d="M5 7h14M10 7V5h4v2m-7 0 1 12h8l1-12"/>'};
+const ic=(a,i,t,dis)=>`<button class="ic ${a==='del'?'del':''}" data-a="${a}" data-i="${i}" aria-label="${t}" title="${t}" ${dis?'disabled':''}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icone[a]}</svg></button>`;
+const foto=(o,i,pasta,rot)=>`<div class="ph"><img src="${esc(src(o.img))}" alt=""><label>Trocar<input type="file" accept="image/*" data-foto="${pasta}" data-i="${i}" aria-label="Trocar foto de ${esc(rot)}"></label></div>`;
+const POS=[['50% 0%','Topo'],['50% 30%','Alto'],['50% 50%','Centro'],['50% 100%','Base']];
+
+function desenha(){const t=$('tela');document.querySelectorAll('nav.tabs button').forEach(x=>x.dataset.t===aba?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));D.hero??={};D.sobre??={};D.contato??={};D.contato.pessoas??=[];D.turmas??=[];D.onde??=[];
+ if(aba==='textos'){const dt=D._em?new Date(D._em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'';
+  t.innerHTML=`<h1 class="tit">Textos do site</h1><p class="lead">Mude o que quiser e toque em Publicar. O site atualiza na hora.</p>
+  <div class="card"><h2>Topo do site</h2>${campo('Título','hero.titulo',D.hero.titulo,{area:1,rows:2,max:70,dica:'Pule uma linha para quebrar o título em duas.'})}${campo('Frase abaixo do título','hero.sub',D.hero.sub,{area:1,rows:2,max:140})}</div>
+  <div class="card"><h2>Sobre</h2>${campo('Texto','sobre.texto',D.sobre.texto,{area:1,rows:4,max:260})}</div>
+  <div class="card"><h2>Rodapé</h2>${campo('Frase do rodapé','rodape',D.rodape,{max:60})}</div>
+  <div class="card inst" id="inst"><img src="i192.png" alt=""><div><b>Deixe o painel na tela do celular</b><p id="instT"></p></div></div>
+  ${dt?`<p class="meta">Última publicação: ${esc(dt)}${D._por?` por ${esc(D._por)}`:''}</p>`:''}`;instala()}
+ if(aba==='turmas'){t.innerHTML=`<h1 class="tit">Turmas</h1><p class="lead">Aparecem no carrossel e no convite do site. A primeira da lista é a que abre o carrossel.</p>
+  ${D.turmas.map((o,i)=>`<div class="card"><div class="num">Turma ${i+1} de ${D.turmas.length}</div><div class="item">${foto(o,i,'turmas',o.nome)}<div>${campo('Nome',`turmas.${i}.nome`,o.nome,{max:40})}${campo('Descrição',`turmas.${i}.desc`,o.desc,{area:1,rows:2,max:90})}</div></div>
+  <div class="acts">${ic('up',i,'Subir',i===0)}${ic('down',i,'Descer',i===D.turmas.length-1)}${ic('del',i,'Remover turma',D.turmas.length<=1)}</div></div>`).join('')}
+  <button class="b ghost" id="addT" type="button">Adicionar turma</button>`}
+ if(aba==='locais'){t.innerHTML=`<h1 class="tit">Onde atendemos</h1><p class="lead">Os tipos de evento que aparecem no site, com foto.</p>
+  ${D.onde.map((o,i)=>`<div class="card"><div class="item">${foto(o,i,'locais',o.titulo)}<div>${campo('Título',`onde.${i}.titulo`,o.titulo,{max:40})}${campo('Texto',`onde.${i}.texto`,o.texto,{area:1,rows:2,max:90})}</div></div>
+  <div class="f" style="margin-top:12px">Parte da foto que aparece<div class="pos">${POS.map(([v,n])=>`<button type="button" data-pos="${v}" data-i="${i}" aria-pressed="${(o.pos||'50% 50%')===v}">${n}</button>`).join('')}</div></div>
+  <div class="acts">${ic('up',i,'Subir',i===0)}${ic('down',i,'Descer',i===D.onde.length-1)}${ic('del',i,'Remover',D.onde.length<=1)}</div></div>`).join('')}
+  ${D.onde.length<6?'<button class="b ghost" id="addL" type="button">Adicionar tipo de evento</button>':''}`}
+ if(aba==='contatos'){const c=D.contato;t.innerHTML=`<h1 class="tit">Contatos</h1><p class="lead">Os botões de WhatsApp do site levam a esses números, com a mensagem do orçamento já pronta.</p>
+  ${c.pessoas.map((p,i)=>`<div class="card"><div class="num">WhatsApp ${i+1}</div>${campo('Nome',`contato.pessoas.${i}.nome`,p.nome,{max:40})}${campo('WhatsApp com DDD',`contato.pessoas.${i}.fone`,fone(p.fone),{tipo:'tel',max:20,dica:'Exemplo: (24) 99214-8745'})}
+  <div class="acts">${ic('up',i,'Subir',i===0)}${ic('down',i,'Descer',i===c.pessoas.length-1)}${ic('del',i,'Remover contato',c.pessoas.length<=1)}</div></div>`).join('')}
+  ${c.pessoas.length<3?'<button class="b ghost" id="addC" type="button" style="margin-bottom:14px">Adicionar WhatsApp</button>':''}
+  <div class="card"><h2>Outros</h2>${campo('Frase da área de contato','contato.sub',c.sub,{area:1,rows:2,max:120})}${campo('Instagram','contato.instagram','@'+String(c.instagram||'').replace(/^@/,''),{max:40,dica:'O link do Instagram no rodapé do site.'})}</div>`}
+ scrollTo(0,0);marca()}
+const fone=f=>{f=String(f||'').replace(/\D/g,'');if(f.length>11&&f.startsWith('55'))f=f.slice(2);return f.length>=10?`(${f.slice(0,2)}) ${f.slice(2,-4)}-${f.slice(-4)}`:f};
+const lista=()=>aba==='turmas'?D.turmas:aba==='locais'?D.onde:D.contato.pessoas;
+
+function setar(cam,v){const p=cam.split('.');let o=D;for(let i=0;i<p.length-1;i++)o=o[p[i]];
+ const k=p.at(-1);if(k==='fone')v=v.replace(/\D/g,'');if(k==='instagram')v=v.trim().replace(/^@/,'').replace(/.*instagram\.com\//,'').replace(/[/?].*$/,'');o[k]=v;marca()}
+$('tela').addEventListener('input',e=>{const c=e.target.dataset.c;if(c)setar(c,e.target.value)});
+$('tela').addEventListener('change',e=>{const f=e.target.dataset.foto;if(f)trocaFoto(e.target,lista()[+e.target.dataset.i],f)});
+$('tela').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const L=lista(),i=+b.dataset.i;
+ if(b.dataset.a==='up'&&i>0){[L[i-1],L[i]]=[L[i],L[i-1]];desenha()}
+ else if(b.dataset.a==='down'&&i<L.length-1){[L[i+1],L[i]]=[L[i],L[i+1]];desenha()}
+ else if(b.dataset.a==='del'){const n=L[i].nome||L[i].titulo||'este item';if(confirm(`Remover "${n}"? Só sai do site depois de publicar.`)){L.splice(i,1);desenha()}}
+ else if(b.dataset.pos){L[i].pos=b.dataset.pos;desenha()}
+ else if(b.id==='addT'){D.turmas.push({img:'img/azul.webp',nome:'Nova turma',desc:'Escreva uma frase curta sobre a turma.'});desenha();scrollTo(0,document.body.scrollHeight);toast('Turma criada. Troque a foto, o nome e a descrição.')}
+ else if(b.id==='addL'){D.onde.push({img:'img/g3.webp',pos:'50% 50%',titulo:'Novo tipo de evento',texto:'Escreva uma frase curta.'});desenha();scrollTo(0,document.body.scrollHeight)}
+ else if(b.id==='addC'){D.contato.pessoas.push({nome:'',fone:''});desenha();scrollTo(0,document.body.scrollHeight)}});
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{aba=b.dataset.t;desenha()});
+addEventListener('scroll',()=>$('hd').classList.toggle('sc',scrollY>4),{passive:true});
+
+/* ---------- instalar na tela do celular ---------- */
+let pedido=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e;instala()});
+function instala(){const c=$('inst');if(!c)return;const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ if(app){c.hidden=true;return}const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(pedido){$('instT').innerHTML='<button class="b small" id="instB" type="button" style="margin-top:8px">Instalar o painel</button>';$('instB').onclick=async()=>{pedido.prompt();await pedido.userChoice;pedido=null;instala()}}
+ else $('instT').textContent=ios?'No Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início".':'No Chrome, abra o menu ⋮ e toque em "Instalar app" ou "Adicionar à tela inicial".'}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ---------- início ---------- */
+sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){recup=true;ver('vNova')}});
+const hash=location.hash;
+if(/error_description=/.test(hash)){const p=new URLSearchParams(hash.slice(1));history.replaceState(null,'',AQUI);telaLogin('entrar');msg('lgMsg',/expired|invalid/i.test(p.get('error_description'))?'Esse link expirou. Peça um novo.':p.get('error_description'),'bad')}
+else setTimeout(()=>{if(recup)return;if(/type=signup/.test(hash)){history.replaceState(null,'',AQUI);toast('E-mail confirmado.')}abrir()},hash?400:0);
+</script>
+</body>
+</html>
