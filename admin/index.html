@@ -91,6 +91,62 @@ nav.tabs button[aria-current=page]{color:var(--ink);font-weight:500}
 .inst p{margin:2px 0 0;font-size:14px;color:var(--soft)}
 .meta{font-size:13px;color:var(--soft);text-align:center;margin:20px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* visão geral e agenda */
+nav.tabs .wrap{grid-template-columns:repeat(6,1fr);padding:0 2px}
+nav.tabs button{font-size:11px;position:relative;padding:0}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button i{position:absolute;top:7px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d4570b;color:#fff;font:600 11px/18px Inter,sans-serif;font-style:normal}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.kpi button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;display:grid;gap:2px}
+.kpi b{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
+.kpi span{font-size:13px;color:var(--soft);line-height:1.3}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.vz{color:var(--soft);font-size:15px;margin:0}
+.cnt{display:inline-block;min-width:24px;padding:0 7px;border-radius:12px;background:var(--bg);font-size:13px;font-weight:500;text-align:center;margin-left:4px;vertical-align:2px}
+.ev{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;border-left:4px solid #cfd8e3}
+.ev:last-of-type{margin-bottom:0}
+.ev.pe{border-left-color:#e08a1e}.ev.ok{border-left-color:var(--ok)}.ev.no{border-left-color:#aab3bf;opacity:.8}.ev.bl{border-left-color:var(--ink);background:#f7f8fa}
+.evh{display:flex;align-items:center;gap:10px;margin-bottom:4px}.evh b{flex:1;font-weight:600;font-size:16px}
+.st{font-size:12px;font-weight:500;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.st.pe{background:#fff1dc;color:#8a4b00}.st.ok{background:#e4f4ea;color:#14512f}.st.no{background:#eef0f3;color:#5d6470}.st.bl{background:var(--ink);color:#fff}
+.evm{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.evo{margin:8px 0 0;font-size:14px;background:var(--bg);border-radius:10px;padding:8px 10px;white-space:pre-wrap}
+.ev .acts{margin-top:12px}
+.cal{padding:14px}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.calh b{font-size:17px;font-weight:600}.calh .ic{font-size:22px;line-height:1}
+.calw,.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.calw span{font-size:12px;color:var(--soft);padding:4px 0}
+.calg button{position:relative;aspect-ratio:1;border:0;border-radius:12px;background:#fff;font-size:15px;cursor:pointer;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.calg button.ok{background:#e4f4ea;color:#14512f;font-weight:600}
+.calg button.bl{background:repeating-linear-gradient(135deg,#e7eaee 0 5px,#f5f6f8 5px 10px);color:#5d6470}
+.calg button.pa{color:#aab3bf}.calg button.pa.ok{color:#5f8f73}
+.calg button.hj{box-shadow:inset 0 0 0 1.5px #7aa6d6}
+.calg button.sel{background:var(--ink);color:#fff}
+.calg button i{position:absolute;bottom:5px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#e08a1e}
+.calg button em{position:absolute;top:2px;right:4px;font:600 10px Inter,sans-serif;font-style:normal;opacity:.8}
+.leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--soft)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.leg i.ok{background:#bfe3cc}.leg i.pe{background:#e08a1e;border-radius:50%}.leg i.bl{background:repeating-linear-gradient(135deg,#c9ced6 0 2px,#f0f2f5 2px 4px)}
+details.card summary{list-style:none;cursor:pointer}details.card summary::-webkit-details-marker{display:none}
+details.card summary h2{margin:0}details.card summary h2::after{content:" ›";color:var(--soft)}details[open].card summary h2{margin-bottom:14px}
+.vgh{background:linear-gradient(#8fc0ee,#cfe3f7);border-radius:16px;padding:18px 16px;text-align:center;color:#fff}
+.vgh b{display:block;font-size:20px;font-weight:500;letter-spacing:-.03em;line-height:1.2}.vgh p{margin:6px 0 0;font-size:13px;color:#fff;text-shadow:0 1px 8px #3f74ab88}
+.vgt{display:flex;gap:10px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.vgt figure{margin:0;flex:none;width:76px;text-align:center}
+.vgt img{width:76px;aspect-ratio:.8;object-fit:cover;border-radius:38px 38px 10px 10px;background:var(--sky)}
+.vgt figcaption{font-size:11px;color:var(--soft);margin-top:4px;line-height:1.25}
+.vgl{list-style:none;margin:10px 0 0;padding:0}.vgl li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.vgl span{color:var(--soft)}.vgl b{font-weight:500;text-align:right}
+.sh{position:fixed;inset:0;z-index:40;background:#0b0c0f66;display:flex;align-items:flex-end;justify-content:center}
+.sh .box{background:var(--bg);width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:16px 16px calc(24px + var(--safe));animation:sobe .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes sobe{from{transform:translateY(40px);opacity:.4}}
+.shh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.shh b{font-size:20px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button,.chips button{border:1px solid #cfd8e3;background:#fff;border-radius:12px;min-height:42px;padding:0 10px;font-size:14px;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.link.del{color:var(--bad);display:block;margin:10px auto 0}
+@media(min-width:600px){.kpi{grid-template-columns:repeat(4,1fr)}.sh{align-items:center}.sh .box{border-radius:24px}}
 </style>
 </head>
 <body>
@@ -128,7 +184,9 @@ nav.tabs button[aria-current=page]{color:var(--ink);font-weight:500}
  <main><div class="wrap" id="tela"></div></main>
  <div class="pub" id="pub"><div class="wrap"><span id="pubT">Você tem alterações que ainda não estão no site.</span><button class="b small" id="pubB" type="button">Publicar</button></div></div>
  <nav class="tabs" aria-label="Seções"><div class="wrap">
-  <button data-t="textos" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Textos</button>
+  <button data-t="inicio" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>Início</button>
+  <button data-t="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Agenda<i hidden></i></button>
+  <button data-t="textos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Textos</button>
   <button data-t="turmas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.3-.2 4.1 1.3 4.7 4.3"/></svg>Turmas</button>
   <button data-t="locais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>Locais</button>
   <button data-t="contatos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/></svg>Contatos</button>
@@ -138,12 +196,12 @@ nav.tabs button[aria-current=page]{color:var(--ink);font-weight:500}
 
 <script src="supabase.js"></script>
 <script>
-const SB='https://fddlbdfsfoozknmmiibc.supabase.co',KEY='sb_publishable_NMZN9O-5h5ZGnJDb_J7WMA_VzzPX0RL',BUCKET='vfk';
+const SB='https://oobymwilxmlnrfnytezl.supabase.co',KEY='sb_publishable_YFuCHZzuT1sNTTC-Ap-juw_Hw0vPkuK',BUCKET='vfk';
 const sb=supabase.createClient(SB,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'vfk-painel'}});
 const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const AQUI=location.origin+location.pathname;
-const src=p=>!p?'':/^https?:/.test(p)?p:'../'+p;
-let D=null,salvo='',aba='textos',modo='entrar',recup=false;
+const SITE='../';const src=p=>!p?'':/^https?:/.test(p)?p:'../'+p;
+let D=null,salvo='',aba='inicio',modo='entrar',recup=false;
 
 function toast(t,mal){const e=$('toast');e.textContent=t;e.classList.toggle('bad',!!mal);e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
 function msg(id,t,tipo){const e=$(id);if(!t){e.hidden=true;return}e.textContent=t;e.className='note '+(tipo||'');e.hidden=false}
@@ -186,7 +244,7 @@ async function abrir(){
  if(e1||!ok){await sb.auth.signOut();telaLogin('entrar');return msg('lgMsg','Este e-mail ainda não tem permissão para o painel. Peça ao Kauã para liberar.','bad')}
  const{data,error}=await sb.from('vfk_site').select('data,updated_at,updated_by').eq('id',1).single();
  if(error){toast(traduz(error),true);return}
- D=data.data;salvo=JSON.stringify(D);D._em=data.updated_at;D._por=data.updated_by;ver('vApp');desenha()}
+ D=data.data;salvo=JSON.stringify(D);D._em=data.updated_at;D._por=data.updated_by;ver('vApp');desenha();carregaAg()}
 const limpo=()=>{const c=structuredClone(D);delete c._em;delete c._por;return c};
 const sujo=()=>D&&JSON.stringify(limpo())!==JSON.stringify(limpa(JSON.parse(salvo)));
 const limpa=o=>{delete o._em;delete o._por;return o};
@@ -221,6 +279,7 @@ const foto=(o,i,pasta,rot)=>`<div class="ph"><img src="${esc(src(o.img))}" alt="
 const POS=[['50% 0%','Topo'],['50% 30%','Alto'],['50% 50%','Centro'],['50% 100%','Base']];
 
 function desenha(){const t=$('tela');document.querySelectorAll('nav.tabs button').forEach(x=>x.dataset.t===aba?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));D.hero??={};D.sobre??={};D.contato??={};D.contato.pessoas??=[];D.turmas??=[];D.onde??=[];
+ if(aba==='inicio')return telaInicio(t);if(aba==='agenda')return telaAgenda(t);
  if(aba==='textos'){const dt=D._em?new Date(D._em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'';
   t.innerHTML=`<h1 class="tit">Textos do site</h1><p class="lead">Mude o que quiser e toque em Publicar. O site atualiza na hora.</p>
   <div class="card"><h2>Topo do site</h2>${campo('Título','hero.titulo',D.hero.titulo,{area:1,rows:2,max:70,dica:'Pule uma linha para quebrar o título em duas.'})}${campo('Frase abaixo do título','hero.sub',D.hero.sub,{area:1,rows:2,max:140})}</div>
@@ -260,6 +319,151 @@ $('tela').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  else if(b.id==='addC'){D.contato.pessoas.push({nome:'',fone:''});desenha();scrollTo(0,document.body.scrollHeight)}});
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{aba=b.dataset.t;desenha()});
 addEventListener('scroll',()=>$('hd').classList.toggle('sc',scrollY>4),{passive:true});
+
+/* ---------- agenda e visão geral ---------- */
+const AGT='vfk_agenda';
+const API={
+ async lista(){const de=new Date();de.setDate(de.getDate()-120);
+  const{data,error}=await sb.from(AGT).select('*').gte('dia',iso(de)).order('dia').order('created_at');if(error)throw error;return data},
+ async cria(o){const{data,error}=await sb.from(AGT).insert(o).select().single();if(error)throw error;return data},
+ async muda(id,p){const{data,error}=await sb.from(AGT).update(p).eq('id',id).select().single();if(error)throw error;return data},
+ async apaga(id){const{error}=await sb.from(AGT).delete().eq('id',id);if(error)throw error}};
+let AG=null,agErro=null,mesV=null,diaSel=null;
+const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const hoje=()=>iso(new Date()),dt=s=>new Date(s+'T12:00:00');
+const fmtDia=(s,o)=>dt(s).toLocaleDateString('pt-BR',o||{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const ST={pendente:['Aguardando','pe'],confirmado:['Confirmado','ok'],recusado:['Recusado','no'],bloqueado:['Dia bloqueado','bl']};
+const prim=n=>String(n||'').trim().split(/\s+/)[0]||'';
+const so=n=>String(n||'').replace(/\D/g,'');
+const wa=(f,m)=>{const n=so(f);return n?`https://wa.me/${n.length<=11?'55'+n:n}?text=${encodeURIComponent(m)}`:''};
+const doDia=s=>(AG||[]).filter(e=>e.dia===s);
+const ordena=L=>L.sort((a,b)=>a.dia<b.dia?-1:a.dia>b.dia?1:String(a.horario||'').localeCompare(String(b.horario||'')));
+const pendentes=()=>ordena((AG||[]).filter(e=>e.status==='pendente'&&e.dia>=hoje()));
+const proximos=()=>ordena((AG||[]).filter(e=>e.status==='confirmado'&&e.dia>=hoje()));
+const ocupado=s=>doDia(s).some(e=>e.status==='confirmado'||e.status==='bloqueado');
+const bloq=s=>doDia(s).filter(e=>e.status==='bloqueado');
+
+async function carregaAg(silencio){try{AG=await API.lista();agErro=null}catch(e){AG=AG||[];agErro=e;if(!silencio)console.warn(e)}
+ if(aba==='inicio'||aba==='agenda')desenha();contaNav()}
+function contaNav(){const n=pendentes().length,b=document.querySelector('nav.tabs [data-t=agenda] i');if(b){b.textContent=n;b.hidden=!n}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&D)carregaAg(true)});
+
+function msgCliente(e){const d=fmtDia(e.dia,{weekday:'long',day:'numeric',month:'long'}),n=prim(e.nome);
+ if(e.status==='confirmado')return `Oi${n?', '+n:''}! Aqui é da Viva Festa Kids. A festa de ${d}${e.horario?' às '+e.horario:''} está confirmada. Qualquer coisa, é só chamar por aqui.`;
+ if(e.status==='recusado')return `Oi${n?', '+n:''}! Aqui é da Viva Festa Kids. Infelizmente não temos a turma disponível em ${d}. Quer ver outra data?`;
+ return `Oi${n?', '+n:''}! Aqui é da Viva Festa Kids. Recebemos seu pedido para ${d}${e.turmas?` com ${e.turmas}`:''}. Vamos confirmar os detalhes?`}
+
+function evCard(e){const[lab,cl]=ST[e.status]||ST.pendente,fone=so(e.whatsapp);
+ if(e.status==='bloqueado')return `<div class="ev bl"><div class="evh"><b>${esc(fmtDia(e.dia))}</b><span class="st bl">${lab}</span></div>${e.obs?`<p class="evo">${esc(e.obs)}</p>`:''}<div class="acts"><button class="b ghost small" data-ag="desbloq" data-id="${e.id}" type="button">Desbloquear</button></div></div>`;
+ const l1=[fmtDia(e.dia),e.horario,e.tipo,e.local].filter(Boolean).map(esc).join(' · ');
+ const cri=e.crianca?`${esc(e.crianca)}${e.idade?`, ${esc(e.idade)} ${+e.idade==1?'ano':'anos'}`:''}`:'';
+ const l2=[e.turmas&&esc(e.turmas),cri,e.duracao&&esc(e.duracao),e.convidados&&esc(e.convidados)+' convidados'].filter(Boolean).join(' · ');
+ return `<div class="ev ${cl}"><div class="evh"><b>${esc(e.nome||'Sem nome')}</b><span class="st ${cl}">${lab}</span></div>
+ <p class="evm">${l1}</p>${l2?`<p class="evm">${l2}</p>`:''}${e.valor?`<p class="evm">Valor: ${esc(e.valor)}</p>`:''}${e.obs?`<p class="evo">${esc(e.obs)}</p>`:''}
+ <div class="acts">${e.status==='pendente'?`<button class="b small" data-ag="conf" data-id="${e.id}" type="button">Confirmar</button><button class="b ghost small" data-ag="recusa" data-id="${e.id}" type="button">Recusar</button>`:''}
+ ${fone?`<a class="b ghost small" href="${wa(fone,msgCliente(e))}" target="_blank" rel="noopener">WhatsApp</a>`:''}<button class="b ghost small" data-ag="edit" data-id="${e.id}" type="button">Editar</button></div></div>`}
+
+function avisoAg(){return agErro?`<div class="note bad">A agenda ainda não está ligada ao banco de dados. Avise o Kauã.</div>`:''}
+
+function telaInicio(t){const P=pendentes(),X=proximos(),m=hoje().slice(0,7),noMes=(AG||[]).filter(e=>e.status==='confirmado'&&e.dia.slice(0,7)===m).length;
+ const prox=X[0],h=D.hero||{},pub=D._em?new Date(D._em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'';
+ const hr=new Date().getHours(),oi=hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite';
+ t.innerHTML=`<h1 class="tit">${oi}!</h1><p class="lead">O resumo do site e da agenda da Viva Festa Kids.</p>${avisoAg()}
+ <div class="kpi"><button data-ag="ir" data-t="agenda" type="button"><b>${P.length}</b><span>${P.length==1?'pedido aguardando':'pedidos aguardando'}</span></button>
+ <button data-ag="ir" data-t="agenda" type="button"><b>${noMes}</b><span>${noMes==1?'evento este mês':'eventos este mês'}</span></button>
+ <button data-ag="ir" data-t="agenda" type="button"><b>${prox?esc(fmtDia(prox.dia,{day:'numeric',month:'short'}).replace(' de ',' ')):'—'}</b><span>próximo evento</span></button>
+ <button data-ag="ir" data-t="turmas" type="button"><b>${D.turmas.length}</b><span>turmas no site</span></button></div>
+ <div class="qa"><button class="b" data-ag="novo" type="button">+ Novo evento</button><button class="b ghost" data-ag="bloqdia" type="button">Bloquear um dia</button></div>
+ <div class="card"><h2>Pedidos aguardando resposta</h2>${P.length?P.slice(0,3).map(evCard).join('')+(P.length>3?`<button class="link" data-ag="ir" data-t="agenda" type="button">Ver todos os ${P.length} pedidos</button>`:''):'<p class="vz">Nenhum pedido novo. Os pedidos feitos pelo site aparecem aqui.</p>'}</div>
+ <div class="card"><h2>Próximos eventos</h2>${X.length?X.slice(0,4).map(evCard).join(''):'<p class="vz">Nenhum evento confirmado daqui pra frente.</p>'}</div>
+ <div class="card vg"><h2>Como o site está agora</h2>
+  <div class="vgh"><b>${esc(h.titulo||'').replace(/\n/g,'<br>')}</b><p>${esc(h.sub||'')}</p></div>
+  <div class="vgt">${D.turmas.map(x=>`<figure><img src="${esc(src(x.img))}" alt="" loading="lazy"><figcaption>${esc(x.nome)}</figcaption></figure>`).join('')}</div>
+  <ul class="vgl"><li><span>Turmas</span><b>${D.turmas.length}</b></li><li><span>Tipos de evento</span><b>${D.onde.length}</b></li><li><span>WhatsApp no site</span><b>${esc(D.contato.pessoas.map(p=>prim(p.nome)).filter(Boolean).join(' e ')||'—')}</b></li><li><span>Instagram</span><b>@${esc(String(D.contato.instagram||'').replace(/^@/,'')||'—')}</b></li><li><span>Agenda no site</span><b>${agErro?'desligada':'ligada'}</b></li>${pub?`<li><span>Última publicação</span><b>${esc(pub)}</b></li>`:''}</ul>
+  <div class="acts"><a class="b ghost small" href="${esc(SITE)}" target="_blank" rel="noopener">Ver site</a><button class="b ghost small" data-ag="ir" data-t="textos" type="button">Editar textos</button><button class="b ghost small" data-ag="ir" data-t="turmas" type="button">Trocar fotos</button></div></div>`}
+
+function telaAgenda(t){if(!mesV){const d=new Date();mesV=new Date(d.getFullYear(),d.getMonth(),1)}if(!diaSel)diaSel=hoje();
+ const y=mesV.getFullYear(),mo=mesV.getMonth(),ini=new Date(y,mo,1).getDay(),fim=new Date(y,mo+1,0).getDate(),H=hoje();let cel='';
+ for(let i=0;i<ini;i++)cel+='<span></span>';
+ for(let d=1;d<=fim;d++){const s=`${y}-${pad(mo+1)}-${pad(d)}`,L=doDia(s),c=[];
+  if(L.some(e=>e.status==='bloqueado'))c.push('bl');else if(L.some(e=>e.status==='confirmado'))c.push('ok');
+  if(L.some(e=>e.status==='pendente'))c.push('pe');if(s<H)c.push('pa');if(s===H)c.push('hj');if(s===diaSel)c.push('sel');
+  const nC=L.filter(e=>e.status==='confirmado').length;
+  cel+=`<button type="button" class="${c.join(' ')}" data-ag="dia" data-d="${s}" aria-label="${esc(fmtDia(s,{day:'numeric',month:'long'}))}">${d}${nC>1?`<em>${nC}</em>`:''}${L.some(e=>e.status==='pendente')?'<i></i>':''}</button>`}
+ const L=ordena(doDia(diaSel).slice()),P=pendentes(),X=proximos(),B=bloq(diaSel);
+ const passados=ordena((AG||[]).filter(e=>e.dia<H&&e.status==='confirmado')).reverse().slice(0,8);
+ t.innerHTML=`<h1 class="tit">Agenda</h1><p class="lead">Pedidos do site, eventos e dias bloqueados. No site, só aparecem como ocupados os dias confirmados ou bloqueados.</p>${avisoAg()}
+ <div class="qa"><button class="b" data-ag="novo" type="button">+ Novo evento</button><button class="b ghost" data-ag="hoje" type="button">Hoje</button></div>
+ <div class="card cal"><div class="calh"><button class="ic" data-ag="mes" data-v="-1" type="button" aria-label="Mês anterior">‹</button><b>${MESES[mo]} ${y}</b><button class="ic" data-ag="mes" data-v="1" type="button" aria-label="Próximo mês">›</button></div>
+  <div class="calw"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="calg">${cel}</div>
+  <div class="leg"><span><i class="ok"></i>Confirmado</span><span><i class="pe"></i>Aguardando</span><span><i class="bl"></i>Bloqueado</span></div></div>
+ <div class="card"><h2>${esc(fmtDia(diaSel,{weekday:'long',day:'numeric',month:'long'}))}</h2>${L.length?L.map(evCard).join(''):`<p class="vz">${diaSel<H?'Nenhum evento neste dia.':'Dia livre. No site, aparece como disponível.'}</p>`}
+  ${diaSel>=H?`<div class="acts"><button class="b small" data-ag="novo" data-d="${diaSel}" type="button">+ Evento neste dia</button>${B.length?'':`<button class="b ghost small" data-ag="bloq" data-d="${diaSel}" type="button">Bloquear dia</button>`}</div>`:''}</div>
+ <div class="card"><h2>Pedidos aguardando <span class="cnt">${P.length}</span></h2>${P.length?P.map(evCard).join(''):'<p class="vz">Nenhum pedido novo.</p>'}</div>
+ <div class="card"><h2>Próximos eventos <span class="cnt">${X.length}</span></h2>${X.length?X.map(evCard).join(''):'<p class="vz">Nenhum evento confirmado daqui pra frente.</p>'}</div>
+ ${passados.length?`<details class="card"><summary><h2>Eventos que já aconteceram</h2></summary>${passados.map(evCard).join('')}</details>`:''}`}
+
+$('tela').addEventListener('click',async e=>{const b=e.target.closest('[data-ag]');if(!b)return;const a=b.dataset.ag,id=b.dataset.id,ev=id&&(AG||[]).find(x=>String(x.id)===id);
+ try{
+ if(a==='ir'){aba=b.dataset.t;desenha();scrollTo(0,0)}
+ else if(a==='dia'){diaSel=b.dataset.d;desenha()}
+ else if(a==='mes'){mesV=new Date(mesV.getFullYear(),mesV.getMonth()+ +b.dataset.v,1);desenha()}
+ else if(a==='hoje'){mesV=null;diaSel=hoje();desenha()}
+ else if(a==='novo')abreForm({dia:b.dataset.d||(aba==='agenda'&&diaSel>=hoje()?diaSel:''),status:'confirmado'});
+ else if(a==='edit'&&ev)abreForm(ev);
+ else if(a==='bloqdia')abreBloq();
+ else if(a==='bloq')await bloqueia(b.dataset.d);
+ else if(a==='desbloq'&&ev){await API.apaga(ev.id);AG=AG.filter(x=>x!==ev);toast('Dia liberado. Já aparece livre no site.');desenha()}
+ else if(a==='conf'&&ev){b.disabled=true;Object.assign(ev,await API.muda(ev.id,{status:'confirmado'}));toast('Confirmado. O dia já aparece ocupado no site.');desenha();contaNav()}
+ else if(a==='recusa'&&ev){if(!confirm(`Recusar o pedido de ${ev.nome||'este cliente'}?`))return;Object.assign(ev,await API.muda(ev.id,{status:'recusado'}));toast('Pedido recusado.');desenha();contaNav()}
+ }catch(err){toast(traduz(err),true);b.disabled=false}});
+
+async function bloqueia(d,obs){if(!d)return;if(bloq(d).length)return toast('Esse dia já está bloqueado.');
+ const n=await API.cria({dia:d,status:'bloqueado',origem:'painel',nome:'Dia bloqueado',obs:obs||null});AG.push(n);diaSel=d;toast('Dia bloqueado. No site, aparece como ocupado.');desenha()}
+
+/* ---------- janela de evento ---------- */
+const sh=document.createElement('div');sh.className='sh';sh.hidden=true;document.body.append(sh);
+const fecha=()=>{sh.hidden=true;sh.innerHTML='';document.body.style.overflow=''};
+sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-x]'))fecha()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden)fecha()});
+const fi=(k,l,v,o={})=>`<label class="f">${l}${o.area?`<textarea name="${k}" rows="${o.rows||3}" maxlength="${o.max||600}">${esc(v)}</textarea>`:`<input name="${k}" value="${esc(v)}" type="${o.type||'text'}" ${o.mode?`inputmode="${o.mode}"`:''} maxlength="${o.max||80}" ${o.list?`list="${o.list}"`:''} ${o.req?'required':''} ${o.min?`min="${o.min}"`:''}>`}${o.dica?`<small>${o.dica}</small>`:''}</label>`;
+function abreForm(ev){const novo=!ev.id,sel=new Set(String(ev.turmas||'').split(',').map(s=>s.trim()).filter(Boolean));
+ const tipos=[...new Set([...D.onde.map(o=>o.titulo),'Festa infantil','Evento em hotel','Evento em loja','Evento corporativo'])];
+ sh.innerHTML=`<form class="box" novalidate><div class="shh"><b>${novo?'Novo evento':'Editar evento'}</b><button class="ic" data-x type="button" aria-label="Fechar">✕</button></div>
+ <div class="f">Situação<div class="seg">${['confirmado','pendente','recusado'].map(s=>`<button type="button" data-s="${s}" aria-pressed="${(ev.status||'confirmado')===s}">${ST[s][0]}</button>`).join('')}</div></div>
+ <div class="two">${fi('dia','Data',ev.dia,{type:'date',req:1})}${fi('horario','Horário',ev.horario,{type:'time'})}</div>
+ ${fi('nome','Nome de quem contratou',ev.nome,{req:1})}${fi('whatsapp','WhatsApp',ev.whatsapp,{type:'tel',mode:'tel',max:20,dica:'Com DDD. Vira o botão de WhatsApp do evento.'})}
+ <div class="two">${fi('tipo','Tipo de evento',ev.tipo,{list:'tiposL',max:60})}${fi('local','Local',ev.local,{max:120})}</div>
+ <datalist id="tiposL">${tipos.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+ <div class="f">Turmas<div class="chips">${[...new Set([...D.turmas.map(x=>x.nome),...sel])].map(n=>`<button type="button" data-tu="${esc(n)}" aria-pressed="${sel.has(n)}">${esc(n)}</button>`).join('')}</div></div>
+ <div class="two">${fi('crianca','Aniversariante',ev.crianca,{max:60})}${fi('idade','Idade',ev.idade,{mode:'numeric',max:3})}</div>
+ <div class="two">${fi('duracao','Duração',ev.duracao,{list:'durL',max:30})}${fi('convidados','Convidados',ev.convidados,{mode:'numeric',max:20})}</div>
+ <datalist id="durL"><option value="1 hora"><option value="1h30"><option value="2 horas"><option value="3 horas"></datalist>
+ ${fi('valor','Valor combinado',ev.valor,{max:40,dica:'Só vocês veem. Ex.: R$ 450, sinal pago.'})}
+ ${fi('obs','Observações',ev.obs,{area:1,rows:3})}
+ ${!novo&&ev.origem==='site'?`<p class="meta" style="margin:0 0 14px;text-align:left">Pedido feito pelo site em ${esc(new Date(ev.created_at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}))}.</p>`:''}
+ <button class="b" type="submit">${novo?'Salvar evento':'Salvar alterações'}</button>${novo?'':`<button class="link del" data-del type="button">Excluir evento</button>`}</form>`;
+ sh.hidden=false;document.body.style.overflow='hidden';const f=sh.querySelector('form');let st=ev.status||'confirmado';
+ f.onclick=async e=>{const s=e.target.closest('[data-s]'),tu=e.target.closest('[data-tu]');
+  if(s){st=s.dataset.s;f.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===s))}
+  if(tu)tu.setAttribute('aria-pressed',tu.getAttribute('aria-pressed')!=='true');
+  if(e.target.closest('[data-del]')){if(!confirm('Excluir este evento? Não dá para desfazer.'))return;try{await API.apaga(ev.id);AG=AG.filter(x=>x.id!==ev.id);fecha();toast('Evento excluído.');desenha();contaNav()}catch(err){toast(traduz(err),true)}}};
+ f.onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));
+  if(!v.dia)return toast('Escolha a data do evento.',true);if(!String(v.nome).trim())return toast('Escreva o nome de quem contratou.',true);
+  const o={dia:v.dia,status:st};for(const k of['horario','nome','whatsapp','tipo','local','crianca','idade','duracao','convidados','valor','obs'])o[k]=String(v[k]||'').trim()||null;
+  o.turmas=[...f.querySelectorAll('[data-tu][aria-pressed=true]')].map(x=>x.dataset.tu).join(', ')||null;
+  const bt=f.querySelector('[type=submit]');bt.disabled=true;bt.textContent='Salvando…';
+  try{if(novo){o.origem='painel';AG.push(await API.cria(o))}else Object.assign(ev,await API.muda(ev.id,o));
+   fecha();diaSel=o.dia;const d=dt(o.dia);mesV=new Date(d.getFullYear(),d.getMonth(),1);toast(novo?'Evento salvo na agenda.':'Alterações salvas.');desenha();contaNav()}
+  catch(err){toast(traduz(err),true);bt.disabled=false;bt.textContent='Salvar'}};
+ setTimeout(()=>f.querySelector(novo&&!ev.dia?'[name=dia]':'[name=nome]')?.focus({preventScroll:true}),60)}
+function abreBloq(){sh.innerHTML=`<form class="box"><div class="shh"><b>Bloquear um dia</b><button class="ic" data-x type="button" aria-label="Fechar">✕</button></div>
+ <p class="lead" style="margin-top:0">O dia aparece como ocupado no site e ninguém consegue pedir essa data.</p>
+ ${fi('dia','Data',diaSel&&diaSel>=hoje()?diaSel:'',{type:'date',req:1,min:hoje()})}${fi('obs','Motivo (só vocês veem)','',{max:200})}<button class="b" type="submit">Bloquear dia</button></form>`;
+ sh.hidden=false;document.body.style.overflow='hidden';const f=sh.querySelector('form');
+ f.onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));if(!v.dia)return toast('Escolha a data.',true);
+  try{const d=dt(v.dia);mesV=new Date(d.getFullYear(),d.getMonth(),1);aba='agenda';fecha();await bloqueia(v.dia,String(v.obs||'').trim())}catch(err){toast(traduz(err),true)}}}
 
 /* ---------- instalar na tela do celular ---------- */
 let pedido=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e;instala()});

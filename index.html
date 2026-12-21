@@ -50,7 +50,7 @@ nav div a:hover,nav div a:active,nav div a:focus-visible{background:#ffffff38}na
 .bar.on{transform:none;visibility:visible}.bar nav{padding-block:8px}.bar nav b,.bar nav div a{color:var(--ink)}.bar nav div a:hover,.bar nav div a:focus-visible{background:#eef3f9}
 @media(max-width:760px){.bar nav{padding-block:8px}.bar nav div{display:none}}
 </style>
-<header class="bar" id="bar"><nav class="w" aria-label="Menu fixo"><b><img src="img/logo.webp" width="40" height="40" alt="" style="border-radius:50%">Viva Festa Kids</b><div><a href="#sobre">Sobre</a><a href="#personagens">Personagens</a><a href="#contato">Contato</a></div><a class="btn" href="#contato">Pedir orçamento</a></nav></header>
+<header class="bar" id="bar"><nav class="w" aria-label="Menu fixo"><b><img src="img/logo.webp" width="40" height="40" alt="" style="border-radius:50%">Viva Festa Kids</b><div><a href="#sobre">Sobre</a><a href="#personagens">Personagens</a><a href="#agenda">Agenda</a></div><a class="btn" href="#contato">Pedir orçamento</a></nav></header>
 <style>
 /* vidro do menu, no estilo do iPhone */
 nav div a,nav .btn{position:relative;-webkit-backdrop-filter:blur(16px) saturate(115%);backdrop-filter:blur(16px) saturate(115%);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
@@ -64,7 +64,7 @@ nav div a:active,nav .btn:active{transform:scale(.95)}
 @media(prefers-reduced-transparency:reduce){.hero nav div a{background:#fff}nav .btn{background:#0d1c38}}
 </style>
 <section class="hero" id="inicio">
-<nav class="w" aria-label="Menu"><b><img src="img/logo.webp" width="44" height="44" alt="" style="border-radius:50%">Viva Festa Kids</b><div><a href="#sobre">Sobre</a><a href="#personagens">Personagens</a><a href="#contato">Contato</a></div><a class="btn" href="#contato">Pedir orçamento</a></nav>
+<nav class="w" aria-label="Menu"><b><img src="img/logo.webp" width="44" height="44" alt="" style="border-radius:50%">Viva Festa Kids</b><div><a href="#sobre">Sobre</a><a href="#personagens">Personagens</a><a href="#agenda">Agenda</a></div><a class="btn" href="#contato">Pedir orçamento</a></nav>
 <div class="ht w c"><h1 id="h1">A magia da sua festa<br>começa aqui.</h1><p id="hsub">Personagens vivos para festas e eventos em Angra dos Reis e região.</p></div>
 <div class="hi"><img src="img/topo.webp" width="1800" height="900" alt=""><div class="tu" id="tu"><img src="img/turma.webp" width="1134" height="707" alt="Quatro personagens vivos acenando em frente a um arco de balões"><canvas width="1134" height="707" aria-hidden="true"></canvas></div></div>
 </section>
@@ -101,7 +101,7 @@ label,.lb{font-size:14px;color:var(--soft);display:grid;gap:6px}input{font:400 1
 </style>
 <section class="per" id="convite"><div class="w pg"><div><h2>Monte o convite <span class="g">em segundos.</span></h2><p>Escreva o nome da criança e escolha quem vai chegar na festa.</p>
 <div class="f"><label for="nome">Nome da criança<input id="nome" maxlength="16" value="Helena" autocomplete="off"></label><label for="conv">Idade<input id="conv" inputmode="numeric" maxlength="2" value="5" autocomplete="off"></label></div>
-<div class="lb" id="tl">Turma</div><div class="ch" id="ch" role="group" aria-labelledby="tl"></div><a class="btn" href="#contato">Pedir orçamento dessa festa</a></div>
+<div class="lb" id="tl">Turma</div><div class="ch" id="ch" role="group" aria-labelledby="tl"></div><a class="btn" href="#agenda">Escolher a data dessa festa</a></div>
 <div class="pv"><div class="arch"><img id="pi" src="img/azul.webp" alt=""></div><div class="tag" aria-live="polite"><small>Festa de</small><b id="pn"></b><span id="pt"></span></div></div></div></section>
 
 <style>
@@ -118,7 +118,89 @@ label,.lb{font-size:14px;color:var(--soft);display:grid;gap:6px}input{font:400 1
 @media(max-width:760px){.st{grid-template-columns:1fr;gap:12px}.st li{display:grid;grid-template-columns:48px 1fr;padding:22px}.st li::before{margin:0;grid-row:1/3}}
 </style>
 <section class="w" id="como" style="padding-top:0"><div class="top"><h2>Três passos <span class="g">até a surpresa.</span></h2></div>
-<ol class="st"><li style="--k:#eae3fa"><h3>Escolha a turma</h3><p>Diga qual personagem a criança ama.</p></li><li style="--k:#fff0c9"><h3>Combine a data</h3><p>Envie dia, horário e local pelo WhatsApp.</p></li><li style="--k:#d3f0ee"><h3>Viva essa magia</h3><p>A turma chega e a festa vira história.</p></li></ol></section>
+<ol class="st"><li style="--k:#eae3fa"><h3>Escolha a turma</h3><p>Diga qual personagem a criança ama.</p></li><li style="--k:#fff0c9"><h3>Reserve a data</h3><p>Veja os dias livres na agenda e envie o pedido.</p></li><li style="--k:#d3f0ee"><h3>Viva essa magia</h3><p>A turma chega e a festa vira história.</p></li></ol></section>
+
+<style>
+.ag{background:linear-gradient(#fff,#f3f8fd 20%,#f3f8fd 80%,#fff)}
+.agw{display:grid;grid-template-columns:minmax(0,520px) minmax(0,400px);gap:clamp(28px,6vw,80px);justify-content:center;align-items:start}
+.agc{background:#fff;border-radius:32px;padding:clamp(18px,3vw,28px);box-shadow:0 30px 70px -44px #1d4a80;border:1px solid var(--line)}
+.agh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.agh b{font-weight:400;font-size:22px;letter-spacing:-.02em}
+.agh button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--ink)}.agh button:disabled{opacity:.3;cursor:default}
+.agk,.agd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.agk span{font-size:13px;color:var(--mute);padding-bottom:4px}
+.agd button{aspect-ratio:1;border-radius:50%;border:0;background:#e8f6ee;color:#14512f;font:500 16px Inter,sans-serif;cursor:pointer;transition:transform .15s,background .2s;font-variant-numeric:tabular-nums}
+.agd button:hover{background:#cdeedb}.agd button[aria-pressed=true]{background:var(--ink);color:#fff}
+.agd button:disabled{background:none;color:#c3cad4;cursor:default;font-weight:400}
+.agd button.oc{background:#f1f3f6;color:#a3acb8;text-decoration:line-through;text-decoration-thickness:1px}
+.agl{display:flex;gap:18px;justify-content:center;margin-top:16px;font-size:13px;color:var(--soft)}.agl i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.agi{font-size:14px;color:var(--soft);text-align:center;margin-top:10px;min-height:1.4em}
+.agf h3{font-size:24px;margin-bottom:4px}.agf>p{margin-bottom:20px}
+.agf form{display:grid;gap:14px}.agf label{font-size:14px;color:var(--soft);display:grid;gap:6px}.agf input{font:400 17px Inter,sans-serif;height:52px;border-radius:16px;border:1px solid #c9d8e8;background:#fff;padding:0 16px;color:var(--ink);width:100%}.agf .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.agf select,.agf textarea{font:400 17px Inter,sans-serif;border-radius:16px;border:1px solid #c9d8e8;background:#fff;padding:0 16px;color:var(--ink);width:100%}
+.agf select{height:52px;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235d6470' stroke-width='1.6'/%3E%3C/svg%3E") right 16px center no-repeat}
+.agf textarea{padding:14px 16px;min-height:90px;resize:vertical}
+.agf .btn{width:100%;margin-top:4px}.agf .btn:disabled{opacity:.6}
+.agdt{display:flex;align-items:center;gap:12px;background:#f3f8fd;border-radius:18px;padding:14px 16px}.agdt b{font-weight:500;flex:1}.agdt span{font-size:13px;color:var(--soft);display:block;font-weight:400}
+.agok{text-align:center;padding:12px 0}.agok b{display:block;font-weight:300;font-size:30px;letter-spacing:-.03em;margin-bottom:8px}
+.agerr{color:#b3261e;font-size:14px}
+@media(max-width:860px){.agw{grid-template-columns:1fr}.agw>*{max-width:520px;width:100%;margin-inline:auto}}
+@media(max-width:420px){.agd{gap:4px}.agd button{font-size:15px}.agf .two{grid-template-columns:1fr}}
+</style>
+<section class="ag" id="agenda"><div class="w"><div class="top"><h2>Veja os dias livres <span class="g">e reserve a sua data.</span></h2><p>Escolha um dia em verde, conte como é a festa e a gente confirma pelo WhatsApp.</p></div>
+<div class="agw"><div class="agc"><div class="agh"><button type="button" id="agP" aria-label="Mês anterior"><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 1 2 8l6 7"/></svg></button><b id="agM" aria-live="polite"></b><button type="button" id="agN" aria-label="Próximo mês"><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 1 6 7-6 7"/></svg></button></div>
+<div class="agk" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="agd" id="agD" role="group" aria-label="Dias do mês"></div>
+<div class="agl"><span><i style="background:#cdeedb"></i>Livre</span><span><i style="background:#e3e7ec"></i>Ocupado</span></div><p class="agi" id="agI"></p></div>
+<div class="agc agf" id="agF"><h3>Pedido de reserva</h3><p id="agH">Primeiro escolha o dia no calendário.</p>
+<form id="agForm" novalidate>
+<div class="agdt"><b id="agDt">Nenhum dia escolhido<span>Toque num dia em verde</span></b></div>
+<div class="two"><label>Seu nome<input name="nome" maxlength="80" autocomplete="name" required></label><label>WhatsApp<input name="whatsapp" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="(24) 99999-9999" required></label></div>
+<div class="two"><label>Tipo de evento<select name="tipo" id="agTipo"></select></label><label>Horário<input name="horario" type="time"></label></div>
+<label>Local (bairro e cidade)<input name="local" maxlength="120" placeholder="Ex.: Centro, Angra dos Reis"></label>
+<label>Turma<select name="turmas" id="agTu"></select></label>
+<div class="two"><label>Aniversariante<input name="crianca" maxlength="60"></label><label>Idade<input name="idade" inputmode="numeric" maxlength="3"></label></div>
+<div class="two"><label>Duração<select name="duracao"><option>1 hora</option><option>1h30</option><option>2 horas</option><option>3 horas</option><option>Ainda não sei</option></select></label><label>Convidados<input name="convidados" inputmode="numeric" maxlength="20" placeholder="Ex.: 40"></label></div>
+<label>Algo mais?<textarea name="obs" maxlength="600" placeholder="Tema da festa, surpresa, endereço do salão…"></textarea></label>
+<p class="agerr" id="agE" hidden></p><button class="btn" id="agB" type="submit">Enviar pedido e abrir o WhatsApp</button>
+<p style="font-size:13px;text-align:center">A data fica em análise até a confirmação da Viva Festa Kids.</p></form></div></div></div></section>
+<script>{
+const SB='https://oobymwilxmlnrfnytezl.supabase.co',KEY='sb_publishable_YFuCHZzuT1sNTTC-Ap-juw_Hw0vPkuK',H={apikey:KEY,'Content-Type':'application/json'};
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const hj=new Date();hj.setHours(0,0,0,0);const H0=iso(hj),LIM=new Date(hj);LIM.setMonth(LIM.getMonth()+18);
+let mv=new Date(hj.getFullYear(),hj.getMonth(),1),oc=new Set(),sel='',viu=new Set();
+const fmt=s=>new Date(s+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+async function busca(){const k=iso(mv).slice(0,7);if(viu.has(k))return;viu.add(k);const fim=new Date(mv.getFullYear(),mv.getMonth()+1,0);
+ try{const r=await fetch(SB+'/rest/v1/rpc/vfk_dias_ocupados',{method:'POST',headers:H,body:JSON.stringify({de:iso(mv),ate:iso(fim)})});if(!r.ok)throw 0;(await r.json()).forEach(x=>oc.add(x.dia||x));desenha()}catch(e){viu.delete(k)}}
+function desenha(){const y=mv.getFullYear(),m=mv.getMonth(),ini=new Date(y,m,1).getDay(),fim=new Date(y,m+1,0).getDate();let h='';
+ $('agM').textContent=`${MES[m]} ${y}`;$('agP').disabled=y===hj.getFullYear()&&m===hj.getMonth();$('agN').disabled=new Date(y,m+1,1)>LIM;
+ for(let i=0;i<ini;i++)h+='<span></span>';
+ for(let d=1;d<=fim;d++){const s=`${y}-${pad(m+1)}-${pad(d)}`,pas=s<H0,o=oc.has(s);
+  h+=`<button type="button" data-d="${s}" ${pas||o?'disabled':''} class="${o?'oc':''}" aria-pressed="${s===sel}" aria-label="${fmt(s)}${o?', ocupado':pas?'':', livre'}">${d}</button>`}
+ $('agD').innerHTML=h}
+$('agD').onclick=e=>{const b=e.target.closest('button[data-d]');if(!b||b.disabled)return;sel=b.dataset.d;desenha();
+ $('agDt').innerHTML=`${fmt(sel).replace(/^./,c=>c.toUpperCase())}<span>Dia livre · toque em outro dia para trocar</span>`;$('agI').textContent='';$('agH').textContent='Preencha e envie. A gente confirma pelo WhatsApp.';
+ preenche();if(matchMedia('(max-width:860px)').matches)$('agF').scrollIntoView({behavior:'smooth',block:'start'})};
+$('agP').onclick=()=>{mv=new Date(mv.getFullYear(),mv.getMonth()-1,1);desenha();busca()};
+$('agN').onclick=()=>{mv=new Date(mv.getFullYear(),mv.getMonth()+1,1);desenha();busca()};
+// tipos e turmas vêm do que está no site (e do painel)
+function preenche(){const f=$('agForm'),tv=$('agTipo').value,uv=$('agTu').value;
+ const tipos=[...new Set([...[...document.querySelectorAll('#sv h3')].map(h=>h.textContent.trim()),'Outro'])];
+ $('agTipo').innerHTML=tipos.map(t=>`<option>${t.replace(/</g,'&lt;')}</option>`).join('');if(tv)$('agTipo').value=tv;
+ const tu=[...new Set([...document.querySelectorAll('#ch img')].map(i=>i.alt).filter(Boolean))],at=document.querySelector('#ch [aria-pressed=true] img')?.alt;
+ $('agTu').innerHTML=[...tu,'Ainda não escolhi'].map(t=>`<option>${t.replace(/</g,'&lt;')}</option>`).join('');$('agTu').value=uv||at||tu[0]||'';
+ if(!f.crianca.value)f.crianca.value=$('nome')?.value.trim()||'';if(!f.idade.value)f.idade.value=($('conv')?.value||'').replace(/\D/g,'')}
+const erro=t=>{$('agE').textContent=t;$('agE').hidden=!t};
+$('agForm').onsubmit=async e=>{e.preventDefault();erro('');const f=e.target,v=Object.fromEntries(new FormData(f)),n=v.whatsapp.replace(/\D/g,'');
+ if(!sel){erro('Escolha um dia livre no calendário.');$('agD').scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(v.nome.trim().length<2)return erro('Escreva seu nome.');if(n.length<10||n.length>13)return erro('Coloque o WhatsApp com DDD.');
+ const o={dia:sel};for(const k of['nome','whatsapp','tipo','horario','local','turmas','crianca','idade','duracao','convidados','obs'])o[k]=String(v[k]||'').trim()||null;
+ const b=$('agB');b.disabled=true;b.textContent='Enviando…';
+ const cont=document.querySelector('#wa [data-w]')?.dataset.w,ok=await fetch(SB+'/rest/v1/vfk_agenda',{method:'POST',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify(o)}).then(r=>r.ok).catch(()=>false);
+ const msg=`Oi! Fiz um pedido de reserva pelo site.\nData: ${fmt(sel)}${o.horario?', '+o.horario:''}\nNome: ${o.nome}\nEvento: ${o.tipo||'-'}${o.local?' em '+o.local:''}\nTurma: ${o.turmas||'-'}${o.crianca?`\nAniversariante: ${o.crianca}${o.idade?', '+o.idade+' anos':''}`:''}${o.duracao?'\nDuração: '+o.duracao:''}${o.convidados?'\nConvidados: '+o.convidados:''}${o.obs?'\n'+o.obs:''}`;
+ const link=cont?`https://wa.me/${cont}?text=${encodeURIComponent(msg)}`:'#contato';
+ $('agF').innerHTML=`<div class="agok"><b>${ok?'Pedido enviado!':'Quase lá!'}</b><p>${ok?`Sua data de ${fmt(sel)} ficou em análise. Agora é só mandar a mensagem no WhatsApp para a gente confirmar.`:'Não conseguimos registrar o pedido agora, mas você pode mandar tudo direto pelo WhatsApp.'}</p><a class="btn" style="margin-top:22px;width:100%" href="${link}" target="_blank" rel="noopener">Abrir o WhatsApp</a></div>`;
+ window.open(link,'_blank','noopener')};
+desenha();busca();addEventListener('load',preenche);setTimeout(preenche,1500);
+}</script>
 
 <style>
 .end{background:linear-gradient(#fff,#b9d8f5 30%,#86b5e6);padding-bottom:0}.end .top p{color:#24364c}
@@ -131,7 +213,7 @@ footer{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:cent
 <section class="end" id="contato"><div class="w"><div class="top"><h2>Vamos levar a magia até você?</h2><p id="csub">Orçamentos pelo WhatsApp, em Angra dos Reis e região.</p></div>
 <div class="ct"><small>Sua mensagem já vai pronta:</small><div class="msg" id="msg"></div>
 <div class="wa" id="wa"><div><b>Nathan Reis</b><span>(24) 99214-8745</span><a class="btn" data-w="5524992148745" href="https://wa.me/5524992148745" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.6 2.8 6.4 6.4 6.4l.9-1.7-2-1.1-1 .9a5 5 0 0 1-2.3-2.3l.9-1-1.1-2z"/></svg>Falar com Nathan</a></div><div><b>Paulo Ricardo</b><span>(24) 99226-9565</span><a class="btn" data-w="5524992269565" href="https://wa.me/5524992269565" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.6 2.8 6.4 6.4 6.4l.9-1.7-2-1.1-1 .9a5 5 0 0 1-2.3-2.3l.9-1-1.1-2z"/></svg>Falar com Paulo</a></div></div></div>
-<footer><b><img src="img/logo.webp" width="40" height="40" alt="" style="border-radius:50%">Viva Festa Kids</b><div><a href="#sobre">Sobre</a><a href="#personagens">Personagens</a><a id="ig" href="https://www.instagram.com/viva.festakids" target="_blank" rel="noopener">Instagram</a></div><span id="rod">Angra dos Reis e região</span></footer></div></section>
+<footer><b><img src="img/logo.webp" width="40" height="40" alt="" style="border-radius:50%">Viva Festa Kids</b><div><a href="#personagens">Personagens</a><a href="#agenda">Agenda</a><a id="ig" href="https://www.instagram.com/viva.festakids" target="_blank" rel="noopener">Instagram</a></div><span id="rod">Angra dos Reis e região</span></footer></div></section>
 
 <style>
 /* flutuar: sobe com o mouse (hover) ou com o dedo (classe .up, posta pelo script) */
@@ -148,7 +230,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 </style>
 <script>{
 // conteúdo: vem do painel (Supabase); o que está no HTML é só o ponto de partida
-const SB='https://fddlbdfsfoozknmmiibc.supabase.co',KEY='sb_publishable_NMZN9O-5h5ZGnJDb_J7WMA_VzzPX0RL';
+const SB='https://oobymwilxmlnrfnytezl.supabase.co',KEY='sb_publishable_YFuCHZzuT1sNTTC-Ap-juw_Hw0vPkuK';
 const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let C=[['img/azul.webp','Dupla azul e rosa','Fofura em dobro para abraçar e dançar.'],['img/casal.webp','Casal clássico','Os favoritos de todas as idades.'],['img/herois.webp','Super-heróis','Para a entrada mais esperada da festa.'],['img/armadura.webp','Herói de armadura','Pose de cinema para a foto do bolo.'],['img/toy.webp','Brinquedos em ação','O astronauta e o caubói, sempre juntos.']],T=C,N=C.length;
 const WAI='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.6 2.8 6.4 6.4 6.4l.9-1.7-2-1.1-1 .9a5 5 0 0 1-2.3-2.3l.9-1-1.1-2z"/></svg>';
