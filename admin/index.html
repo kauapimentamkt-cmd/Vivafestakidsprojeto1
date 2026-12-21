@@ -84,8 +84,8 @@ nav.tabs button{border:0;background:none;display:grid;justify-items:center;align
 nav.tabs button svg{width:24px;height:24px}
 nav.tabs button[aria-current=page]{color:var(--ink);font-weight:500}
 
-.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-140%);z-index:30;background:var(--ink);color:#fff;padding:11px 16px;border-radius:14px;font-size:14px;transition:transform .3s;max-width:calc(100% - 32px);text-align:center}
-.toast.on{transform:translate(-50%,0)}.toast.bad{background:var(--bad)}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-140%);visibility:hidden;z-index:30;background:var(--ink);color:#fff;padding:11px 16px;border-radius:14px;font-size:14px;transition:transform .3s,visibility .3s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}.toast.bad{background:var(--bad)}
 .inst{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
 .inst img{width:44px;height:44px;border-radius:12px;border:1px solid var(--line)}
 .inst p{margin:2px 0 0;font-size:14px;color:var(--soft)}
@@ -156,7 +156,7 @@ details.card summary h2{margin:0}details.card summary h2::after{content:" ›";c
  <div class="box">
   <img src="../img/logo.webp" alt="">
   <h1 id="lgT">Painel do site</h1>
-  <p class="sub" id="lgS">Entre para alterar textos, fotos e contatos do site da Viva Festa Kids.</p>
+  <p class="sub" id="lgS">Entre para cuidar da agenda, dos textos e das fotos do site da Viva Festa Kids.</p>
   <div class="note" id="lgMsg" hidden></div>
   <form id="fLogin">
    <label class="f">E-mail<input id="em" type="email" autocomplete="username" inputmode="email" required></label>
@@ -220,7 +220,7 @@ function telaLogin(m){modo=m;msg('lgMsg');
  $('pwBox').hidden=m==='esqueci';$('pw').required=m!=='esqueci';
  $('pw').autocomplete=m==='criar'?'new-password':'current-password';
  $('lgT').textContent={entrar:'Painel do site',criar:'Criar meu acesso',esqueci:'Esqueci a senha'}[m];
- $('lgS').textContent={entrar:'Entre para alterar textos, fotos e contatos do site da Viva Festa Kids.',criar:'Use o e-mail que foi liberado para o painel e crie a sua senha.',esqueci:'Digite seu e-mail. Vamos mandar um link para você criar uma senha nova.'}[m];
+ $('lgS').textContent={entrar:'Entre para cuidar da agenda, dos textos e das fotos do site da Viva Festa Kids.',criar:'Use o e-mail que foi liberado para o painel e crie a sua senha.',esqueci:'Digite seu e-mail. Vamos mandar um link para você criar uma senha nova.'}[m];
  $('lgBtn').textContent={entrar:'Entrar',criar:'Criar acesso',esqueci:'Enviar link'}[m];
  $('toCad').textContent=m==='entrar'?'Criar meu acesso':'Voltar para entrar';$('toEsq').hidden=m==='esqueci';ver('vLogin')}
 $('toCad').onclick=()=>telaLogin(modo==='entrar'?'criar':'entrar');
