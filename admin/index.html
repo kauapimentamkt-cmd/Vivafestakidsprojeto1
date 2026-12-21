@@ -211,7 +211,9 @@ const traduz=e=>{const m=(e?.message||'').toLowerCase();
  if(m.includes('email not confirmed'))return'Falta confirmar o e-mail. Abra o link que chegou na sua caixa de entrada.';
  if(m.includes('already registered'))return'Este e-mail já tem acesso. Use "Entrar" ou "Esqueci a senha".';
  if(m.includes('rate limit')||m.includes('security purposes'))return'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.';
- if(m.includes('password should'))return'A senha precisa ter pelo menos 6 caracteres.';
+ if(m.includes('should be different')||m.includes('same password'))return'A nova senha precisa ser diferente da anterior.';
+ if(m.includes('password should')||m.includes('weak')||m.includes('at least'))return'A senha precisa ter pelo menos 6 caracteres.';
+ if(m.includes('expired')||m.includes('invalid')&&m.includes('link'))return'Esse link expirou. Peça outro em "Esqueci a senha".';
  if(m.includes('failed to fetch'))return'Sem conexão com a internet.';
  return e?.message||'Algo deu errado. Tente de novo.'};
 
@@ -228,7 +230,9 @@ $('toEsq').onclick=()=>telaLogin('esqueci');
 $('fLogin').onsubmit=async e=>{e.preventDefault();const em=$('em').value.trim().toLowerCase(),pw=$('pw').value,b=$('lgBtn');b.disabled=true;msg('lgMsg');
  try{
   if(modo==='entrar'){const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error}
-  else if(modo==='criar'){const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:AQUI}});if(error)throw error;
+  else if(modo==='criar'){const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:AQUI}});
+   if(error&&/already registered|already been registered|user already exists/i.test(error.message||'')){const r=await sb.auth.signInWithPassword({email:em,password:pw});if(!r.error)return;throw error}
+   if(error)throw error;
    if(!data.session){msg('lgMsg','Pronto. Enviamos um e-mail de confirmação. Abra o link e depois volte aqui para entrar.','ok');telaLoginKeep()}}
   else{const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:AQUI});if(error)throw error;msg('lgMsg','Se este e-mail tiver acesso, o link chega em instantes. Confira também o spam.','ok')}
  }catch(err){msg('lgMsg',traduz(err),'bad')}finally{b.disabled=false}};
@@ -241,7 +245,7 @@ $('sair').onclick=async()=>{if(sujo()&&!confirm('Você tem alterações não pub
 async function abrir(){
  const{data:{session}}=await sb.auth.getSession();if(!session)return telaLogin('entrar');
  const{data:ok,error:e1}=await sb.rpc('vfk_is_admin');
- if(e1||!ok){await sb.auth.signOut();telaLogin('entrar');return msg('lgMsg','Este e-mail ainda não tem permissão para o painel. Peça ao Kauã para liberar.','bad')}
+ if(e1||!ok){await sb.auth.signOut({scope:'local'});telaLogin('entrar');return msg('lgMsg','Este e-mail ainda não tem permissão para o painel. Peça ao Kauã para liberar.','bad')}
  const{data,error}=await sb.from('vfk_site').select('data,updated_at,updated_by').eq('id',1).single();
  if(error){toast(traduz(error),true);return}
  D=data.data;salvo=JSON.stringify(D);D._em=data.updated_at;D._por=data.updated_by;ver('vApp');desenha();carregaAg()}
