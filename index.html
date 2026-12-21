@@ -188,7 +188,7 @@ $('agN').onclick=()=>{mv=new Date(mv.getFullYear(),mv.getMonth()+1,1);desenha();
 function preenche(){const f=$('agForm'),tv=$('agTipo').value,uv=$('agTu').value;
  const tipos=[...new Set([...[...document.querySelectorAll('#sv h3')].map(h=>h.textContent.trim()),'Outro'])];
  $('agTipo').innerHTML=tipos.map(t=>`<option>${t.replace(/</g,'&lt;')}</option>`).join('');if(tv)$('agTipo').value=tv;
- const tu=[...new Set([...document.querySelectorAll('#ch img')].map(i=>i.alt).filter(Boolean))],at=document.querySelector('#ch [aria-pressed=true] img')?.alt;
+ const tu=[...new Set([...document.querySelectorAll('#ch button')].map(i=>i.getAttribute('aria-label')).filter(Boolean))],at=document.querySelector('#ch [aria-pressed=true]')?.getAttribute('aria-label');
  $('agTu').innerHTML=[...tu,'Ainda não escolhi'].map(t=>`<option>${t.replace(/</g,'&lt;')}</option>`).join('');$('agTu').value=uv||at||tu[0]||'';
  if(!f.crianca.value)f.crianca.value=$('nome')?.value.trim()||'';if(!f.idade.value)f.idade.value=($('conv')?.value||'').replace(/\D/g,'')}
 const erro=t=>{$('agE').textContent=t;$('agE').hidden=!t};
@@ -202,7 +202,7 @@ $('agForm').onsubmit=async e=>{e.preventDefault();erro('');const f=e.target,v=Ob
  const link=cont?`https://wa.me/${cont}?text=${encodeURIComponent(msg)}`:'#contato';
  $('agF').innerHTML=`<div class="agok"><b>${ok?'Pedido enviado!':'Quase lá!'}</b><p>${ok?`Sua data de ${fmt(sel)} ficou em análise. Agora é só mandar a mensagem no WhatsApp para a gente confirmar.`:'Não conseguimos registrar o pedido agora, mas você pode mandar tudo direto pelo WhatsApp.'}</p><a class="btn" style="margin-top:22px;width:100%" href="${link}" target="_blank" rel="noopener">Abrir o WhatsApp</a></div>`;
  window.open(link,'_blank','noopener')};
-desenha();busca();addEventListener('load',preenche);setTimeout(preenche,1500);
+desenha();busca();addEventListener('load',preenche);setTimeout(preenche,1500);document.getElementById('ch')?.addEventListener('click',()=>setTimeout(()=>{const at=document.querySelector('#ch [aria-pressed=true]')?.getAttribute('aria-label');if(at)$('agTu').value=at},0));
 }</script>
 
 <style>
