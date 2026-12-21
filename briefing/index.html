@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Briefing do site — Viva Festa Kids</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Formulário de briefing para o site de uma empresa de personagens vivos para festas, para responder pelo celular em etapas. Cada etapa tem perguntas curtas, opções para tocar e um guia de fotos. No final as respostas são montadas numa mensagem para enviar pelo WhatsApp ou copiar. Visual preto e branco, com barra de progresso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#0c0c0c);--card:light-dark(#fff,#161616);--ink:light-dark(#0c0c0c,#f2f2f0);--mut:light-dark(#62625e,#a3a39e);--line:light-dark(#e2e2de,#2a2a2a);--soft:light-dark(#ececea,#1f1f1f);--inv:light-dark(#fff,#0c0c0c);--ok:light-dark(#137a43,#4ccf83);--warn:light-dark(#a3390b,#ff9a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{max-width:720px;margin:0 auto;padding:12px 18px 10px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:15px;white-space:nowrap}
+.brand span{color:var(--mut);font-weight:500}
+.cnt{margin-left:auto;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .35s cubic-bezier(.22,1,.36,1)}
+main{max-width:720px;margin:0 auto;padding:28px 18px 130px}
+h1{font-size:clamp(34px,8vw,50px);line-height:1.03;letter-spacing:-.035em;margin:6px 0 14px;font-weight:800}
+h2{font-size:clamp(28px,6.4vw,40px);line-height:1.05;letter-spacing:-.03em;margin:4px 0 10px;font-weight:800}
+.kick{font-size:13px;color:var(--mut);font-weight:600}
+.lead{color:var(--mut);margin:0 0 22px;max-width:60ch}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;margin:0 0 12px}
+.q>label,.q>.ql{display:block;font-weight:600;line-height:1.35;margin-bottom:10px}
+.req{font-size:12px;font-weight:600;color:var(--warn);margin-left:6px;white-space:nowrap}
+.hint{display:block;font-size:13.5px;color:var(--mut);margin:-4px 0 10px;font-weight:400}
+input[type=text],input[type=url],input[type=email],input[type=tel],textarea,.num input{width:100%;font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 13px;outline:none;transition:border-color .15s}
+textarea{min-height:92px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus{border-color:var(--ink)}
+.num{display:flex;align-items:center;gap:8px}
+.num input{max-width:170px}
+.num b{font-weight:600;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px;font-weight:500;line-height:1.2;transition:background .15s,color .15s,border-color .15s}
+.chips input:checked+label{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.chips input:focus-visible+label,.btn:focus-visible,summary:focus-visible,.jump:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sty{display:grid;gap:10px}
+.sty .row{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.sty .row:first-child{border-top:0;padding-top:0}
+.sty .nm{font-weight:600}
+.sty .chips label{min-height:40px;padding:7px 13px;font-size:14px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+.nav-in{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.btn{appearance:none;border:1px solid var(--ink);background:var(--ink);color:var(--inv);border-radius:999px;min-height:50px;padding:12px 22px;font-weight:700;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .12s,opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.grow{flex:1}
+.btn[hidden]{display:none}
+.saved{font-size:12.5px;color:var(--mut);text-align:center;margin-top:8px}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 0 12px;overflow:hidden}
+.guide summary{cursor:pointer;list-style:none;padding:16px;font-weight:700;display:flex;align-items:center;gap:10px;min-height:44px}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:400;line-height:1}
+.guide[open] summary::after{content:"–"}
+.guide .gb{padding:0 16px 16px;border-top:1px solid var(--line)}
+.guide h4{margin:16px 0 6px;font-size:15px}
+.guide ul{margin:0;padding-left:18px}
+.guide li{margin:4px 0;font-size:15px}
+.intro-list{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.intro-list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;display:flex;gap:12px;align-items:flex-start}
+.intro-list b{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;background:var(--ink);color:var(--inv);font-size:13px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+.jump{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13.5px;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.jump .d{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.jump.done .d{background:var(--ok)}
+.jump.part .d{background:var(--warn)}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.sum b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.1}
+.sum span{font-size:13.5px;color:var(--mut)}
+.miss{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.miss p{margin:0 0 8px;font-weight:600}
+.miss .steps{margin:0}
+.send{display:grid;gap:10px;margin:0 0 14px}
+.wa svg{width:20px;height:20px;flex:none}
+pre.prev{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;font:14px/1.5 "Inter Tight",system-ui,sans-serif;max-height:340px;overflow:auto;margin:0}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);background:var(--ink);color:var(--inv);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.note{font-size:14px;color:var(--mut);margin:14px 0 0}
+.fade{animation:fd .35s cubic-bezier(.22,1,.36,1)}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in"><div class="brand">Viva Festa Kids <span>· briefing do site</span></div><div class="cnt" id="cnt"></div></div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+<main id="main"><h1>Briefing do site</h1><p class="lead">Carregando as perguntas…</p></main>
+<nav class="nav"><div class="nav-in">
+  <button class="btn ghost" id="back" type="button">Voltar</button>
+  <button class="btn grow" id="next" type="button">Começar</button>
+</div></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const NUM='5524998132797'; // número de quem recebe (só dígitos, com 55). Vazio: o WhatsApp pergunta para quem enviar.
+const KEY='vivafestakids-briefing-v1';
+const SN=['Sim','Não'];
+const SECS=[
+{t:'Marca',d:'Como a Viva Festa Kids aparece no site, no topo, no rodapé e na aba do navegador.',f:[
+ {k:'nome',q:'Nome do jeito que deve aparecer',ty:'c',o:['Viva Festa Kids','Outro (escrevo abaixo)'],r:1},
+ {k:'nome_outro',q:'Se for outro, qual?',ty:'t'},
+ {k:'logo',q:'Logo em arquivo original',h:'PNG grande com fundo transparente, ou vetor (.ai, .svg, .pdf).',ty:'c',o:['Mando junto no WhatsApp','Só tenho a do Instagram','Quero uma logo nova']},
+ {k:'slogan',q:'Frase ou slogan que vocês usam',h:'Hoje o site diz: “A magia da sua festa começa aqui.”',ty:'t'},
+ {k:'diferencial',q:'Em uma frase: por que contratar vocês e não outra empresa?',ty:'a',ph:'Fala do jeito de vocês, sem medo.'},
+ {k:'palavras',q:'Três palavras que definem a Viva Festa Kids',ty:'t',ph:'Ex.: alegria, cuidado, pontualidade'},
+ {k:'cnpj',q:'CNPJ ou nome empresarial para o rodapé (se tiver)',ty:'t'}]},
+{t:'Sobre vocês',d:'Vira a parte “Onde a alegria encontra a festa”. História real convence muito mais.',f:[
+ {k:'ano',q:'Desde quando trabalham com personagens e eventos?',ty:'n',ph:'Ex.: 2019',r:1},
+ {k:'historia',q:'Como a Viva Festa Kids começou? Conte em poucas linhas',ty:'a'},
+ {k:'socios',q:'Mostrar Nathan e Paulo no site, com foto e nome?',ty:'c',o:['Sim, os dois','Só o nome','Não mostrar']},
+ {k:'equipe',q:'Quantas pessoas trabalham com vocês nos eventos?',ty:'t',ph:'Ex.: 6 personagens e 1 apoio'},
+ {k:'eventos_feitos',q:'Um evento marcante que vale contar',ty:'a'},
+ {k:'texto_sobre',q:'Algo que querem mudar no texto “Sobre” de hoje?',h:'Hoje: “O personagem preferido da criança chega de verdade: abraça, dança, tira foto e deixa a festa inteira sorrindo.”',ty:'a'}]},
+{t:'Contato e região',d:'Hoje o site tem o WhatsApp do Nathan (24) 99214-8745, do Paulo (24) 99226-9565 e o Instagram @viva.festakids.',f:[
+ {k:'wa_ok',q:'Esses dois WhatsApps continuam no site?',ty:'c',o:['Sim, os dois','Só o do Nathan','Só o do Paulo','Trocar (escrevo abaixo)'],r:1},
+ {k:'wa_outro',q:'Se for outro número, qual?',ty:'tel',ph:'(24) 9…'},
+ {k:'regiao',q:'Cidades e regiões que vocês atendem',ty:'a',ph:'Ex.: Angra dos Reis, Paraty, Mangaratiba…',r:1},
+ {k:'desloc',q:'Cobram deslocamento fora de Angra?',ty:'c',o:['Não','Sim, depende da distância','Sim, valor fixo']},
+ {k:'endereco',q:'Têm endereço físico para mostrar (loja, base)?',ty:'c',o:['Não, só atendemos no local da festa','Sim (escrevo abaixo)']},
+ {k:'end_qual',q:'Se tiver, qual endereço?',ty:'t'},
+ {k:'horario',q:'Horário de atendimento no WhatsApp',ty:'t',ph:'Ex.: todos os dias, 8h às 20h'},
+ {k:'email',q:'E-mail de contato',ty:'email'},
+ {k:'redes',q:'Outras redes (TikTok, Facebook, YouTube…)',ty:'t',ph:'Cole os links ou os @'}]},
+{t:'Personagens e turmas',d:'O site mostra as turmas em arcos e no convite. Hoje são: Dupla azul e rosa, Casal clássico, Super-heróis, Herói de armadura e Brinquedos em ação.',f:[
+ {k:'lista',q:'Lista de todos os personagens que vocês têm hoje',ty:'a',ph:'Um por linha',r:1},
+ {k:'turmas',q:'Como querem agrupar no site? Nome de cada turma e quem vai nela',h:'Ex.: “Turma dos Brinquedos: astronauta e caubói”.',ty:'a'},
+ {k:'turmas_ok',q:'As 5 turmas que estão no site hoje',ty:'c',o:['Estão certas','Mudar algumas (explico acima)','Trocar todas']},
+ {k:'destaque',q:'Qual turma é a mais pedida, para ficar em destaque?',ty:'t'},
+ {k:'novos',q:'Têm personagem novo chegando? Qual e quando?',ty:'t'},
+ {k:'pacote_min',q:'Quantos personagens no mínimo por evento?',ty:'c',o:['1','2','Depende']},
+ {k:'outros_serv',q:'Fazem outros serviços além de personagens?',ty:'m',o:['Recreação','Pintura facial','Animação / MC','Escultura de balão','Decoração','Som','Brinquedos (pula-pula etc.)']},
+ {k:'outros_obs',q:'Outro serviço não listado?',ty:'t'}]},
+{t:'Tipos de evento',d:'Hoje o site mostra: Festas infantis, Hotéis e restaurantes, Lojas e eventos.',f:[
+ {k:'tipos',q:'Em quais eventos vocês trabalham?',ty:'m',o:['Festas infantis','Hotéis e restaurantes','Lojas e inaugurações','Shoppings','Escolas e creches','Eventos corporativos','Eventos da prefeitura','Casamentos','Chá revelação','Natal e Páscoa']},
+ {k:'tipo_mais',q:'Qual tipo de evento querem atrair mais?',ty:'t'},
+ {k:'tipos_texto',q:'Algo a mudar nos textos de cada tipo de evento?',ty:'a'}]},
+{t:'Fotos',d:'As fotos são o que mais vende no site. Abra o guia abaixo antes de separar.',guide:1,f:[
+ {k:'fotos_link',q:'Link da pasta com as fotos',h:'Google Drive ou WeTransfer. Se for pelo WhatsApp, envie como documento (não como foto) logo depois desta mensagem.',ty:'url',ph:'https://drive.google.com/…'},
+ {k:'fotos_envio',q:'Como vão mandar as fotos?',ty:'c',o:['Pelo link acima','Pelo WhatsApp, como documento','Ainda vamos separar']},
+ {k:'autoriza',q:'As famílias que aparecem nas fotos autorizaram o uso no site?',h:'Principalmente quando aparecem crianças.',ty:'c',o:['Sim, todas','Algumas (a gente separa)','Usar só fotos sem rosto de criança'],r:1},
+ {k:'favorita',q:'Qual foto é a favorita, para abrir o site?',ty:'t',ph:'Descreva ou diga o nome do arquivo'},
+ {k:'checklist',q:'O que vocês já separaram',ty:'m',o:['Cada personagem de corpo inteiro, de frente','Cada turma reunida','Personagens em festas (de longe)','Abraço e foto com o aniversariante','Entrada surpresa','Eventos em hotel ou loja','Nathan e Paulo','Vídeos curtos (opcional)']}]},
+{t:'Preços e pacotes',d:'Pode chutar por alto. Vocês escolhem se o site mostra valor ou só leva para o WhatsApp.',f:[
+ {k:'mostrar_valor',q:'O site deve mostrar preço?',ty:'c',o:['Não, só pedido pelo WhatsApp','Mostrar “a partir de”','Mostrar os pacotes'],r:1},
+ {k:'p_1',q:'1 personagem por 1 hora',ty:'rs'},
+ {k:'p_2',q:'Dupla de personagens por 1 hora',ty:'rs'},
+ {k:'p_hora',q:'Hora adicional',ty:'rs'},
+ {k:'pacotes',q:'Pacotes que vocês já vendem',ty:'a',ph:'Nome, o que inclui e valor'},
+ {k:'sinal',q:'Sinal para reservar a data',ty:'t',ph:'Ex.: 50% ou R$ 100'},
+ {k:'parcela',q:'Parcelamento',ty:'t',ph:'Ex.: até 3x no cartão'},
+ {k:'pagto',q:'Formas de pagamento',ty:'m',o:['Pix','Cartão de crédito','Cartão de débito','Dinheiro']}]},
+{t:'Agenda e regras',d:'O site já tem agenda de dias livres. Essas regras aparecem junto e evitam discussão no WhatsApp.',f:[
+ {k:'antecede',q:'Com quanto tempo de antecedência pedem para reservar?',ty:'t',ph:'Ex.: 15 dias'},
+ {k:'dias',q:'Dias em que atendem',ty:'m',o:['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo','Feriados']},
+ {k:'por_dia',q:'Quantos eventos conseguem fazer no mesmo dia?',h:'Hoje a agenda marca o dia inteiro como ocupado quando um evento é confirmado.',ty:'c',o:['Só 1 por dia','2 por dia','3 ou mais por dia']},
+ {k:'sinal_dev',q:'O sinal é devolvido se a família desistir?',ty:'c',o:['Sim','Não','Depende do prazo']},
+ {k:'remarca',q:'Até quantos dias antes dá para remarcar sem perder o sinal?',ty:'t'},
+ {k:'atraso',q:'E se a festa atrasar e os personagens tiverem que esperar?',ty:'t'},
+ {k:'chuva',q:'Evento ao ar livre: o que acontece se chover?',ty:'t'},
+ {k:'espaco',q:'O que precisam no local? (lugar para trocar de roupa, água, estacionamento…)',ty:'a'},
+ {k:'contrato',q:'Fazem contrato por escrito?',ty:'c',o:SN}]},
+{t:'Como funciona a festa',d:'Vira o passo a passo “Três passos até a surpresa” e ajuda a família a se preparar.',f:[
+ {k:'chegada',q:'Como é a chegada dos personagens?',ty:'a',ph:'Entrada surpresa, música, horário combinado…'},
+ {k:'faz',q:'O que os personagens fazem durante a festa?',ty:'m',o:['Dançam','Tiram fotos','Brincam com as crianças','Cantam parabéns','Entregam presente','Fazem coreografia']},
+ {k:'tempo',q:'Duração mais comum de uma apresentação',ty:'t',ph:'Ex.: 1 hora'},
+ {k:'medo',q:'E se a criança tiver medo do personagem?',ty:'a'},
+ {k:'passos_ok',q:'Os 3 passos do site (Escolha a turma, Reserve a data, Viva essa magia) estão certos?',ty:'c',o:['Sim','Mudar (explico abaixo)']},
+ {k:'passos_obs',q:'O que mudar?',ty:'t'}]},
+{t:'Números e depoimentos',d:'Número inventado não pode ficar no ar, então coloquem só o que for real.',f:[
+ {k:'n_eventos',q:'Quantos eventos já fizeram, mais ou menos?',ty:'t'},
+ {k:'n_criancas',q:'Quantas crianças já atenderam (se souberem)?',ty:'t'},
+ {k:'google',q:'Nota e quantidade de avaliações no Google',ty:'t',ph:'Ex.: 5,0 com 40 avaliações'},
+ {k:'depo',q:'Depoimentos de clientes',h:'Mandem 3 a 6 prints (WhatsApp ou Google) junto com as fotos, com autorização.',ty:'c',o:['Mandamos os prints','Não temos agora']},
+ {k:'seguid',q:'Mostrar o número de seguidores do Instagram?',ty:'c',o:SN},
+ {k:'clientes',q:'Hotéis, lojas ou empresas conhecidas que já contrataram vocês e podem aparecer no site',ty:'t'}]},
+{t:'Dúvidas frequentes',d:'Respondam do jeito de vocês, em uma ou duas frases. Isso corta muita mensagem repetida no WhatsApp.',f:[
+ {k:'f_idade',q:'A partir de que idade a criança aproveita?',ty:'t'},
+ {k:'f_roupa',q:'As fantasias são higienizadas? Como?',ty:'t'},
+ {k:'f_calor',q:'Festa no calor ou ao ar livre tem problema?',ty:'t'},
+ {k:'f_tema',q:'Conseguem um personagem que vocês ainda não têm?',ty:'t'},
+ {k:'f_foto',q:'A família pode filmar e postar?',ty:'t'},
+ {k:'f_outra',q:'Outra pergunta que recebem toda semana (e a resposta)',ty:'a'}]},
+{t:'Visual e mudanças',d:'O que querem mudar no site que já está no ar.',f:[
+ {k:'mudar',q:'O que querem mudar no site?',ty:'a',ph:'Textos, fotos, cores, seções…',r:1},
+ {k:'gostou',q:'O que mais gostaram no site?',ty:'t'},
+ {k:'cor',q:'As cores de hoje (azul céu e tons claros)',ty:'c',o:['Manter','Usar as cores da logo','Outra (escrevo abaixo)']},
+ {k:'cor_qual',q:'Quais cores?',ty:'t'},
+ {k:'refs',q:'Sites ou perfis que vocês acham bonitos',ty:'a',ph:'Cole os links'},
+ {k:'nao_quer',q:'Algo que NÃO querem ver no site',ty:'t'},
+ {k:'tom',q:'Textos do site',ty:'c',o:['Mais divertidos','Mais profissionais','Do jeito que está']}]},
+{t:'Painel e extras',d:'Últimas perguntas, prometo.',f:[
+ {k:'emails',q:'E-mails que vão entrar no painel de gestão',h:'Cada pessoa cria o próprio acesso. Hoje está liberado o vivafestakids1@gmail.com.',ty:'a',r:1},
+ {k:'quem_agenda',q:'Quem vai responder os pedidos da agenda?',ty:'c',o:['Nathan','Paulo','Os dois']},
+ {k:'dominio',q:'Já têm domínio (ex.: vivafestakids.com.br)?',ty:'c',o:['Já temos (escrevo abaixo)','Não temos','Queremos comprar']},
+ {k:'dominio_obs',q:'Qual domínio, ou 2 a 3 opções que preferem',ty:'t'},
+ {k:'gmn',q:'Já têm perfil no Google Meu Negócio?',ty:'c',o:['Sim','Não','Não sei']},
+ {k:'obs',q:'Mais alguma coisa que querem falar?',ty:'a'}]}
+];
+
+const GUIDE=`<details class="guide"><summary>Guia das fotos: o que mandar e como tirar</summary><div class="gb">
+<h4>1. Cada personagem sozinho</h4><ul><li><b>Corpo inteiro, de frente</b>, do pé à cabeça, sem cortar nada.</li><li><b>Fundo liso</b> (parede clara, sem móveis atrás). Assim dá para recortar certinho e colocar no site.</li><li>Uma pose parada e uma acenando ou fazendo um gesto.</li></ul>
+<h4>2. Cada turma reunida</h4><ul><li>Os personagens da turma lado a lado, de corpo inteiro.</li><li>Mesmo fundo liso, de frente, câmera na altura do peito.</li></ul>
+<h4>3. Em festas e eventos</h4><ul><li>A entrada surpresa, o parabéns, o abraço no aniversariante.</li><li>Personagens com a decoração da festa atrás.</li><li>Eventos em hotel, loja ou empresa.</li><li>Prefira fotos <b>de longe ou de costas</b> para as crianças, ou só com autorização da família.</li></ul>
+<h4>4. Vocês</h4><ul><li>Uma foto do Nathan e do Paulo juntos, sem fantasia.</li><li>Peça para alguém tirar. Selfie não serve aqui.</li></ul>
+<h4>5. Vídeos curtos (opcional)</h4><ul><li>A entrada dos personagens, filmada na vertical.</li><li>Reação das crianças (com autorização). 10 a 30 segundos.</li></ul>
+<h4>Como tirar</h4><ul><li><b>Luz de dia ou de janela, sem flash.</b></li><li><b>Câmera de trás</b> do celular. Toque na tela para focar.</li><li><b>Câmera reta</b>, sem inclinar.</li><li><b>Sem filtro e sem marca d’água.</b></li></ul>
+<h4>Evite</h4><ul><li>Foto tremida, escura ou contra a luz.</li><li>Print do Instagram ou foto que passou pelo WhatsApp (perde qualidade).</li><li>Rosto de criança sem autorização dos pais.</li></ul>
+</div></details>`;
+
+let S={},step=-1,tt;
+const $=i=>document.getElementById(i);
+const N=SECS.length;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const filled=f=>{const v=S[f.k];if(f.ty==='sty'||f.ty==='pct')return v&&Object.values(v).some(x=>x!=='');if(f.ty==='m')return v&&v.length;return v!=null&&String(v).trim()!==''};
+const secState=s=>{const fs=SECS[s].f,n=fs.filter(filled).length,req=fs.filter(f=>f.r&&!filled(f)).length;return n===0?'':req?'part':'done'};
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify({S,step}))}catch(e){}}
+
+function chips(name,opts,val,multi){return '<div class="chips">'+opts.map((o,i)=>{const id=name+'-'+i,ch=multi?(val||[]).includes(o):val===o;return `<input type="${multi?'checkbox':'radio'}" name="${name}" id="${id}" value="${esc(o)}"${ch?' checked':''}><label for="${id}">${esc(o)}</label>`}).join('')+'</div>'}
+
+function field(f){
+ const id='f-'+f.k,req=f.r?'<span class="req">obrigatório</span>':'',hint=f.h?`<span class="hint">${esc(f.h)}</span>`:'',v=S[f.k];
+ if(f.ty==='sty'){const o=v||{};return `<div class="q"><div class="ql">Estilos que você faz</div><div class="sty">${f.o.map((s,i)=>`<div class="row" data-sty="${esc(s)}"><div class="nm">${esc(s)}</div>${chips(id+'-'+i,['Não faço','Faço','Carro-chefe'],o[s])}</div>`).join('')}</div></div>`}
+ if(f.ty==='pct'){const o=v||{};return `<div class="q"><div class="ql">${esc(f.q)}</div>${hint}<div class="sty">${f.o.map((s,i)=>`<div class="row"><label class="nm" for="${id}-${i}">${esc(s)}</label><div class="num"><input type="text" inputmode="numeric" id="${id}-${i}" data-pct="${esc(s)}" placeholder="0" value="${esc(o[s]??'')}"><b>%</b></div></div>`).join('')}</div></div>`}
+ if(f.ty==='c'||f.ty==='m')return `<div class="q"><div class="ql">${esc(f.q)}${req}</div>${hint}${chips(id,f.o,v,f.ty==='m')}</div>`;
+ const val=esc(v??''),ph=f.ph?` placeholder="${esc(f.ph)}"`:'';
+ let inp;
+ if(f.ty==='a')inp=`<textarea id="${id}"${ph}>${val}</textarea>`;
+ else if(f.ty==='rs')inp=`<div class="num"><b>R$</b><input type="text" inputmode="numeric" id="${id}"${ph} value="${val}"></div>`;
+ else if(f.ty==='n')inp=`<div class="num"><input type="text" inputmode="numeric" id="${id}"${ph} value="${val}">${f.suf?`<b>${f.suf}</b>`:''}</div>`;
+ else inp=`<input type="${f.ty==='t'?'text':f.ty}" id="${id}"${ph} value="${val}"${f.ty==='email'?' autocomplete="email"':''}>`;
+ return `<div class="q"><label for="${id}">${esc(f.q)}${req}</label>${hint}${inp}</div>`;
+}
+
+function stepsRow(only){return '<div class="steps">'+SECS.map((s,i)=>only&&!only.includes(i)?'':`<button type="button" class="jump ${secState(i)}" data-go="${i}"><span class="d"></span>${esc(s.t)}</button>`).join('')+'</div>'}
+
+function render(){
+ const m=$('main');let h;
+ if(step<0){
+  h=`<div class="kick">Oi, Nathan e Paulo</div><h1>Bora deixar o site com a cara de vocês.</h1><p class="lead">São ${N} etapas rápidas, com perguntas curtas. Quase tudo é tocar numa opção. Leva uns 20 minutos.</p>
+  <ul class="intro-list"><li><b>1</b><span>Respondam o que souberem. Pulou alguma? Sem problema, dá para voltar.</span></li><li><b>2</b><span>Fica tudo salvo sozinho neste celular. Pode fechar e continuar depois.</span></li><li><b>3</b><span>No final, um botão manda todas as respostas pelo WhatsApp para o Kauã.</span></li></ul>
+  ${Object.keys(S).length?'<p class="kick">Vocês já começaram. Continuem de onde pararam:</p>'+stepsRow():''}`;
+ }else if(step<N){
+  const s=SECS[step];
+  h=`<div class="kick">Etapa ${step+1} de ${N}</div><h2>${esc(s.t)}</h2><p class="lead">${esc(s.d)}</p>${s.guide?GUIDE:''}${s.f.map(field).join('')}`;
+ }else{
+  const all=SECS.flatMap(s=>s.f),done=all.filter(filled).length,miss=SECS.map((s,i)=>s.f.some(f=>f.r&&!filled(f))?i:-1).filter(i=>i>=0);
+  const msg=build(),href='https://wa.me/'+NUM+'?text='+encodeURIComponent(msg);
+  h=`<div class="kick">Última etapa</div><h2>Tudo pronto para enviar.</h2><p class="lead">Confiram se ficou faltando algo e toquem em enviar. O WhatsApp abre com a mensagem já escrita.</p>
+  <div class="sum"><div><b>${done}</b><span>de ${all.length} respostas</span></div><div><b>${miss.length?miss.length:'✓'}</b><span>${miss.length?'etapas com obrigatório vazio':'obrigatórios em dia'}</span></div></div>
+  ${miss.length?`<div class="miss"><p>Faltam campos obrigatórios em:</p>${stepsRow(miss)}</div>`:''}
+  <div class="send"><a class="btn wa" id="wa" href="${esc(href)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>Enviar pelo WhatsApp</a>
+  <button class="btn ghost" id="copy" type="button">Copiar as respostas</button></div>
+  <p class="note">Depois de enviar a mensagem, mandem as fotos e a logo na mesma conversa, como <b>documento</b>, para não perder qualidade.</p>
+  <h2 style="font-size:22px;margin-top:26px">Prévia da mensagem</h2><pre class="prev" id="prev">${esc(msg)}</pre>`;
+ }
+ m.innerHTML='<div class="fade">'+h+'</div>';
+ $('back').hidden=step<0;
+ $('next').textContent=step<0?(Object.keys(S).length?'Continuar':'Começar'):step<N-1?'Próximo':step===N-1?'Revisar e enviar':'Voltar ao início';
+ $('cnt').textContent=step<0?'':step<N?`${step+1}/${N}`:'Envio';
+ $('bar').style.width=(step<0?0:Math.min(100,(step+1)/(N+1)*100))+'%';
+}
+
+function build(){
+ const out=['*Briefing do site — Viva Festa Kids*',''];
+ SECS.forEach((s,i)=>{
+  const L=[];
+  s.f.forEach(f=>{
+   if(!filled(f))return;const v=S[f.k];
+   if(f.ty==='sty'){const fz=Object.entries(v).filter(([,x])=>x==='Faço').map(([k])=>k),cc=Object.entries(v).filter(([,x])=>x==='Carro-chefe').map(([k])=>k);if(cc.length)L.push('• Carro-chefe: '+cc.join(', '));if(fz.length)L.push('• Também faz: '+fz.join(', '));return}
+   if(f.ty==='pct'){L.push('• '+f.q.replace(' (em %)','')+':');Object.entries(v).forEach(([k,x])=>{if(x!=='')L.push('   – '+k+': '+x+'%')});return}
+   const val=f.ty==='m'?v.join(', '):f.ty==='rs'?'R$ '+v:f.suf?v+' '+f.suf:String(v).trim();
+   L.push('• '+f.q+': '+val);
+  });
+  if(L.length)out.push('*'+(i+1)+'. '+s.t+'*',...L,'');
+ });
+ return out.join('\n').trim();
+}
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
+function go(n){step=n;save();render();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+
+function upd(e){
+ const t=e.target;if(step<0||step>=N||!t.id&&!t.name)return;
+ const sec=SECS[step];
+ if(t.dataset.pct){const f=sec.f.find(f=>f.ty==='pct');S[f.k]={...(S[f.k]||{}),[t.dataset.pct]:t.value.trim()}}
+ else{
+  const row=t.closest('[data-sty]');
+  if(row){const f=sec.f.find(f=>f.ty==='sty');S[f.k]={...(S[f.k]||{}),[row.dataset.sty]:t.value}}
+  else{
+   const key=(t.name||t.id).replace(/^f-/,'');const f=sec.f.find(f=>f.k===key);if(!f)return;
+   if(f.ty==='m')S[key]=[...document.querySelectorAll(`input[name="${t.name}"]:checked`)].map(x=>x.value);
+   else S[key]=t.value;
+  }
+ }
+ save();
+}
+
+function start(d){
+ let st=d&&d.S?d:null;
+ if(!st){try{st=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
+ if(st){S=st.S||{};step=Math.max(-1,Math.min(N,st.step|0));if(step>=0&&step<=N&&st.step==null)step=-1}
+ render();
+}
+
+document.addEventListener('input',upd);
+document.addEventListener('change',upd);
+document.addEventListener('click',async e=>{
+ const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go);return}
+ if(e.target.closest('#copy')){const txt=build();try{await navigator.clipboard.writeText(txt);toast('Respostas copiadas')}catch(_){const r=document.createRange();r.selectNodeContents($('prev'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Texto selecionado. Toque em copiar.')}}
+});
+$('next').addEventListener('click',()=>go(step>=N?-1:step+1));
+$('back').addEventListener('click',()=>go(Math.max(-1,step-1)));
+
+window.claude?.hot?.snapshot?.(()=>({S,step}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
