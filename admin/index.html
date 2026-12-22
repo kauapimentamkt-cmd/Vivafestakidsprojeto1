@@ -92,8 +92,8 @@ nav.tabs button[aria-current=page]{color:var(--ink);font-weight:500}
 .meta{font-size:13px;color:var(--soft);text-align:center;margin:20px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* visão geral e agenda */
-nav.tabs .wrap{grid-template-columns:repeat(6,1fr);padding:0 2px}
-nav.tabs button{font-size:11px;position:relative;padding:0}
+nav.tabs .wrap{grid-template-columns:repeat(7,1fr);padding:0 2px}
+nav.tabs button{font-size:11px;position:relative;padding:0}@media(max-width:359px){nav.tabs button{font-size:10px}}
 nav.tabs button svg{width:22px;height:22px}
 nav.tabs button i{position:absolute;top:7px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d4570b;color:#fff;font:600 11px/18px Inter,sans-serif;font-style:normal}
 .kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
@@ -147,6 +147,10 @@ details.card summary h2{margin:0}details.card summary h2::after{content:" ›";c
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .link.del{color:var(--bad);display:block;margin:10px auto 0}
 @media(min-width:600px){.kpi{grid-template-columns:repeat(4,1fr)}.sh{align-items:center}.sh .box{border-radius:24px}}
+/* músicas */
+.mu audio{width:100%;height:44px;display:block;margin-top:4px}
+.up{position:relative}.up input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0;width:100%}.up:focus-within{outline:3px solid #7aa6d6;outline-offset:2px}.up.load{opacity:.6;pointer-events:none}
+.sw{display:flex;align-items:center;gap:14px;cursor:pointer}.sw div{flex:1}.sw b{font-weight:500}.sw small{display:block;color:var(--soft);font-size:14px;margin-top:2px}.sw input{appearance:none;-webkit-appearance:none;margin:0;width:50px;height:30px;border-radius:15px;background:#cfd8e3;position:relative;flex:none;cursor:pointer;transition:background .2s}.sw input::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}.sw input:checked{background:var(--ok)}.sw input:checked::after{transform:translateX(20px)}
 </style>
 </head>
 <body>
@@ -189,6 +193,7 @@ details.card summary h2{margin:0}details.card summary h2::after{content:" ›";c
   <button data-t="textos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Textos</button>
   <button data-t="turmas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.3-.2 4.1 1.3 4.7 4.3"/></svg>Turmas</button>
   <button data-t="locais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>Locais</button>
+  <button data-t="musicas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>Músicas</button>
   <button data-t="contatos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/></svg>Contatos</button>
  </div></nav>
 </div>
@@ -260,7 +265,7 @@ $('pubB').onclick=async()=>{const b=$('pubB');b.disabled=true;b.textContent='Pub
  const{data,error}=await sb.from('vfk_site').update({data:novo}).eq('id',1).select('updated_at,updated_by');
  b.disabled=false;b.textContent='Publicar';
  if(error||!data?.length)return toast(error?traduz(error):'Sem permissão para publicar.',true);
- salvo=JSON.stringify(novo);D._em=data[0].updated_at;D._por=data[0].updated_by;marca();toast('Publicado. Já está no site.');if(aba==='textos')desenha()};
+ limpaMusicas(JSON.parse(salvo),novo);salvo=JSON.stringify(novo);D._em=data[0].updated_at;D._por=data[0].updated_by;marca();toast('Publicado. Já está no site.');if(aba==='textos')desenha()};
 addEventListener('beforeunload',e=>{if(sujo()){e.preventDefault();e.returnValue=''}});
 
 /* ---------- fotos: reduz no celular antes de enviar ---------- */
@@ -276,6 +281,27 @@ async function enviaFoto(file,pasta){
 async function trocaFoto(inp,obj,pasta){const f=inp.files[0];if(!f)return;const ph=inp.closest('.ph');ph.classList.add('load');
  try{obj.img=await enviaFoto(f,pasta);ph.querySelector('img').src=obj.img;marca();toast('Foto trocada. Toque em Publicar para ir ao site.')}
  catch(e){toast(traduz(e),true)}finally{ph.classList.remove('load');inp.value=''}}
+
+/* ---------- músicas ---------- */
+const MAXMUS=10,MAXMB=15,TIPOMUS={mp3:'audio/mpeg',m4a:'audio/mp4'};
+const faixas=()=>D.musica?.faixas||[];
+async function enviaMusicas(inp){const fs=[...inp.files];if(!fs.length)return;const bx=inp.closest('.up'),rot=bx.querySelector('span'),dono=D;let ok=0,erro='';bx.classList.add('load');
+ for(const[n,f]of fs.entries()){
+  if(faixas().length>=MAXMUS){erro=`O limite é de ${MAXMUS} músicas.`;break}
+  const ext=(f.name.split('.').pop()||'').toLowerCase(),tipo=TIPOMUS[ext];
+  if(!tipo){erro=`"${f.name}" não é MP3 nem M4A.`;continue}
+  if(f.size>MAXMB*1048576){erro=`"${f.name}" passa de ${MAXMB} MB.`;continue}
+  rot.textContent=fs.length>1?`Enviando ${n+1} de ${fs.length}…`:'Enviando…';
+  try{const nome=`musicas/${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
+   const{error}=await sb.storage.from(BUCKET).upload(nome,f.slice(0,f.size,tipo),{contentType:tipo,cacheControl:'31536000'});if(error)throw error;
+   if(D!==dono)return;D.musica??={auto:true,faixas:[]};D.musica.faixas??=[];
+   D.musica.faixas.push({nome:f.name.replace(/\.[^.]+$/,'').replace(/_+/g,' ').trim().slice(0,60)||'Música',url:sb.storage.from(BUCKET).getPublicUrl(nome).data.publicUrl});ok++;marca()
+  }catch(e){erro=traduz(e)}}
+ if(aba==='musicas')desenha();
+ if(erro)toast(erro,true);else toast(`${ok>1?ok+' músicas enviadas':'Música enviada'}. Toque em Publicar para ir ao site.`)}
+// depois de publicar, apaga do servidor as músicas que saíram do site
+function limpaMusicas(antes,agora){const p=u=>u.split(`/public/${BUCKET}/`)[1],fica=new Set((agora.musica?.faixas||[]).map(f=>f.url));
+ const v=(antes.musica?.faixas||[]).map(f=>f.url).filter(u=>!fica.has(u)).map(p).filter(x=>x?.startsWith('musicas/'));if(v.length)sb.storage.from(BUCKET).remove(v).catch(()=>{})}
 
 /* ---------- telas ---------- */
 const campo=(rot,cam,val,o={})=>`<label class="f">${rot}${o.area?`<textarea data-c="${cam}" rows="${o.rows||3}" maxlength="${o.max||400}">${esc(val)}</textarea>`:`<input data-c="${cam}" value="${esc(val)}" maxlength="${o.max||120}" ${o.tipo?`type="${o.tipo}" inputmode="${o.tipo==='tel'?'tel':'text'}"`:''}>`}${o.dica?`<small>${o.dica}</small>`:''}</label>`;
@@ -302,6 +328,11 @@ function desenha(){const t=$('tela');document.querySelectorAll('nav.tabs button'
   <div class="f" style="margin-top:12px">Parte da foto que aparece<div class="pos">${POS.map(([v,n])=>`<button type="button" data-pos="${v}" data-i="${i}" aria-pressed="${(o.pos||'50% 50%')===v}">${n}</button>`).join('')}</div></div>
   <div class="acts">${ic('up',i,'Subir',i===0)}${ic('down',i,'Descer',i===D.onde.length-1)}${ic('del',i,'Remover',D.onde.length<=1)}</div></div>`).join('')}
   ${D.onde.length<6?'<button class="b ghost" id="addL" type="button">Adicionar tipo de evento</button>':''}`}
+ if(aba==='musicas'){const M=faixas();t.innerHTML=`<h1 class="tit">Músicas</h1><p class="lead">Tocam no site nesta ordem. Acabou uma, entra a próxima, e depois da última volta para a primeira.</p>
+  ${M.length?M.map((o,i)=>`<div class="card mu"><div class="num">Música ${i+1} de ${M.length}</div>${campo('Nome que aparece no site',`musica.faixas.${i}.nome`,o.nome,{max:60})}<audio controls preload="none" src="${esc(o.url)}"></audio>
+  <div class="acts">${ic('up',i,'Subir',i===0)}${ic('down',i,'Descer',i===M.length-1)}${ic('del',i,'Remover música')}</div></div>`).join(''):'<div class="card"><p class="vz">Nenhuma música ainda. Enquanto estiver vazio, o botão de música não aparece no site.</p></div>'}
+  ${M.length<MAXMUS?`<label class="b ${M.length?'ghost':''} up"><span>Adicionar músicas</span><input type="file" id="muF" accept=".mp3,.m4a,audio/mpeg,audio/mp4,audio/x-m4a" multiple></label><p class="meta" style="margin:10px 0 14px">Arquivos MP3 ou M4A, até ${MAXMB} MB cada. Dá para escolher várias de uma vez.</p>`:`<p class="meta">Limite de ${MAXMUS} músicas. Remova uma para adicionar outra.</p>`}
+  ${M.length?`<div class="card"><label class="sw"><div><b>Começar sozinha</b><small>Começa no primeiro toque da pessoa na tela. Desligado, só toca se ela apertar o botão.</small></div><input type="checkbox" role="switch" id="muA" ${D.musica.auto!==false?'checked':''}></label></div>`:''}`}
  if(aba==='contatos'){const c=D.contato;t.innerHTML=`<h1 class="tit">Contatos</h1><p class="lead">Os botões de WhatsApp do site levam a esses números, com a mensagem do orçamento já pronta.</p>
   ${c.pessoas.map((p,i)=>`<div class="card"><div class="num">WhatsApp ${i+1}</div>${campo('Nome',`contato.pessoas.${i}.nome`,p.nome,{max:40})}${campo('WhatsApp com DDD',`contato.pessoas.${i}.fone`,fone(p.fone),{tipo:'tel',max:20,dica:'Exemplo: (24) 99214-8745'})}
   <div class="acts">${ic('up',i,'Subir',i===0)}${ic('down',i,'Descer',i===c.pessoas.length-1)}${ic('del',i,'Remover contato',c.pessoas.length<=1)}</div></div>`).join('')}
@@ -309,12 +340,13 @@ function desenha(){const t=$('tela');document.querySelectorAll('nav.tabs button'
   <div class="card"><h2>Outros</h2>${campo('Frase da área de contato','contato.sub',c.sub,{area:1,rows:2,max:120})}${campo('Instagram','contato.instagram','@'+String(c.instagram||'').replace(/^@/,''),{max:40,dica:'O link do Instagram no rodapé do site.'})}</div>`}
  scrollTo(0,0);marca()}
 const fone=f=>{f=String(f||'').replace(/\D/g,'');if(f.length>11&&f.startsWith('55'))f=f.slice(2);return f.length>=10?`(${f.slice(0,2)}) ${f.slice(2,-4)}-${f.slice(-4)}`:f};
-const lista=()=>aba==='turmas'?D.turmas:aba==='locais'?D.onde:D.contato.pessoas;
+const lista=()=>aba==='turmas'?D.turmas:aba==='locais'?D.onde:aba==='musicas'?faixas():D.contato.pessoas;
 
 function setar(cam,v){const p=cam.split('.');let o=D;for(let i=0;i<p.length-1;i++)o=o[p[i]];
  const k=p.at(-1);if(k==='fone')v=v.replace(/\D/g,'');if(k==='instagram')v=v.trim().replace(/^@/,'').replace(/.*instagram\.com\//,'').replace(/[/?].*$/,'');o[k]=v;marca()}
 $('tela').addEventListener('input',e=>{const c=e.target.dataset.c;if(c)setar(c,e.target.value)});
-$('tela').addEventListener('change',e=>{const f=e.target.dataset.foto;if(f)trocaFoto(e.target,lista()[+e.target.dataset.i],f)});
+$('tela').addEventListener('change',e=>{if(e.target.id==='muF')return enviaMusicas(e.target);if(e.target.id==='muA'){D.musica.auto=e.target.checked;return marca()}
+ const f=e.target.dataset.foto;if(f)trocaFoto(e.target,lista()[+e.target.dataset.i],f)});
 $('tela').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const L=lista(),i=+b.dataset.i;
  if(b.dataset.a==='up'&&i>0){[L[i-1],L[i]]=[L[i],L[i-1]];desenha()}
  else if(b.dataset.a==='down'&&i<L.length-1){[L[i+1],L[i]]=[L[i],L[i+1]];desenha()}
@@ -324,6 +356,8 @@ $('tela').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  else if(b.id==='addL'){D.onde.push({img:'img/g3.webp',pos:'50% 50%',titulo:'Novo tipo de evento',texto:'Escreva uma frase curta.'});desenha();scrollTo(0,document.body.scrollHeight)}
  else if(b.id==='addC'){D.contato.pessoas.push({nome:'',fone:''});desenha();scrollTo(0,document.body.scrollHeight)}});
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{aba=b.dataset.t;desenha()});
+// ouvindo uma, pausa as outras
+document.addEventListener('play',e=>document.querySelectorAll('.mu audio').forEach(a=>a!==e.target&&a.pause()),true);
 addEventListener('scroll',()=>$('hd').classList.toggle('sc',scrollY>4),{passive:true});
 
 /* ---------- agenda e visão geral ---------- */
@@ -386,7 +420,7 @@ function telaInicio(t){const P=pendentes(),X=proximos(),m=hoje().slice(0,7),noMe
  <div class="card vg"><h2>Como o site está agora</h2>
   <div class="vgh"><b>${esc(h.titulo||'').replace(/\n/g,'<br>')}</b><p>${esc(h.sub||'')}</p></div>
   <div class="vgt">${D.turmas.map(x=>`<figure><img src="${esc(src(x.img))}" alt="" loading="lazy"><figcaption>${esc(x.nome)}</figcaption></figure>`).join('')}</div>
-  <ul class="vgl"><li><span>Turmas</span><b>${D.turmas.length}</b></li><li><span>Tipos de evento</span><b>${D.onde.length}</b></li><li><span>WhatsApp no site</span><b>${esc(D.contato.pessoas.map(p=>prim(p.nome)).filter(Boolean).join(' e ')||'—')}</b></li><li><span>Instagram</span><b>@${esc(String(D.contato.instagram||'').replace(/^@/,'')||'—')}</b></li><li><span>Agenda no site</span><b>${agErro?'desligada':'ligada'}</b></li>${pub?`<li><span>Última publicação</span><b>${esc(pub)}</b></li>`:''}</ul>
+  <ul class="vgl"><li><span>Turmas</span><b>${D.turmas.length}</b></li><li><span>Tipos de evento</span><b>${D.onde.length}</b></li><li><span>WhatsApp no site</span><b>${esc(D.contato.pessoas.map(p=>prim(p.nome)).filter(Boolean).join(' e ')||'—')}</b></li><li><span>Instagram</span><b>@${esc(String(D.contato.instagram||'').replace(/^@/,'')||'—')}</b></li><li><span>Músicas</span><b>${faixas().length||'nenhuma'}</b></li><li><span>Agenda no site</span><b>${agErro?'desligada':'ligada'}</b></li>${pub?`<li><span>Última publicação</span><b>${esc(pub)}</b></li>`:''}</ul>
   <div class="acts"><a class="b ghost small" href="${esc(SITE)}" target="_blank" rel="noopener">Ver site</a><button class="b ghost small" data-ag="ir" data-t="textos" type="button">Editar textos</button><button class="b ghost small" data-ag="ir" data-t="turmas" type="button">Trocar fotos</button></div></div>`}
 
 function telaAgenda(t){if(!mesV){const d=new Date();mesV=new Date(d.getFullYear(),d.getMonth(),1)}if(!diaSel)diaSel=hoje();
