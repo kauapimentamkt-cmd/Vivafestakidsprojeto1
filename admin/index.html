@@ -200,6 +200,7 @@ details.card summary h2{margin:0}details.card summary h2::after{content:" ›";c
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="supabase.js"></script>
+<script src="../turmas.js"></script>
 <script>
 const SB='https://oobymwilxmlnrfnytezl.supabase.co',KEY='sb_publishable_YFuCHZzuT1sNTTC-Ap-juw_Hw0vPkuK',BUCKET='vfk';
 const sb=supabase.createClient(SB,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'vfk-painel'}});
@@ -255,7 +256,7 @@ async function abrir0(){
  if(e1||!ok){await sb.auth.signOut({scope:'local'});telaLogin('entrar');return msg('lgMsg','Este e-mail ainda não tem permissão para o painel. Peça ao Kauã para liberar.','bad')}
  const{data,error}=await sb.from('vfk_site').select('data,updated_at,updated_by').eq('id',1).single();
  if(error){toast(traduz(error),true);return}
- D=data.data;salvo=JSON.stringify(D);D._em=data.updated_at;D._por=data.updated_by;ver('vApp');desenha();carregaAg()}
+ D=data.data;salvo=JSON.stringify(D);turmasNovas(D);D._em=data.updated_at;D._por=data.updated_by;ver('vApp');desenha();carregaAg()}
 const limpo=()=>{const c=structuredClone(D);delete c._em;delete c._por;return c};
 const sujo=()=>D&&JSON.stringify(limpo())!==JSON.stringify(limpa(JSON.parse(salvo)));
 const limpa=o=>{delete o._em;delete o._por;return o};

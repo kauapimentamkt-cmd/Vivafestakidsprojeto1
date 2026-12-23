@@ -7,7 +7,7 @@
 <meta property="og:description" content="Personagens vivos para festas e eventos em Angra dos Reis e região. Escolha a turma e peça seu orçamento.">
 <link rel="canonical" href="https://vivafestakids.com.br/">
 <meta property="og:url" content="https://vivafestakids.com.br/">
-<meta property="og:image" content="https://vivafestakids.com.br/img/previa.jpg">
+<meta property="og:image" content="https://vivafestakids.com.br/img/previa-turma.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -51,7 +51,20 @@ nav div a:hover,nav div a:active,nav div a:focus-visible{background:#ffffff38}na
 .bar.on{transform:none;visibility:visible}.bar nav{padding-block:8px}.bar nav b,.bar nav div a{color:var(--ink)}.bar nav div a:hover,.bar nav div a:focus-visible{background:#eef3f9}
 @media(max-width:760px){.bar nav{padding-block:8px}.bar nav div{display:none}}
 </style>
-<header class="bar" id="bar"><nav class="w" aria-label="Menu fixo"><b><img src="img/logo.webp" width="40" height="40" alt="" style="border-radius:50%">Viva Festa Kids</b><div><a href="#sobre">Sobre</a><a href="#personagens">Personagens</a><a href="#agenda">Agenda</a></div><a class="btn" href="#contato">Pedir orçamento</a></nav></header>
+<style>
+/* turma completa na capa */
+.hi .tu{width:92%;left:4%;bottom:4%;aspect-ratio:3761/933;-webkit-mask:none;mask:none;animation:none}
+.hi .tu div{position:absolute;bottom:0;aspect-ratio:var(--r)}
+.fa{left:-0.027%;width:52.805%;--r:1986/933}.fb{left:49.960%;width:50.066%;--r:1883/933}
+.hi .tu div::before{content:"";position:absolute;inset:auto 1% -2.5% 1%;height:9%;background:radial-gradient(50% 50%,#2b3d6652,#2b3d6600);transition:opacity .6s}
+.hi .tu img{position:absolute;height:auto;transform-origin:50% 100%;-webkit-mask:none;mask:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media(max-width:760px){.hi{padding-top:64px;margin-top:0}.hi .tu{width:min(96vw,570px);left:50%;transform:translateX(-50%);bottom:3%;aspect-ratio:auto;height:0;top:auto}
+ .hi .tu div{width:100%;left:0}.hi .tu .fa{width:97%;left:1.5%;bottom:calc(min(96vw,570px)*.335)}.hi .tu .fb{bottom:0}.hi .tu .fa::before{display:none}}
+@media(min-width:761px){.hi{width:clamp(760px,calc((100svh - 400px)*2.05),1500px);max-width:100%;margin-top:14px}.hi>img{-webkit-mask:linear-gradient(#000 48%,#000c 62%,#0007 76%,#0002 90%,#0000 99%),linear-gradient(90deg,#0000,#000 9% 91%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#000 48%,#000c 62%,#0007 76%,#0002 90%,#0000 99%) intersect,linear-gradient(90deg,#0000,#000 9% 91%,#0000)}
+ .hi .tu{width:min(94vw,112%);left:50%;transform:translateX(-50%)}}
+@keyframes pulo{0%,100%{transform:none}18%{transform:scale(1.05,.94)}48%{transform:translateY(-13%) scale(.97,1.04)}78%{transform:scale(1.05,.95)}}
+.hi .tu img.p{animation:pulo .6s ease-in-out;z-index:2}
+</style><header class="bar" id="bar"><nav class="w" aria-label="Menu fixo"><b><img src="img/logo.webp" width="40" height="40" alt="" style="border-radius:50%">Viva Festa Kids</b><div><a href="#sobre">Sobre</a><a href="#personagens">Personagens</a><a href="#agenda">Agenda</a></div><a class="btn" href="#contato">Pedir orçamento</a></nav></header>
 <style>
 /* vidro do menu, no estilo do iPhone */
 nav div a,nav .btn{position:relative;-webkit-backdrop-filter:blur(16px) saturate(115%);backdrop-filter:blur(16px) saturate(115%);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
@@ -67,7 +80,7 @@ nav div a:active,nav .btn:active{transform:scale(.95)}
 <section class="hero" id="inicio">
 <nav class="w" aria-label="Menu"><b><img src="img/logo.webp" width="44" height="44" alt="" style="border-radius:50%">Viva Festa Kids</b><div><a href="#sobre">Sobre</a><a href="#personagens">Personagens</a><a href="#agenda">Agenda</a></div><a class="btn" href="#contato">Pedir orçamento</a></nav>
 <div class="ht w c"><h1 id="h1">A magia da sua festa<br>começa aqui.</h1><p id="hsub">Personagens vivos para festas e eventos em Angra dos Reis e região.</p></div>
-<div class="hi"><img src="img/topo.webp" width="1800" height="900" alt=""><div class="tu" id="tu"><img src="img/turma.webp" width="1134" height="707" alt="Quatro personagens vivos acenando em frente a um arco de balões"><canvas width="1134" height="707" aria-hidden="true"></canvas></div></div>
+<div class="hi"><img src="img/topo.webp" width="1800" height="900" alt=""><div class="tu" id="tu"><div class="fa"><img src="img/t01.webp" alt="Hulk" style="left:0.000%;bottom:0.214%;width:27.090%;--n:0"><img src="img/t02.webp" alt="Buzz Lightyear" style="left:23.263%;bottom:2.680%;width:17.422%;--n:1"><img src="img/t03.webp" alt="Woody" style="left:37.513%;bottom:3.537%;width:14.502%;--n:2"><img src="img/t04.webp" alt="Rapunzel" style="left:48.389%;bottom:4.823%;width:13.394%;--n:3"><img src="img/t05.webp" alt="Hello Kitty" style="left:58.510%;bottom:4.823%;width:13.595%;--n:4"><img src="img/t06.webp" alt="Angel" style="left:68.530%;bottom:5.681%;width:16.616%;--n:5"><img src="img/t07.webp" alt="Stitch" style="left:80.866%;bottom:5.252%;width:19.134%;--n:6"></div><div class="fb"><img src="img/t08.webp" alt="Minnie" style="left:0.000%;bottom:6.002%;width:13.117%;--n:7"><img src="img/t09.webp" alt="Mickey" style="left:9.453%;bottom:5.038%;width:18.906%;--n:8"><img src="img/t10.webp" alt="Bob Esponja" style="left:26.022%;bottom:6.324%;width:20.605%;--n:9"><img src="img/t11.webp" alt="Galinha Pintadinha" style="left:42.220%;bottom:6.109%;width:18.163%;--n:10"><img src="img/t12.webp" alt="Branca de Neve" style="left:54.434%;bottom:4.823%;width:18.906%;--n:11"><img src="img/t13.webp" alt="Homem-Aranha" style="left:67.711%;bottom:1.822%;width:12.427%;--n:12"><img src="img/t14.webp" alt="Homem de Ferro" style="left:78.014%;bottom:-0.107%;width:21.986%;--n:13"></div></div></div>
 </section>
 
 <style>
@@ -111,8 +124,8 @@ label,.lb{font-size:14px;color:var(--soft);display:grid;gap:6px}input{font:400 1
 </style>
 <section class="w" id="onde"><div class="top"><h2>Onde tem gente reunida, <span class="g">a magia chega.</span></h2></div>
 <div class="sv" id="sv"><article><div class="arch"><img src="img/g4.webp" style="object-position:50% 30%" alt="Astronauta e caubói em uma festa infantil"></div><h3>Festas infantis</h3><p>Entrada surpresa, parabéns e foto com o aniversariante.</p></article>
-<article><div class="arch"><img src="img/g2.webp" style="object-position:50% 100%" alt="Dupla azul e rosa na entrada de um hotel"></div><h3>Hotéis e restaurantes</h3><p>Recepção que vira lembrança para as famílias.</p></article>
-<article><div class="arch"><img src="img/g5.webp" alt="Dupla azul e rosa de mãos dadas em frente a uma loja"></div><h3>Lojas e eventos</h3><p>Inaugurações, promoções e datas especiais.</p></article></div></section>
+<article><div class="arch"><img src="img/g2.webp" style="object-position:50% 100%" alt="Stitch e Angel na entrada de um hotel"></div><h3>Hotéis e restaurantes</h3><p>Recepção que vira lembrança para as famílias.</p></article>
+<article><div class="arch"><img src="img/g5.webp" alt="Stitch e Angel de mãos dadas em frente a uma loja"></div><h3>Lojas e eventos</h3><p>Inaugurações, promoções e datas especiais.</p></article></div></section>
 
 <style>
 .st{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;margin:0;padding:0;counter-reset:n}.st li{counter-increment:n;border-radius:28px;padding:26px 26px 30px;background:var(--k)}.st li::before{content:counter(n);display:block;font-weight:300;font-size:46px;line-height:1;letter-spacing:-.04em;margin-bottom:34px}.st p{color:#3c4350}
@@ -281,15 +294,16 @@ window.vfkMusica=m=>{const at=L[i]?.url;L=(m?.faixas||[]).filter(f=>/^https:\/\/
  if(a&&!auto){auto=true;GE.forEach(n=>document.addEventListener(n,gesto,true))}else if(!a)solta()};
 }</script>
 
+<script src="turmas.js"></script>
 <script>{
 // conteúdo: vem do painel (Supabase); o que está no HTML é só o ponto de partida
 const SB='https://oobymwilxmlnrfnytezl.supabase.co',KEY='sb_publishable_YFuCHZzuT1sNTTC-Ap-juw_Hw0vPkuK';
 const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let C=[['img/azul.webp','Dupla azul e rosa','Fofura em dobro para abraçar e dançar.'],['img/esponja.webp','Esponja divertida','Gargalhada garantida do começo ao fim.'],['img/casal.webp','Casal clássico','Os favoritos de todas as idades.'],['img/gatinha.webp','Gatinha do laço','Delicada, fofa e pronta para a foto.'],['img/princesa-tranca.webp','Princesa da trança','Um encontro de conto de fadas.'],['img/princesa-maca.webp','Princesa da maçã','O encanto do clássico, ao vivo na festa.'],['img/galinha.webp','Galinha azul','A alegria dos pequenininhos.']],T=C,N=C.length;
+let C=[['img/azul.webp','Stitch e Angel','Fofura em dobro para abraçar e dançar.'],['img/esponja.webp','Bob Esponja','Gargalhada garantida do começo ao fim.'],['img/casal.webp','Mickey e Minnie','Os favoritos de todas as idades.'],['img/gatinha.webp','Hello Kitty','Delicada, fofa e pronta para a foto.'],['img/princesa-tranca.webp','Rapunzel','Um encontro de conto de fadas.'],['img/princesa-maca.webp','Branca de Neve','O encanto do clássico, ao vivo na festa.'],['img/galinha.webp','Galinha Pintadinha','A alegria dos pequenininhos.'],['img/herois2.webp','Hulk e Homem-Aranha','Força e aventura na mesma festa.'],['img/armadura2.webp','Homem de Ferro','Uma entrada que ninguém esquece.'],['img/toy2.webp','Buzz e Woody','Amizade e aventura para todas as idades.']],T=C,N=C.length;
 const WAI='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.6 2.8 6.4 6.4 6.4l.9-1.7-2-1.1-1 .9a5 5 0 0 1-2.3-2.3l.9-1-1.1-2z"/></svg>';
 const fone=f=>{f=String(f).replace(/\D/g,'');return f.length>=10?`(${f.slice(0,2)}) ${f.slice(2,-4)}-${f.slice(-4)}`:f};
 let D=null;try{D=JSON.parse(localStorage.getItem('vfk'))}catch(e){}
-function dados(d){if(!d||!d.turmas)return;D=d;
+function dados(d){if(!d||!d.turmas)return;D=turmasNovas(d);
  if(d.turmas.length)C=T=d.turmas.map(t=>[t.img,t.nome,t.desc]),N=C.length;
  const h=d.hero||{};if(h.titulo)$('h1').innerHTML=esc(h.titulo).replace(/\n/g,'<br>');if(h.sub)$('hsub').textContent=h.sub;
  if(d.sobre?.texto)$('stx').textContent=d.sobre.texto;
@@ -332,7 +346,7 @@ per();hot?.ready?hot.ready(start):start(hot?.data);
 // flutuar com o dedo: acompanha o toque, mesmo deslizando de um item para outro
 const marca=()=>document.querySelectorAll('.btn,nav div a,.ctl button,.car button,.ch button,.sv .arch,.st li,.pv,.wa>div').forEach(e=>e.classList.add('lift'));marca();
 // busca a versão mais nova do painel
-fetch(SB+'/rest/v1/vfk_site?id=eq.1&select=data',{headers:{apikey:KEY},cache:'no-store'}).then(r=>r.json()).then(([x])=>{const d=x?.data;if(!d?.turmas||JSON.stringify(d)===JSON.stringify(D))return;
+fetch(SB+'/rest/v1/vfk_site?id=eq.1&select=data',{headers:{apikey:KEY},cache:'no-store'}).then(r=>r.json()).then(([x])=>{const d=turmasNovas(x?.data);if(!d?.turmas||JSON.stringify(d)===JSON.stringify(D))return;
  try{localStorage.setItem('vfk',JSON.stringify(d))}catch(e){}dados(d);monta();escolhas();lay();per();marca()}).catch(()=>{});
 let ups=[],x0=0,y0=0,rola=false;const drop=l=>l.forEach(e=>e.classList.remove('up'));
 const touch=e=>{const t=e.touches[0];if(!t)return;
@@ -345,16 +359,9 @@ const touch=e=>{const t=e.touches[0];if(!t)return;
 const leave=()=>{const l=ups;ups=[];setTimeout(()=>drop(l.filter(u=>!ups.includes(u))),280)};
 for(const n of['touchstart','touchmove'])document.addEventListener(n,touch,{passive:true});
 for(const n of['touchend','touchcancel'])document.addEventListener(n,leave,{passive:true});
-// tchauzinho: ao encostar o dedo ou o mouse, só as mãos se mexem (quadros em img/tchau.webp)
-const tu=$('tu'),foto=tu.querySelector('img'),cx=tu.querySelector('canvas').getContext('2d'),maos=new Image();
-const MX=[[36,118],[964,124]],BW=170,BH=150,Q=120,FPS=30;let t0=0;
-const rec=(i,j,[x,y])=>cx.drawImage(maos,(i%6*2+j)*BW,(i/6|0)*BH,BW,BH,x,y,BW,BH);
-// foto inteira, abre espaço com a máscara (célula 120) e soma a mão do quadro
-const quadro=i=>{cx.globalCompositeOperation='copy';cx.globalAlpha=1;cx.drawImage(foto,0,0,1134,707);cx.globalAlpha=Math.min(1,i/5,(Q-1-i)/5);
- MX.forEach((p,j)=>{cx.globalCompositeOperation='destination-out';rec(120,j,p);cx.globalCompositeOperation='lighter';rec(i,j,p)})};
-const passo=t=>{t0||=t;const i=(t-t0)/1000*FPS|0;if(i>=Q){tu.classList.remove('oi');t0=0;return}quadro(i);requestAnimationFrame(passo)};
-const acenar=()=>{if(tu.classList.contains('oi')||!maos.naturalWidth||!foto.naturalWidth||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- quadro(0);tu.classList.add('oi');requestAnimationFrame(passo)};
-maos.src='img/tchau.webp';
-tu.addEventListener('pointerenter',acenar);tu.addEventListener('touchstart',acenar,{passive:true});
+
+}</script><script>{
+// tocar num personagem faz ele pular
+const tu=document.getElementById('tu');
+tu.addEventListener('pointerdown',e=>{const f=e.target.closest('img');if(!f)return;f.classList.remove('p');void f.offsetWidth;f.classList.add('p')});tu.addEventListener('animationend',e=>e.target.classList.remove('p'));
 }</script></body></html>
