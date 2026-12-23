@@ -111,7 +111,7 @@ label,.lb{font-size:14px;color:var(--soft);display:grid;gap:6px}input{font:400 1
 <section class="w" id="onde"><div class="top"><h2>Onde tem gente reunida, <span class="g">a magia chega.</span></h2></div>
 <div class="sv" id="sv"><article><div class="arch"><img src="img/g4.webp" style="object-position:50% 30%" alt="Astronauta e caubói em uma festa infantil"></div><h3>Festas infantis</h3><p>Entrada surpresa, parabéns e foto com o aniversariante.</p></article>
 <article><div class="arch"><img src="img/g2.webp" style="object-position:50% 100%" alt="Dupla azul e rosa na entrada de um hotel"></div><h3>Hotéis e restaurantes</h3><p>Recepção que vira lembrança para as famílias.</p></article>
-<article><div class="arch"><img src="img/g3.webp" alt="Personagens abraçados acenando"></div><h3>Lojas e eventos</h3><p>Inaugurações, promoções e datas especiais.</p></article></div></section>
+<article><div class="arch"><img src="img/g5.webp" alt="Dupla azul e rosa de mãos dadas em frente a uma loja"></div><h3>Lojas e eventos</h3><p>Inaugurações, promoções e datas especiais.</p></article></div></section>
 
 <style>
 .st{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;margin:0;padding:0;counter-reset:n}.st li{counter-increment:n;border-radius:28px;padding:26px 26px 30px;background:var(--k)}.st li::before{content:counter(n);display:block;font-weight:300;font-size:46px;line-height:1;letter-spacing:-.04em;margin-bottom:34px}.st p{color:#3c4350}
@@ -284,7 +284,7 @@ window.vfkMusica=m=>{const at=L[i]?.url;L=(m?.faixas||[]).filter(f=>/^https:\/\/
 // conteúdo: vem do painel (Supabase); o que está no HTML é só o ponto de partida
 const SB='https://oobymwilxmlnrfnytezl.supabase.co',KEY='sb_publishable_YFuCHZzuT1sNTTC-Ap-juw_Hw0vPkuK';
 const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let C=[['img/azul.webp','Dupla azul e rosa','Fofura em dobro para abraçar e dançar.'],['img/casal.webp','Casal clássico','Os favoritos de todas as idades.'],['img/herois.webp','Super-heróis','Para a entrada mais esperada da festa.'],['img/armadura.webp','Herói de armadura','Pose de cinema para a foto do bolo.'],['img/toy.webp','Brinquedos em ação','O astronauta e o caubói, sempre juntos.']],T=C,N=C.length;
+let C=[['img/azul.webp','Dupla azul e rosa','Fofura em dobro para abraçar e dançar.'],['img/esponja.webp','Esponja divertida','Gargalhada garantida do começo ao fim.'],['img/casal.webp','Casal clássico','Os favoritos de todas as idades.'],['img/gatinha.webp','Gatinha do laço','Delicada, fofa e pronta para a foto.'],['img/princesa-tranca.webp','Princesa da trança','Um encontro de conto de fadas.'],['img/princesa-maca.webp','Princesa da maçã','O encanto do clássico, ao vivo na festa.'],['img/galinha.webp','Galinha azul','A alegria dos pequenininhos.']],T=C,N=C.length;
 const WAI='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.6 2.8 6.4 6.4 6.4l.9-1.7-2-1.1-1 .9a5 5 0 0 1-2.3-2.3l.9-1-1.1-2z"/></svg>';
 const fone=f=>{f=String(f).replace(/\D/g,'');return f.length>=10?`(${f.slice(0,2)}) ${f.slice(2,-4)}-${f.slice(-4)}`:f};
 let D=null;try{D=JSON.parse(localStorage.getItem('vfk'))}catch(e){}
@@ -317,7 +317,7 @@ const ro=new ResizeObserver(lay);ro.observe(car);
 let th=0;
 $('quero').onclick=()=>{th=cur;per()};
 const io=new IntersectionObserver(e=>$('bar').classList.toggle('on',!e[0].isIntersecting));io.observe(document.querySelector('.hero'));
-const escolhas=()=>{$('ch').innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}" aria-label="${esc(t[1])}" title="${esc(t[1])}"><img src="${esc(t[0])}" alt=""></button>`).join('');$('ch').style.gridTemplateColumns=`repeat(${Math.min(N,5)},1fr)`};escolhas();
+const escolhas=()=>{$('ch').innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}" aria-label="${esc(t[1])}" title="${esc(t[1])}"><img src="${esc(t[0])}" alt=""></button>`).join('');$('ch').style.gridTemplateColumns=`repeat(${N>5?Math.min(5,Math.ceil(N/2)):N},1fr)`};escolhas();
 function per(){const n=$('nome').value.trim(),q=+$('conv').value.replace(/\D/g,''),t=T[th>=N?(th=0):th][1],k=q?`${q} ${q==1?'ano':'anos'}`:'';$('pi').src=T[th][0];$('pi').alt=t;
  $('pn').textContent=n||'Seu nome';$('pt').textContent=(k?k+' · ':'')+t;
  const m=`Oi! Quero um orçamento de personagens vivos. Turma: ${t}.${n?` Aniversariante: ${n}${k?', '+k:''}.`:''}`;$('msg').textContent=m;
