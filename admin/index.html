@@ -188,7 +188,7 @@ details.card summary h2{margin:0}details.card summary h2::after{content:" ›";c
  <main><div class="wrap" id="tela"></div></main>
  <div class="pub" id="pub"><div class="wrap"><span id="pubT">Você tem alterações que ainda não estão no site.</span><button class="b small" id="pubB" type="button">Publicar</button></div></div>
  <nav class="tabs" aria-label="Seções"><div class="wrap">
-  <button data-t="inicio" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>Início</button>
+  <button data-t="inicio" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>Início<i hidden></i></button>
   <button data-t="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Agenda<i hidden></i></button>
   <button data-t="textos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Textos</button>
   <button data-t="turmas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.3-.2 4.1 1.3 4.7 4.3"/></svg>Turmas</button>
@@ -256,7 +256,7 @@ async function abrir0(){
  if(e1||!ok){await sb.auth.signOut({scope:'local'});telaLogin('entrar');return msg('lgMsg','Este e-mail ainda não tem permissão para o painel. Peça ao Kauã para liberar.','bad')}
  const{data,error}=await sb.from('vfk_site').select('data,updated_at,updated_by').eq('id',1).single();
  if(error){toast(traduz(error),true);return}
- D=data.data;salvo=JSON.stringify(D);turmasNovas(D);D._em=data.updated_at;D._por=data.updated_by;ver('vApp');desenha();carregaAg()}
+ D=data.data;salvo=JSON.stringify(D);turmasNovas(D);carregaDepo();D._em=data.updated_at;D._por=data.updated_by;ver('vApp');desenha();carregaAg()}
 const limpo=()=>{const c=structuredClone(D);delete c._em;delete c._por;return c};
 const sujo=()=>D&&JSON.stringify(limpo())!==JSON.stringify(limpa(JSON.parse(salvo)));
 const limpa=o=>{delete o._em;delete o._por;return o};
@@ -311,12 +311,14 @@ const ic=(a,i,t,dis)=>`<button class="ic ${a==='del'?'del':''}" data-a="${a}" da
 const foto=(o,i,pasta,rot)=>`<div class="ph"><img src="${esc(src(o.img))}" alt=""><label>Trocar<input type="file" accept="image/*" data-foto="${pasta}" data-i="${i}" aria-label="Trocar foto de ${esc(rot)}"></label></div>`;
 const POS=[['50% 0%','Topo'],['50% 30%','Alto'],['50% 50%','Centro'],['50% 100%','Base']];
 
-function desenha(){const t=$('tela');document.querySelectorAll('nav.tabs button').forEach(x=>x.dataset.t===aba?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));D.hero??={};D.sobre??={};D.contato??={};D.contato.pessoas??=[];D.turmas??=[];D.onde??=[];
- if(aba==='inicio')return telaInicio(t);if(aba==='agenda')return telaAgenda(t);
+const QUEM='A Viva Festa Kids é do Nathan Reis e do Paulo Ricardo, de Angra dos Reis.\n\nLevamos personagens vivos para festas infantis, hotéis, restaurantes, lojas e eventos da região. Você combina tudo pelo WhatsApp, direto com um dos dois.';
+function desenha(){const t=$('tela');document.querySelectorAll('nav.tabs button').forEach(x=>x.dataset.t===aba?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));D.hero??={};D.sobre??={};D.quem??={img:'img/quem.webp',texto:QUEM};D.contato??={};D.contato.pessoas??=[];D.turmas??=[];D.onde??=[];
+ if(aba==='inicio')return telaInicio(t);if(aba==='agenda')return telaAgenda(t);if(aba==='depo')return telaDepo(t);
  if(aba==='textos'){const dt=D._em?new Date(D._em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'';
   t.innerHTML=`<h1 class="tit">Textos do site</h1><p class="lead">Mude o que quiser e toque em Publicar. O site atualiza na hora.</p>
   <div class="card"><h2>Topo do site</h2>${campo('Título','hero.titulo',D.hero.titulo,{area:1,rows:2,max:70,dica:'Pule uma linha para quebrar o título em duas.'})}${campo('Frase abaixo do título','hero.sub',D.hero.sub,{area:1,rows:2,max:140})}</div>
   <div class="card"><h2>Sobre</h2>${campo('Texto','sobre.texto',D.sobre.texto,{area:1,rows:4,max:260})}</div>
+  <div class="card"><h2>Quem somos</h2><div class="item">${foto(D.quem,0,'locais','Quem somos')}<div>${campo('Texto','quem.texto',D.quem.texto,{area:1,rows:8,max:700})}</div></div></div>
   <div class="card"><h2>Rodapé</h2>${campo('Frase do rodapé','rodape',D.rodape,{max:60})}</div>
   <div class="card inst" id="inst"><img src="i192.png" alt=""><div><b>Deixe o painel na tela do celular</b><p id="instT"></p></div></div>
   ${dt?`<p class="meta">Última publicação: ${esc(dt)}${D._por?` por ${esc(D._por)}`:''}</p>`:''}`;instala()}
@@ -341,7 +343,7 @@ function desenha(){const t=$('tela');document.querySelectorAll('nav.tabs button'
   <div class="card"><h2>Outros</h2>${campo('Frase da área de contato','contato.sub',c.sub,{area:1,rows:2,max:120})}${campo('Instagram','contato.instagram','@'+String(c.instagram||'').replace(/^@/,''),{max:40,dica:'O link do Instagram no rodapé do site.'})}</div>`}
  scrollTo(0,0);marca()}
 const fone=f=>{f=String(f||'').replace(/\D/g,'');if(f.length>11&&f.startsWith('55'))f=f.slice(2);return f.length>=10?`(${f.slice(0,2)}) ${f.slice(2,-4)}-${f.slice(-4)}`:f};
-const lista=()=>aba==='turmas'?D.turmas:aba==='locais'?D.onde:aba==='musicas'?faixas():D.contato.pessoas;
+const lista=()=>aba==='textos'?[D.quem]:aba==='turmas'?D.turmas:aba==='locais'?D.onde:aba==='musicas'?faixas():D.contato.pessoas;
 
 function setar(cam,v){const p=cam.split('.');let o=D;for(let i=0;i<p.length-1;i++)o=o[p[i]];
  const k=p.at(-1);if(k==='fone')v=v.replace(/\D/g,'');if(k==='instagram')v=v.trim().replace(/^@/,'').replace(/.*instagram\.com\//,'').replace(/[/?].*$/,'');o[k]=v;marca()}
@@ -360,6 +362,28 @@ document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{aba=b.dat
 // ouvindo uma, pausa as outras
 document.addEventListener('play',e=>document.querySelectorAll('.mu audio').forEach(a=>a!==e.target&&a.pause()),true);
 addEventListener('scroll',()=>$('hd').classList.toggle('sc',scrollY>4),{passive:true});
+
+/* ---------- depoimentos: aprovar, tirar do site, apagar ---------- */
+let DP=null,dpErro=false;const DPT='vfk_depoimentos';
+async function carregaDepo(){const{data,error}=await sb.from(DPT).select('*').order('criado_em',{ascending:false}).limit(200);
+ dpErro=!!error;DP=error?(DP||[]):data;const n=DP.filter(d=>!d.aprovado).length,i=document.querySelector('nav.tabs [data-t=inicio] i');if(i){i.textContent=n;i.hidden=!n}
+ if(D&&(aba==='inicio'||aba==='depo'))desenha()}
+const cartaoDepo=()=>{const n=(DP||[]).filter(d=>!d.aprovado).length;return `<div class="card"><h2>Depoimentos${n?` <span class="cnt">${n}</span>`:''}</h2><p class="vz" style="margin-bottom:12px">${dpErro?'Ainda não ligados no servidor.':n?`${n==1?'1 esperando':n+' esperando'} sua aprovação.`:'Nenhum esperando aprovação.'}</p><button class="b ghost small" data-ag="ir" data-t="depo" type="button">Ver depoimentos</button></div>`};
+const LINKD=new URL('../#depoimento',location.href).href;
+function telaDepo(t){const c=d=>`<div class="ev ${d.aprovado?'ok':'pe'}"><div class="evh"><b>${esc(d.nome)}</b><span class="st">${d.aprovado?'No site':'Aguardando'}</span></div><p style="margin:0;color:#8a5700" role="img" aria-label="${+d.nota} de 5 estrelas">${'★'.repeat(d.nota)}${'☆'.repeat(5-d.nota)}</p>
+  <p style="margin:6px 0;overflow-wrap:anywhere">${esc(d.texto)}</p><p class="num" style="margin:0">${d.evento?esc(d.evento)+' · ':''}${esc(new Date(d.criado_em).toLocaleDateString('pt-BR'))}</p>
+  <div class="acts"><button class="b small ${d.aprovado?'ghost':''}" data-dp="${d.aprovado?'tira':'aprova'}" data-id="${esc(d.id)}" type="button">${d.aprovado?'Tirar do site':'Mostrar no site'}</button><button class="b ghost small" data-dp="apaga" data-id="${esc(d.id)}" type="button">Apagar</button></div></div>`;
+ const E=(DP||[]).filter(d=>!d.aprovado),N=(DP||[]).filter(d=>d.aprovado);
+ t.innerHTML=`<h1 class="tit">Depoimentos</h1><p class="lead">Quem contratou escreve pelo site. Só aparece depois que você aprova.</p>${dpErro?'<div class="note bad">Os depoimentos ainda não estão ligados no servidor. Fale com o Kauã.</div>':''}
+ <div class="card"><h2>Peça para quem já contratou</h2><p class="vz" style="margin-bottom:12px">Mande este link depois da festa:<br><b style="overflow-wrap:anywhere;font-weight:500;color:var(--ink)">${esc(LINKD)}</b></p><button class="b ghost small" data-dp="copia" type="button">Copiar link</button></div>
+ <div class="card"><h2>Aguardando aprovação <span class="cnt">${E.length}</span></h2>${E.map(c).join('')||'<p class="vz">Nenhum por enquanto.</p>'}</div>
+ <div class="card"><h2>No site <span class="cnt">${N.length}</span></h2>${N.map(c).join('')||'<p class="vz">Nenhum por enquanto.</p>'}</div>`;marca()}
+$('tela').addEventListener('click',async e=>{const b=e.target.closest('[data-dp]');if(!b)return;const a=b.dataset.dp,id=b.dataset.id;
+ if(a==='copia'){try{await navigator.clipboard.writeText(LINKD);toast('Link copiado.')}catch(x){toast('Segure o dedo no link para copiar.',true)}return}
+ if(a==='apaga'&&!confirm('Apagar este depoimento? Não dá para desfazer.'))return;b.disabled=true;
+ const q=a==='apaga'?sb.from(DPT).delete():sb.from(DPT).update({aprovado:a==='aprova'}),{data,error}=await q.eq('id',id).select('id');
+ if(error||!data?.length){b.disabled=false;return toast(error?traduz(error):'Não foi possível salvar.',true)}
+ toast({aprova:'Pronto. Já está no site.',tira:'Saiu do site.',apaga:'Apagado.'}[a]);carregaDepo()});
 
 /* ---------- agenda e visão geral ---------- */
 const AGT='vfk_agenda';
@@ -388,7 +412,7 @@ const bloq=s=>doDia(s).filter(e=>e.status==='bloqueado');
 async function carregaAg(silencio){try{AG=await API.lista();agErro=null}catch(e){AG=AG||[];agErro=e;if(!silencio)console.warn(e)}
  if(aba==='inicio'||aba==='agenda')desenha();contaNav()}
 function contaNav(){const n=pendentes().length,b=document.querySelector('nav.tabs [data-t=agenda] i');if(b){b.textContent=n;b.hidden=!n}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&D)carregaAg(true)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&D){carregaAg(true);carregaDepo()}});
 
 function msgCliente(e){const d=fmtDia(e.dia,{weekday:'long',day:'numeric',month:'long'}),n=prim(e.nome);
  if(e.status==='confirmado')return `Oi${n?', '+n:''}! Aqui é da Viva Festa Kids. A festa de ${d}${e.horario?' às '+e.horario:''} está confirmada. Qualquer coisa, é só chamar por aqui.`;
@@ -415,6 +439,7 @@ function telaInicio(t){const P=pendentes(),X=proximos(),m=hoje().slice(0,7),noMe
  <button data-ag="ir" data-t="agenda" type="button"><b>${noMes}</b><span>${noMes==1?'evento este mês':'eventos este mês'}</span></button>
  <button data-ag="ir" data-t="agenda" type="button"><b>${prox?esc(fmtDia(prox.dia,{day:'numeric',month:'short'}).replace(' de ',' ')):'—'}</b><span>próximo evento</span></button>
  <button data-ag="ir" data-t="turmas" type="button"><b>${D.turmas.length}</b><span>turmas no site</span></button></div>
+ ${cartaoDepo()}
  <div class="qa"><button class="b" data-ag="novo" type="button">+ Novo evento</button><button class="b ghost" data-ag="bloqdia" type="button">Bloquear um dia</button></div>
  <div class="card"><h2>Pedidos aguardando resposta</h2>${P.length?P.slice(0,3).map(evCard).join('')+(P.length>3?`<button class="link" data-ag="ir" data-t="agenda" type="button">Ver todos os ${P.length} pedidos</button>`:''):'<p class="vz">Nenhum pedido novo. Os pedidos feitos pelo site aparecem aqui.</p>'}</div>
  <div class="card"><h2>Próximos eventos</h2>${X.length?X.slice(0,4).map(evCard).join(''):'<p class="vz">Nenhum evento confirmado daqui pra frente.</p>'}</div>
