@@ -63,20 +63,26 @@ nav div a:hover,nav div a:active,nav div a:focus-visible{background:#ffffff38}na
 .fa{left:-0.027%;width:52.805%;--r:1986/933}.fb{left:49.960%;width:50.066%;--r:1883/933}
 .hi .tu div::before{content:"";position:absolute;inset:auto 1% -2.5% 1%;height:9%;background:radial-gradient(50% 50%,#2b3d6652,#2b3d6600);transition:opacity .6s}
 .hi .tu img{position:absolute;height:auto;transform-origin:50% 100%;-webkit-mask:none;mask:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-@media(max-width:760px){.hi{padding-top:clamp(64px,calc(64px + (96vw - 374px)*.75),114px);margin-top:0}.hi .tu{width:min(96vw,440px);left:50%;transform:translateX(-50%);bottom:3%;aspect-ratio:auto;height:0;top:auto}
+@media(max-width:760px){.hi{padding-top:clamp(64px,calc(64px + (96vw - 374px)*.75),114px);margin-top:0}.hi .tu{width:min(96vw,440px);left:50%;translate:-50% 0;bottom:3%;aspect-ratio:auto;height:0;top:auto}
  .hi .tu div{width:100%;left:0}.hi .tu .fa{width:97%;left:1.5%;bottom:calc(min(96vw,440px)*.335)}.hi .tu .fb{bottom:0}.hi .tu .fa::before{display:none}}
 @media(min-width:761px){.hi{width:clamp(760px,calc((100svh - 490px)*2.05),1500px);max-width:100%;margin-top:14px}.hi>img{-webkit-mask:linear-gradient(#000 48%,#000c 62%,#0007 76%,#0002 90%,#0000 99%),linear-gradient(90deg,#0000,#000 9% 91%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#000 48%,#000c 62%,#0007 76%,#0002 90%,#0000 99%) intersect,linear-gradient(90deg,#0000,#000 9% 91%,#0000)}
- .hi .tu{width:min(94vw,112%);left:50%;transform:translateX(-50%)}}
+ .hi .tu{width:min(94vw,112%);left:50%;translate:-50% 0}}
 /* a capa fica presa e avança; a próxima tela sobe por cima */
 .palco{position:relative}
 @media(prefers-reduced-motion:no-preference){
 .palco .hero{position:sticky;top:min(0px,calc(100svh - var(--hh,100svh)));z-index:0;min-height:100svh;display:flex;flex-direction:column}.palco .hero>.w{width:100%}.palco .hero>.ht{margin-block:auto}.palco .hero>.hi{flex:none}
 .palco .vis,.palco .fest{position:relative;z-index:1;background:#fff}
-.palco .vis{background:linear-gradient(var(--lilas),#fff 85%);border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;box-shadow:0 -24px 70px -18px #24104f59;padding-top:clamp(56px,7vw,100px);margin-top:55svh}
-.hero.vai .hi{will-change:scale;transform-origin:50% 82%;scale:calc(1 + var(--p)*var(--zm,.55));translate:-50% calc(var(--p)*-9svh)}@media(max-width:760px){.hero{--zm:.38}}
-.hero.vai::before{will-change:scale;transform-origin:50% 60%;scale:calc(1 + var(--p)*.2)}
-.hero.vai .ht{will-change:opacity,translate;opacity:calc(1 - var(--p)*2.4);translate:0 calc(var(--p)*-90px)}
+.palco .vis{background:linear-gradient(var(--lilas),#fff 85%);border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;box-shadow:0 -30px 80px -30px #24104f73;padding-top:clamp(56px,7vw,100px);margin-top:42svh}
+/* três profundidades: céu quase parado, cenário no meio, turma na frente. --p avanço da cena, --q chegada da próxima tela */
+.hero.vai .hi{will-change:scale,translate;transform-origin:50% 88%;scale:calc(1 + var(--p)*var(--zm,.26));translate:-50% calc(var(--p)*var(--sb,-11svh))}
+.hero.vai .tu{will-change:scale;transform-origin:50% 100%;scale:calc(1 + var(--p)*var(--zt,.1))}
+.hero.vai::before{will-change:scale;transform-origin:50% 70%;scale:calc(1 + var(--p)*.08)}
+.hero.vai .ht{will-change:opacity,translate;opacity:calc(1 - var(--p)*3);translate:0 calc(var(--p)*-120px)}
+.palco .hero::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:#24104f;opacity:calc(var(--r,0)*.12)}
+.palco .vis{border-radius:calc(56px*(1 - var(--r,0))) calc(56px*(1 - var(--r,0))) 0 0}
+.palco .vis>*{will-change:translate,opacity;opacity:calc(.15 + var(--q,1)*.85);translate:0 calc((1 - var(--q,1))*64px)}
 }
+@media(max-width:760px){.hero{--zm:.16;--zt:.05;--sb:-7svh}.palco .vis{border-radius:calc(36px*(1 - var(--r,0))) calc(36px*(1 - var(--r,0))) 0 0}}
 @keyframes pulo{0%,100%{transform:none}18%{transform:scale(1.05,.94)}48%{transform:translateY(-13%) scale(.97,1.04)}78%{transform:scale(1.05,.95)}}
 .hi .tu img.p{animation:pulo .6s ease-in-out;z-index:2}
 </style><header class="bar" id="bar"><nav class="w" aria-label="Menu fixo"><b><img src="img/logo.webp" width="40" height="40" alt="" style="border-radius:50%">Viva Festa Kids</b><div><a href="#quem">Sobre</a><a href="#personagens">Personagens</a><a class="dk" href="#onde">Eventos</a><a href="#agenda">Agenda</a><a class="dk" href="#duvidas">Dúvidas</a></div><a class="btn" href="#contato">Pedir orçamento</a></nav></header>
@@ -428,14 +434,19 @@ const ro=new ResizeObserver(lay);ro.observe(car);
 // personalização
 let th=0,quis=false;
 $('quero').onclick=()=>{th=cur;quis=true;per()};
-// capa: mede a altura, avança conforme rola e troca para o menu fixo quando a próxima tela chega no topo
-const cp=document.querySelector('.hero'),prox=$('sobre'),leve=matchMedia('(prefers-reduced-motion:reduce)');let pq=0;
-const cena=()=>{pq=0;const y=prox.getBoundingClientRect().top,H=innerHeight;$('bar').classList.toggle('on',y<70);
- if(leve.matches){cp.classList.remove('vai');return}
- const ini=Math.max(0,cp.offsetHeight-H),p=Math.min(1,Math.max(0,(scrollY-ini)/(H*.8)));cp.classList.toggle('vai',p>0);cp.style.setProperty('--p',p.toFixed(4))};
+// capa: a rolagem diz onde a cena deve estar e ela chega lá com inércia, sem tranco
+const cp=document.querySelector('.hero'),pc=$('palco'),prox=$('sobre'),leve=matchMedia('(prefers-reduced-motion:reduce)');let pq=0,ult=0,P=0,Q=0;
+const lim=x=>Math.min(1,Math.max(0,x)),suave=x=>x*x*(3-2*x);
+const cena=t=>{pq=0;const y=prox.getBoundingClientRect().top,H=innerHeight;$('bar').classList.toggle('on',y<70);
+ if(leve.matches){cp.classList.remove('vai');pc.style.setProperty('--p',0);pc.style.setProperty('--q',1);pc.style.setProperty('--r',0);return}
+ const ini=Math.max(0,cp.offsetHeight-H),a=lim((scrollY-ini)/(H*.95)),b=lim((H-y)/(H-60));
+ const dt=Math.min(64,Math.max(8,t-ult||16)),k=1-Math.exp(-dt/85);ult=t;
+ P+=(a-P)*k;Q+=(b-Q)*k;const fim=Math.abs(a-P)<.0008&&Math.abs(b-Q)<.0008;if(fim){P=a;Q=b}
+ cp.classList.toggle('vai',P>0);pc.style.setProperty('--p',suave(P).toFixed(4));pc.style.setProperty('--q',(1-(1-Q)**2).toFixed(4));pc.style.setProperty('--r',Q.toFixed(4));
+ if(!fim)pede()};
 const pede=()=>{pq||(pq=requestAnimationFrame(cena))};
 const ho=new ResizeObserver(()=>{cp.style.setProperty('--hh',cp.offsetHeight+'px');pede()});ho.observe(cp);
-addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede);cena();
+addEventListener('scroll',()=>{if(!pq)ult=performance.now()-16;pede()},{passive:true});addEventListener('resize',pede);pede();
 const escolhas=()=>{$('ch').innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}" aria-label="${esc(t[1])}" title="${esc(t[1])}"><img src="${esc(t[0])}" alt=""></button>`).join('');$('ch').style.gridTemplateColumns=`repeat(${N>5?Math.min(5,Math.ceil(N/2)):N},1fr)`};escolhas();
 function per(){const n=$('nome').value.trim(),q=+$('conv').value.replace(/\D/g,''),t=T[th>=N?(th=0):th][1],k=q?`${q} ${q==1?'ano':'anos'}`:'';$('pi').src=T[th][0];$('pi').alt=t;
  $('pn').textContent=n||'Helena';$('pt').textContent=(k||(n?'':'5 anos')?(k||'5 anos')+', com ':'Com ')+t;
