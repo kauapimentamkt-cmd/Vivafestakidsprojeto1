@@ -312,13 +312,14 @@ const foto=(o,i,pasta,rot)=>`<div class="ph"><img src="${esc(src(o.img))}" alt="
 const POS=[['50% 0%','Topo'],['50% 30%','Alto'],['50% 50%','Centro'],['50% 100%','Base']];
 
 const QUEM=VFK.quem;
-function desenha(){const t=$('tela');document.querySelectorAll('nav.tabs button').forEach(x=>x.dataset.t===aba?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));D.hero??={};D.sobre??={};D.quem??={img:'img/quem2.webp',texto:QUEM};D.contato??={};D.contato.pessoas??=[];D.turmas??=[];D.onde??=[];
+function desenha(){const t=$('tela');document.querySelectorAll('nav.tabs button').forEach(x=>x.dataset.t===aba?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));D.hero??={};D.sobre??={};D.quem??={img:'img/quem2.webp',texto:QUEM};D.quem.socios??=VFK.socios.map(x=>({...x}));D.contato??={};D.contato.pessoas??=[];D.turmas??=[];D.onde??=[];
  if(aba==='inicio')return telaInicio(t);if(aba==='agenda')return telaAgenda(t);if(aba==='depo')return telaDepo(t);
  if(aba==='textos'){const dt=D._em?new Date(D._em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'';
   t.innerHTML=`<h1 class="tit">Textos do site</h1><p class="lead">Mude o que quiser e toque em Publicar. O site atualiza na hora.</p>
   <div class="card"><h2>Topo do site</h2>${campo('Título','hero.titulo',D.hero.titulo,{area:1,rows:2,max:70,dica:'Pule uma linha para quebrar o título em duas.'})}${campo('Frase abaixo do título','hero.sub',D.hero.sub,{area:1,rows:2,max:140})}</div>
   <div class="card"><h2>Sobre</h2>${campo('Texto','sobre.texto',D.sobre.texto,{area:1,rows:4,max:260})}</div>
   <div class="card"><h2>Quem somos</h2><div class="item">${foto(D.quem,0,'locais','Quem somos')}<div>${campo('Texto','quem.texto',D.quem.texto,{area:1,rows:8,max:700})}</div></div></div>
+  <div class="card"><h2>Fotos dos sócios</h2>${D.quem.socios.map((s,i)=>`<div class="item" style="margin-bottom:14px">${foto(s,i+1,'locais',s.nome)}<div>${campo('Nome',`quem.socios.${i}.nome`,s.nome,{max:40,dica:s.img?'':'Sem foto, não aparece no site.'})}</div></div>`).join('')}</div>
   <div class="card"><h2>Perguntas</h2>${D.faq.map((q,i)=>campo('Pergunta '+(i+1),`faq.${i}.p`,q.p,{max:80})+campo('Resposta',`faq.${i}.r`,q.r,{area:1,rows:3,max:320})).join('')}<p class="meta">Para tirar uma pergunta do site, apague o texto dela.</p><button class="b ghost small" id="addQ" type="button">Adicionar pergunta</button></div>
   <div class="card"><h2>Rodapé</h2>${campo('Frase do rodapé','rodape',D.rodape,{max:60})}</div>
   <div class="card inst" id="inst"><img src="i192.png" alt=""><div><b>Deixe o painel na tela do celular</b><p id="instT"></p></div></div>
@@ -346,7 +347,7 @@ function desenha(){const t=$('tela');document.querySelectorAll('nav.tabs button'
   <div class="card"><h2>Outros</h2>${campo('Frase da área de contato','contato.sub',c.sub,{area:1,rows:2,max:120})}${campo('Instagram','contato.instagram','@'+String(c.instagram||'').replace(/^@/,''),{max:40,dica:'O link do Instagram no rodapé do site.'})}</div>`}
  scrollTo(0,0);marca()}
 const fone=f=>{f=String(f||'').replace(/\D/g,'');if(f.length>11&&f.startsWith('55'))f=f.slice(2);return f.length>=10?`(${f.slice(0,2)}) ${f.slice(2,-4)}-${f.slice(-4)}`:f};
-const lista=()=>aba==='textos'?[D.quem]:aba==='turmas'?D.turmas:aba==='locais'?D.onde:aba==='musicas'?faixas():D.contato.pessoas;
+const lista=()=>aba==='textos'?[D.quem,...(D.quem.socios||[])]:aba==='turmas'?D.turmas:aba==='locais'?D.onde:aba==='musicas'?faixas():D.contato.pessoas;
 
 function setar(cam,v){const p=cam.split('.');let o=D;for(let i=0;i<p.length-1;i++)o=o[p[i]];
  const k=p.at(-1);if(k==='fone')v=v.replace(/\D/g,'');if(k==='instagram')v=v.trim().replace(/^@/,'').replace(/.*instagram\.com\//,'').replace(/[/?].*$/,'');o[k]=v;marca()}
