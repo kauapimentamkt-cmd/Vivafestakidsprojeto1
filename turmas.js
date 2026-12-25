@@ -14,5 +14,26 @@ function turmasNovas(d){
     ['armadura2','Homem de Ferro','Uma entrada que ninguém esquece.'],
     ['toy2','Buzz e Woody','Amizade e aventura para todas as idades.']
   ].map(([i,nome,desc])=>({img:'img/'+i+'.webp',nome,desc}));
+  return briefing(d);
+}
+
+// Textos do briefing (25/12/2026). Mesma regra: só troca o que ainda está com o texto provisório.
+const VFK={
+  quem:"A Viva Festa Kids nasceu em junho de 2025, em Angra dos Reis, com quatro personagens: Mickey, Minnie, Stitch e Angel.\n\nO primeiro evento foi em Paraty. Não foi o maior, mas foi ali que nós, Nathan Reis e Paulo Ricardo, entendemos o que é entrar na festa de uma família e fazer parte daquele sonho.\n\nHoje são quase 40 personagens, em aniversários, shoppings, mercados e lojas como McDonald's e Bob's. E a turma chegou a Sorocaba, com a nossa filial no interior de São Paulo.\n\nO propósito é o mesmo do primeiro dia: levar alegria, realizar sonhos e criar memórias.",
+  lista:"Mickey\nMinnie\nStitch\nAngel\nPatrulha Canina\nBob Esponja\nGalinha Pintadinha\nBita\nBlue\nBolofofos (gata e polvo)\nHello Kitty\nSonic\nMario Bros\nBuzz Lightyear\nWoody\nDinossauro com filhote\nHomem-Aranha\nHulk\nHomem de Ferro\nCapitão América\nBranca de Neve\nCinderela\nRapunzel\nAnna\nElsa\nA Bela e a Fera\nFada\nPapai Noel\nCoelho da Páscoa",
+  tipos:"Shoppings\nEscolas e creches\nEventos corporativos\nEventos da prefeitura\nCasamentos\nChá revelação\nNatal\nPáscoa",
+  faq:[{"p": "Quanto custa?", "r": "Depende dos personagens, da data e da cidade. Mande os detalhes pelo WhatsApp e a gente passa o valor."}, {"p": "Como garanto a minha data?", "r": "Com um sinal de 50% na contratação. O restante é pago no dia do evento, antes da apresentação. Tudo fica por escrito em contrato."}, {"p": "Quais são as formas de pagamento?", "r": "Pix, dinheiro, cartão de débito e cartão de crédito. No crédito dá para parcelar em até 10 vezes, com os juros da máquina."}, {"p": "Quais cidades vocês atendem?", "r": "Angra dos Reis, Paraty, Mangaratiba, Volta Redonda, Rio de Janeiro, Sorocaba e região. Fora de Angra há taxa de deslocamento, que depende da distância."}, {"p": "Em quais dias vocês trabalham?", "r": "Todos os dias da semana, incluindo feriados. Os dias livres estão na agenda aqui em cima."}, {"p": "E se eu desistir?", "r": "O sinal reserva a data só para você e não é devolvido em caso de desistência, respeitados os direitos previstos em lei. As condições completas ficam no contrato."}]
+};
+function briefing(d){
+  if(!d)return d;
+  const troca=(o,k,velho,novo)=>{if(o&&o[k]===velho)o[k]=novo};
+  troca(d.hero,'sub',"Personagens vivos para festas e eventos em Angra dos Reis e região.","Mais que personagens, momentos que ficam. Em Angra dos Reis, Rio de Janeiro, Sorocaba e região.");
+  troca(d.sobre,'texto',"O personagem preferido da criança chega de verdade: abraça, dança, tira foto e deixa a festa inteira sorrindo. Viva essa magia!","Sua festa pode até ter um personagem. Uma experiência inesquecível é outra história: aqui ele interage, encanta, tira foto e faz parte do momento.");
+  troca(d.quem,'texto','A Viva Festa Kids é do Nathan Reis e do Paulo Ricardo, de Angra dos Reis.\n\nLevamos personagens vivos para festas infantis, hotéis, restaurantes, lojas e eventos da região. Você combina tudo pelo WhatsApp, direto com um dos dois.',VFK.quem);
+  troca(d.quem,'img','img/quem.webp','img/quem2.webp');
+  troca(d.contato,'sub',"Orçamentos pelo WhatsApp, em Angra dos Reis e região.","Orçamentos pelo WhatsApp, todos os dias. Atendemos Angra, Paraty, Mangaratiba, Volta Redonda, Rio e Sorocaba.");
+  troca(d,'rodape',"Angra dos Reis e região","Viva a magia. Viva o momento. Viva Festa Kids.");
+  if(d.onde)d.onde.forEach(o=>{if(o.titulo==='Lojas e eventos'){o.titulo='Lojas e inaugurações';troca(o,'texto','Inaugurações, promoções e datas especiais.','Movimento na porta em inaugurações e promoções.')}});
+  d.lista??=VFK.lista;d.tipos??=VFK.tipos;d.faq??=VFK.faq.map(x=>({...x}));
   return d;
 }

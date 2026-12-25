@@ -311,26 +311,29 @@ const ic=(a,i,t,dis)=>`<button class="ic ${a==='del'?'del':''}" data-a="${a}" da
 const foto=(o,i,pasta,rot)=>`<div class="ph"><img src="${esc(src(o.img))}" alt=""><label>Trocar<input type="file" accept="image/*" data-foto="${pasta}" data-i="${i}" aria-label="Trocar foto de ${esc(rot)}"></label></div>`;
 const POS=[['50% 0%','Topo'],['50% 30%','Alto'],['50% 50%','Centro'],['50% 100%','Base']];
 
-const QUEM='A Viva Festa Kids é do Nathan Reis e do Paulo Ricardo, de Angra dos Reis.\n\nLevamos personagens vivos para festas infantis, hotéis, restaurantes, lojas e eventos da região. Você combina tudo pelo WhatsApp, direto com um dos dois.';
-function desenha(){const t=$('tela');document.querySelectorAll('nav.tabs button').forEach(x=>x.dataset.t===aba?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));D.hero??={};D.sobre??={};D.quem??={img:'img/quem.webp',texto:QUEM};D.contato??={};D.contato.pessoas??=[];D.turmas??=[];D.onde??=[];
+const QUEM=VFK.quem;
+function desenha(){const t=$('tela');document.querySelectorAll('nav.tabs button').forEach(x=>x.dataset.t===aba?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));D.hero??={};D.sobre??={};D.quem??={img:'img/quem2.webp',texto:QUEM};D.contato??={};D.contato.pessoas??=[];D.turmas??=[];D.onde??=[];
  if(aba==='inicio')return telaInicio(t);if(aba==='agenda')return telaAgenda(t);if(aba==='depo')return telaDepo(t);
  if(aba==='textos'){const dt=D._em?new Date(D._em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'';
   t.innerHTML=`<h1 class="tit">Textos do site</h1><p class="lead">Mude o que quiser e toque em Publicar. O site atualiza na hora.</p>
   <div class="card"><h2>Topo do site</h2>${campo('Título','hero.titulo',D.hero.titulo,{area:1,rows:2,max:70,dica:'Pule uma linha para quebrar o título em duas.'})}${campo('Frase abaixo do título','hero.sub',D.hero.sub,{area:1,rows:2,max:140})}</div>
   <div class="card"><h2>Sobre</h2>${campo('Texto','sobre.texto',D.sobre.texto,{area:1,rows:4,max:260})}</div>
   <div class="card"><h2>Quem somos</h2><div class="item">${foto(D.quem,0,'locais','Quem somos')}<div>${campo('Texto','quem.texto',D.quem.texto,{area:1,rows:8,max:700})}</div></div></div>
+  <div class="card"><h2>Perguntas</h2>${D.faq.map((q,i)=>campo('Pergunta '+(i+1),`faq.${i}.p`,q.p,{max:80})+campo('Resposta',`faq.${i}.r`,q.r,{area:1,rows:3,max:320})).join('')}<p class="meta">Para tirar uma pergunta do site, apague o texto dela.</p><button class="b ghost small" id="addQ" type="button">Adicionar pergunta</button></div>
   <div class="card"><h2>Rodapé</h2>${campo('Frase do rodapé','rodape',D.rodape,{max:60})}</div>
   <div class="card inst" id="inst"><img src="i192.png" alt=""><div><b>Deixe o painel na tela do celular</b><p id="instT"></p></div></div>
   ${dt?`<p class="meta">Última publicação: ${esc(dt)}${D._por?` por ${esc(D._por)}`:''}</p>`:''}`;instala()}
  if(aba==='turmas'){t.innerHTML=`<h1 class="tit">Turmas</h1><p class="lead">Aparecem no carrossel e no convite do site. A primeira da lista é a que abre o carrossel.</p>
   ${D.turmas.map((o,i)=>`<div class="card"><div class="num">Turma ${i+1} de ${D.turmas.length}</div><div class="item">${foto(o,i,'turmas',o.nome)}<div>${campo('Nome',`turmas.${i}.nome`,o.nome,{max:40})}${campo('Descrição',`turmas.${i}.desc`,o.desc,{area:1,rows:2,max:90})}</div></div>
   <div class="acts">${ic('up',i,'Subir',i===0)}${ic('down',i,'Descer',i===D.turmas.length-1)}${ic('del',i,'Remover turma',D.turmas.length<=1)}</div></div>`).join('')}
-  <button class="b ghost" id="addT" type="button">Adicionar turma</button>`}
+  <button class="b ghost" id="addT" type="button">Adicionar turma</button>
+  <div class="card" style="margin-top:14px"><h2>Todos os personagens</h2>${campo('Um por linha','lista',D.lista,{area:1,rows:12,max:2000,dica:'Lista de nomes que aparece embaixo do carrossel, também para quem ainda não tem foto.'})}</div>`}
  if(aba==='locais'){t.innerHTML=`<h1 class="tit">Onde atendemos</h1><p class="lead">Os tipos de evento que aparecem no site, com foto.</p>
   ${D.onde.map((o,i)=>`<div class="card"><div class="item">${foto(o,i,'locais',o.titulo)}<div>${campo('Título',`onde.${i}.titulo`,o.titulo,{max:40})}${campo('Texto',`onde.${i}.texto`,o.texto,{area:1,rows:2,max:90})}</div></div>
   <div class="f" style="margin-top:12px">Parte da foto que aparece<div class="pos">${POS.map(([v,n])=>`<button type="button" data-pos="${v}" data-i="${i}" aria-pressed="${(o.pos||'50% 50%')===v}">${n}</button>`).join('')}</div></div>
   <div class="acts">${ic('up',i,'Subir',i===0)}${ic('down',i,'Descer',i===D.onde.length-1)}${ic('del',i,'Remover',D.onde.length<=1)}</div></div>`).join('')}
-  ${D.onde.length<6?'<button class="b ghost" id="addL" type="button">Adicionar tipo de evento</button>':''}`}
+  ${D.onde.length<6?'<button class="b ghost" id="addL" type="button">Adicionar tipo de evento</button>':''}
+  <div class="card" style="margin-top:14px"><h2>Também vamos em</h2>${campo('Um por linha','tipos',D.tipos,{area:1,rows:8,max:800})}</div>`}
  if(aba==='musicas'){const M=faixas();t.innerHTML=`<h1 class="tit">Músicas</h1><p class="lead">Tocam no site nesta ordem. Acabou uma, entra a próxima, e depois da última volta para a primeira.</p>
   ${M.length?M.map((o,i)=>`<div class="card mu"><div class="num">Música ${i+1} de ${M.length}</div>${campo('Nome que aparece no site',`musica.faixas.${i}.nome`,o.nome,{max:60})}<audio controls preload="none" src="${esc(o.url)}"></audio>
   <div class="acts">${ic('up',i,'Subir',i===0)}${ic('down',i,'Descer',i===M.length-1)}${ic('del',i,'Remover música')}</div></div>`).join(''):'<div class="card"><p class="vz">Nenhuma música ainda. Enquanto estiver vazio, o botão de música não aparece no site.</p></div>'}
@@ -355,6 +358,7 @@ $('tela').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  else if(b.dataset.a==='down'&&i<L.length-1){[L[i+1],L[i]]=[L[i],L[i+1]];desenha()}
  else if(b.dataset.a==='del'){const n=L[i].nome||L[i].titulo||'este item';if(confirm(`Remover "${n}"? Só sai do site depois de publicar.`)){L.splice(i,1);desenha()}}
  else if(b.dataset.pos){L[i].pos=b.dataset.pos;desenha()}
+ else if(b.id==='addQ'){const y=scrollY;D.faq.push({p:'',r:''});desenha();scrollTo(0,y)}
  else if(b.id==='addT'){D.turmas.push({img:'img/azul.webp',nome:'Nova turma',desc:'Escreva uma frase curta sobre a turma.'});desenha();scrollTo(0,document.body.scrollHeight);toast('Turma criada. Troque a foto, o nome e a descrição.')}
  else if(b.id==='addL'){D.onde.push({img:'img/g3.webp',pos:'50% 50%',titulo:'Novo tipo de evento',texto:'Escreva uma frase curta.'});desenha();scrollTo(0,document.body.scrollHeight)}
  else if(b.id==='addC'){D.contato.pessoas.push({nome:'',fone:''});desenha();scrollTo(0,document.body.scrollHeight)}});
@@ -502,7 +506,7 @@ function abreForm(ev){const novo=!ev.id,sel=new Set(String(ev.turmas||'').split(
  ${fi('nome','Nome de quem contratou',ev.nome,{req:1})}${fi('whatsapp','WhatsApp',ev.whatsapp,{type:'tel',mode:'tel',max:20,dica:'Com DDD. Vira o botão de WhatsApp do evento.'})}
  <div class="two">${fi('tipo','Tipo de evento',ev.tipo,{list:'tiposL',max:60})}${fi('local','Local',ev.local,{max:120})}</div>
  <datalist id="tiposL">${tipos.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
- <div class="f">Turmas<div class="chips">${[...new Set([...D.turmas.map(x=>x.nome),...sel])].map(n=>`<button type="button" data-tu="${esc(n)}" aria-pressed="${sel.has(n)}">${esc(n)}</button>`).join('')}</div></div>
+ <div class="f">Turmas<div class="chips">${[...new Set([...D.turmas.map(x=>x.nome),...D.lista.split('\n').map(s=>s.trim()).filter(Boolean),...sel])].map(n=>`<button type="button" data-tu="${esc(n)}" aria-pressed="${sel.has(n)}">${esc(n)}</button>`).join('')}</div></div>
  <div class="two">${fi('crianca','Aniversariante',ev.crianca,{max:60})}${fi('idade','Idade',ev.idade,{mode:'numeric',max:3})}</div>
  <div class="two">${fi('duracao','Duração',ev.duracao,{list:'durL',max:30})}${fi('convidados','Convidados',ev.convidados,{mode:'numeric',max:20})}</div>
  <datalist id="durL"><option value="1 hora"><option value="1h30"><option value="2 horas"><option value="3 horas"></datalist>
