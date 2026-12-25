@@ -313,11 +313,20 @@ $('dF').onsubmit=async e=>{e.preventDefault();erro('');const f=e.target,v=Object
 .ct{background:#fff;border-radius:28px;padding:clamp(20px,3.4vw,36px)}
 .ct small{font-size:14px;color:var(--soft)}.msg{background:#e6f6e4;border-radius:18px 18px 18px 5px;padding:14px 18px;margin:8px 0 22px}
 .wa{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wa div{border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center}.wa b{font:600 20px var(--ti);display:block}.wa span{display:block;color:var(--soft);margin-bottom:14px}.wa .btn{width:100%;padding:0 12px}
-footer{background:var(--noite);color:#fff;font-size:16px}.ft{display:grid;grid-template-columns:1.5fr .8fr 1fr 1fr;gap:40px clamp(24px,4vw,64px);padding-block:clamp(52px,6vw,84px) 44px}.ft b{display:flex;align-items:center;gap:12px;font:600 24px var(--ti)}.ft #rod{display:block;margin-top:18px;color:#d5caf0;max-width:17em;text-wrap:balance}
-.ft h3{font-size:18px;margin-bottom:10px}.ft a,.ft div>span:not(#rod){color:#d5caf0;text-decoration:none;display:block;padding:7px 0;overflow-wrap:anywhere}.ft a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
-.lg{border-top:1px solid #ffffff2e;padding-block:22px 30px;display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;font-size:15px;color:#d5caf0}.lg a{color:inherit;padding:4px 0}
-@media(max-width:760px){.wa{grid-template-columns:1fr}.ft{grid-template-columns:.7fr 1.3fr}.ft>:first-child,.ft>:last-child{grid-column:1/-1}}
-@media(min-width:761px) and (max-width:1000px){.ft{grid-template-columns:1fr 1fr}}
+/* rodapé: o slogan assina o site; sobe por cima do céu como a tela da capa */
+.end{padding-bottom:calc(clamp(68px,8vw,120px) + 56px)}
+footer{position:relative;margin-top:-56px;background:var(--noite);color:#fff;border-radius:clamp(36px,4vw,56px) clamp(36px,4vw,56px) 0 0;padding-top:clamp(64px,8vw,120px);font-size:17px}
+.ft{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px clamp(40px,8vw,128px);align-items:end}
+#rod{font:600 clamp(44px,5.5vw,82px)/1 var(--ti);letter-spacing:-.025em;margin:0;color:#fff}#rod span{display:block;text-wrap:balance}
+.ft .btn{margin-top:clamp(28px,3.4vw,44px);background:var(--sol);color:var(--ink);box-shadow:none}.ft .btn:hover{background:#ffd766}
+.fc{margin:0}.fc div{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;border-top:1px solid #ffffff24}.fc div:last-child{border-bottom:1px solid #ffffff24}.fc dt{color:#b9a9e0;flex:none}.fc dd{margin:0;font-weight:500;text-align:right;min-width:0}
+.fc a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere;background:linear-gradient(var(--sol),var(--sol)) 0 calc(100% - 9px)/0 1.5px no-repeat;transition:background-size .35s cubic-bezier(.3,.8,.2,1)}
+.fm{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:clamp(56px,7vw,104px);padding-block:26px;border-top:1px solid #ffffff24}
+.fm b{display:flex;align-items:center;gap:12px;font:600 21px var(--ti)}.fm div{display:flex;flex-wrap:wrap;gap:0 clamp(20px,2.6vw,36px)}.fm a{color:#d5caf0;text-decoration:none;min-height:44px;display:flex;align-items:center;transition:color .2s}
+.lg{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;padding-bottom:32px;font-size:15px;color:#b9a9e0}.lg a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
+@media(hover:hover){.fc a:hover{background-size:100% 1.5px}.fm a:hover,.lg a:hover{color:#fff}}
+@media(max-width:860px){.ft{grid-template-columns:1fr;align-items:start}.fc div:last-child{border-bottom:0}.fm{margin-top:0}}
+@media(max-width:760px){.wa{grid-template-columns:1fr}.fc div{min-height:60px}.fm{display:block;padding-top:30px}.fm div{margin-top:14px;display:grid;grid-template-columns:repeat(2,auto);justify-content:start;column-gap:44px}.lg{border-top:1px solid #ffffff24;padding-top:14px;margin-top:14px}}
 </style>
 <section class="end" id="contato"><div class="w edg"><div class="top"><h2>Vamos levar a magia até você?</h2><p id="csub">Orçamentos pelo WhatsApp, todos os dias. Atendemos Angra, Paraty, Mangaratiba, Volta Redonda, Rio e Sorocaba.</p></div>
 <div class="ct"><small>Sua mensagem já vai pronta:</small><div class="msg" id="msg"></div>
@@ -386,10 +395,9 @@ window.vfkMusica=m=>{const at=L[i]?.url;L=(m?.faixas||[]).filter(f=>/^https:\/\/
  if(a&&!auto){auto=true;GE.forEach(n=>document.addEventListener(n,gesto,true))}else if(!a)solta()};
 }</script>
 
-<footer><div class="w"><div class="ft"><div><b><img src="img/logo.webp" width="52" height="52" alt="" style="border-radius:50%">Viva Festa Kids</b><span id="rod">Viva a magia. Viva o momento. Viva Festa Kids.</span></div>
-<div><h3>O site</h3><a href="#personagens">Personagens</a><a href="#agenda">Agenda</a><a href="#quem">Quem somos</a><a href="#duvidas">Dúvidas</a></div>
-<div><h3>Contato</h3><a href="#contato">WhatsApp</a><a id="ig" href="https://www.instagram.com/viva.festakids" target="_blank" rel="noopener">Instagram</a><a href="mailto:vivafestakids1@gmail.com">vivafestakids1@gmail.com</a></div>
-<div><h3>Nossa base</h3><span>Angra dos Reis, RJ</span></div></div>
+<footer><div class="w"><div class="ft"><div><p id="rod"><span>Viva a magia.</span><span>Viva o momento.</span><span>Viva Festa Kids.</span></p><a class="btn" href="#contato">Pedir orçamento</a></div>
+<dl class="fc"><div><dt>WhatsApp</dt><dd><a href="#contato">Falar com a equipe</a></dd></div><div><dt>Instagram</dt><dd><a id="ig" href="https://www.instagram.com/viva.festakids" target="_blank" rel="noopener">@viva.festakids</a></dd></div><div><dt>E-mail</dt><dd><a href="mailto:vivafestakids1@gmail.com">vivafestakids1@gmail.com</a></dd></div><div><dt>Nossa base</dt><dd>Angra dos Reis, RJ</dd></div></dl></div>
+<div class="fm"><b><img src="img/logo.webp" width="44" height="44" alt="" style="border-radius:50%">Viva Festa Kids</b><div><a href="#personagens">Personagens</a><a href="#onde">Eventos</a><a href="#agenda">Agenda</a><a href="#quem">Quem somos</a><a href="#duvidas">Dúvidas</a><a href="#depoimentos">Depoimentos</a></div></div>
 <div class="lg"><span>CNPJ 61.073.073/0001-06</span><a href="#privacidade" data-priv>Política de privacidade</a></div></div></footer>
 
 <script src="turmas.js"></script>
@@ -414,8 +422,8 @@ function dados(d){if(!d||!d.turmas)return;D=turmasNovas(d);
  const c=d.contato||{};if(c.sub)$('csub').textContent=c.sub;
  if(c.pessoas?.length){$('wa').innerHTML=c.pessoas.map(p=>{const n=String(p.fone).replace(/\D/g,''),w=n.length<=11?'55'+n:n;return `<div><b>${esc(p.nome)}</b><span>${esc(fone(n))}</span><a class="btn" data-w="${w}" href="https://wa.me/${w}" target="_blank" rel="noopener">${WAI}Falar com ${esc(String(p.nome).trim().split(' ')[0])}</a></div>`}).join('');
   $('wa').style.gridTemplateColumns=c.pessoas.length==1?'1fr':''}
- if(c.instagram)$('ig').href='https://www.instagram.com/'+String(c.instagram).replace(/^@/,'');
- if(d.rodape!==undefined)$('rod').textContent=d.rodape;
+ if(c.instagram){const u=String(c.instagram).replace(/^@/,'');$('ig').href='https://www.instagram.com/'+u;$('ig').textContent='@'+u}
+ if(d.rodape!==undefined)$('rod').innerHTML=(String(d.rodape||'').match(/[^.!?]+[.!?]*/g)||[]).map(x=>`<span>${esc(x.trim())}</span>`).join('');
  window.vfkMusica?.(d.musica)}
 dados(D);
 // carrossel: mostra 5 arcos, o do meio é o maior; os outros esperam escondidos nas pontas
