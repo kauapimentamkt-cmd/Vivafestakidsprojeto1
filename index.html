@@ -258,7 +258,7 @@ desenha();busca();addEventListener('load',preenche);setTimeout(preenche,1500);do
 </style>
 <section class="dp" id="depoimentos"><div class="w"><div class="top"><h2>Quem já viveu <span class="g">essa magia.</span></h2><p id="dS">Já teve a nossa turma na sua festa? Conte como foi.</p></div>
 <div class="dl" id="dL" hidden tabindex="0" role="region" aria-label="Depoimentos de clientes"></div>
-<div class="df" id="depoimento"><h3>Deixe seu depoimento</h3><p>Ele aparece aqui depois que a gente confere.</p>
+<div class="df" id="depoimento"><h3>Deixe seu depoimento</h3><p>Ele entra no site na hora, seja qual for a nota.</p>
 <form id="dF" novalidate><fieldset class="nt"><legend>Sua nota</legend><div><input type="radio" name="nota" id="n5" value="5"><label for="n5" aria-label="5 estrelas">★</label><input type="radio" name="nota" id="n4" value="4"><label for="n4" aria-label="4 estrelas">★</label><input type="radio" name="nota" id="n3" value="3"><label for="n3" aria-label="3 estrelas">★</label><input type="radio" name="nota" id="n2" value="2"><label for="n2" aria-label="2 estrelas">★</label><input type="radio" name="nota" id="n1" value="1"><label for="n1" aria-label="1 estrela">★</label></div></fieldset>
 <div class="two"><label>Seu nome<input name="nome" id="dN" maxlength="60" autocomplete="name"></label><label>Qual foi o evento?<input name="evento" id="dV" maxlength="60" placeholder="Ex.: festa de 5 anos"></label></div>
 <label>Como foi?<textarea name="texto" id="dT" maxlength="400" placeholder="O que a criança achou? Qual foi o melhor momento?"></textarea></label>
@@ -266,18 +266,19 @@ desenha();busca();addEventListener('load',preenche);setTimeout(preenche,1500);do
 <label class="agck"><input type="checkbox" name="ok" id="dO"><span>Autorizo mostrar meu nome e este depoimento no site, como explicado na <a href="#privacidade" data-priv>política de privacidade</a>.</span></label>
 <p class="agerr" id="dE" role="alert" hidden></p><button class="btn" id="dB" type="submit">Enviar depoimento</button></form></div></div></section>
 <script>{
-// depoimentos: o visitante envia, a equipe aprova no painel e só então aparece aqui
+// depoimentos: o visitante envia e já aparece aqui; a equipe não escolhe quais ficam
 const U='https://oobymwilxmlnrfnytezl.supabase.co/rest/v1/vfk_depoimentos',KEY='sb_publishable_YFuCHZzuT1sNTTC-Ap-juw_Hw0vPkuK';
 const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),COR=['#eae3fa','#fff0c9','#d3f0ee','#ffe0e6'];
 const est=n=>'★'.repeat(n)+'☆'.repeat(5-n);
-fetch(U+'?aprovado=is.true&select=nome,evento,nota,texto&order=criado_em.desc&limit=20',{headers:{apikey:KEY},cache:'no-store'}).then(r=>r.ok?r.json():[]).then(L=>{if(!L.length)return;
- $('dL').innerHTML=L.map((d,i)=>`<figure style="--k:${COR[i%4]}"><div class="es" role="img" aria-label="${+d.nota} de 5 estrelas">${est(+d.nota)}</div><blockquote>${esc(d.texto)}</blockquote><figcaption>${esc(d.nome)}${d.evento?`<span>${esc(d.evento)}</span>`:''}</figcaption></figure>`).join('');$('dL').hidden=false}).catch(()=>{});
+const lista=()=>fetch(U+'?aprovado=is.true&select=nome,evento,nota,texto&order=criado_em.desc&limit=20',{headers:{apikey:KEY},cache:'no-store'}).then(r=>r.ok?r.json():[]).then(L=>{if(!L.length)return;
+ $('dL').innerHTML=L.map((d,i)=>`<figure style="--k:${COR[i%4]}"><div class="es" role="img" aria-label="${+d.nota} de 5 estrelas">${est(+d.nota)}</div><blockquote>${esc(d.texto)}</blockquote><figcaption>${esc(d.nome)}${d.evento?`<span>${esc(d.evento)}</span>`:''}</figcaption></figure>`).join('');$('dL').hidden=false}).catch(()=>{});lista();
 const erro=t=>{$('dE').textContent=t;$('dE').hidden=!t};
 $('dF').onsubmit=async e=>{e.preventDefault();erro('');const f=e.target,v=Object.fromEntries(new FormData(f)),o={nome:(v.nome||'').trim(),evento:(v.evento||'').trim(),nota:+v.nota||0,texto:(v.texto||'').trim()};
  if(!o.nota)return erro('Escolha de 1 a 5 estrelas.');if(o.nome.length<2)return erro('Escreva seu nome.');if(o.texto.length<10)return erro('Conte um pouco mais como foi.');if(!f.ok.checked)return erro('Marque a autorização para enviar.');
  const b=$('dB');b.disabled=true;b.textContent='Enviando…';
- const ok=v.site?true:await fetch(U,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(o)}).then(r=>r.ok).catch(()=>false);
- if(ok){$('depoimento').innerHTML='<div class="agok" role="status"><b>Obrigado!</b><p>Recebemos seu depoimento. Assim que a gente conferir, ele aparece aqui.</p></div>';return}
+ const ok=v.site?true:await fetch(U,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(o)}).then(async r=>r.ok||((await r.json()).message||'').match(/^vfk: (.+)/)?.[1]||false).catch(()=>false);
+ if(typeof ok==='string'){b.disabled=false;b.textContent='Enviar depoimento';return erro(ok)}
+ if(ok){$('depoimento').innerHTML='<div class="agok" role="status"><b>Obrigado!</b><p>Seu depoimento já está no site.</p></div>';lista().then(()=>$('dL').scrollTo({left:0}));return}
  const w=document.querySelector('#wa [data-w]')?.dataset.w||'5524992148745',m=`Oi! Quero deixar meu depoimento.\nNota: ${o.nota} de 5\nNome: ${o.nome}${o.evento?'\nEvento: '+o.evento:''}\n${o.texto}\nPodem mostrar meu nome e o depoimento no site.`;
  $('depoimento').innerHTML=`<div class="agok" role="status"><b>Quase lá!</b><p>Falta só mandar pelo WhatsApp. A mensagem já vai pronta.</p><a class="btn" style="margin-top:22px" href="https://wa.me/${w}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">Abrir o WhatsApp</a></div>`};
 }</script>
@@ -298,7 +299,7 @@ footer{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:cent
 <p>Este site é da Viva Festa Kids, CNPJ 61.073.073/0001-06, de Angra dos Reis (RJ). Aqui explicamos, de forma simples, o que fazemos com as informações que você envia.</p>
 <h4>O que coletamos</h4><p>Só o que você preenche no pedido de reserva: seu nome, WhatsApp, data, tipo e local do evento, turma, primeiro nome e idade do aniversariante, duração, número de convidados e observações. No depoimento, seu nome, o evento, a nota e o texto.</p>
 <h4>Para que usamos</h4><p>Para responder seu pedido, confirmar a data e organizar o evento. Não usamos esses dados para propaganda e não vendemos nem repassamos a ninguém.</p>
-<h4>Depoimentos</h4><p>Só aparecem no site com a sua autorização e depois que a equipe confere. Para tirar o seu do ar, é só pedir pelo WhatsApp.</p>
+<h4>Depoimentos</h4><p>Só aparecem no site com a sua autorização. Entram na hora, com qualquer nota, e a equipe da Viva Festa Kids não escolhe quais ficam. Só sai do ar o que tiver ofensa, propaganda, dado pessoal ou conteúdo falso. Para tirar o seu, é só pedir pelo WhatsApp.</p>
 <h4>Dados de crianças</h4><p>O nome e a idade do aniversariante só são enviados pelo responsável, com o consentimento dado na caixa do formulário, e servem apenas para preparar a festa.</p>
 <h4>Onde ficam guardados</h4><p>Num servidor seguro, com acesso apenas da equipe da Viva Festa Kids. Quem visita o site vê só quais dias estão livres ou ocupados, nunca os nomes ou telefones dos pedidos.</p>
 <h4>Por quanto tempo</h4><p>Pelo tempo necessário para atender e organizar o evento, ou até você pedir a exclusão.</p>

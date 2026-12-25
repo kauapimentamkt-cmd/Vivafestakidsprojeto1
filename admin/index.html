@@ -367,27 +367,23 @@ document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{aba=b.dat
 document.addEventListener('play',e=>document.querySelectorAll('.mu audio').forEach(a=>a!==e.target&&a.pause()),true);
 addEventListener('scroll',()=>$('hd').classList.toggle('sc',scrollY>4),{passive:true});
 
-/* ---------- depoimentos: aprovar, tirar do site, apagar ---------- */
+/* ---------- depoimentos: entram sozinhos; o painel só mostra e pede análise ---------- */
 let DP=null,dpErro=false;const DPT='vfk_depoimentos';
 async function carregaDepo(){const{data,error}=await sb.from(DPT).select('*').order('criado_em',{ascending:false}).limit(200);
- dpErro=!!error;DP=error?(DP||[]):data;const n=DP.filter(d=>!d.aprovado).length,i=document.querySelector('nav.tabs [data-t=inicio] i');if(i){i.textContent=n;i.hidden=!n}
+ dpErro=!!error;DP=error?(DP||[]):data;
  if(D&&(aba==='inicio'||aba==='depo'))desenha()}
-const cartaoDepo=()=>{const n=(DP||[]).filter(d=>!d.aprovado).length;return `<div class="card"><h2>Depoimentos${n?` <span class="cnt">${n}</span>`:''}</h2><p class="vz" style="margin-bottom:12px">${dpErro?'Ainda não ligados no servidor.':n?`${n==1?'1 esperando':n+' esperando'} sua aprovação.`:'Nenhum esperando aprovação.'}</p><button class="b ghost small" data-ag="ir" data-t="depo" type="button">Ver depoimentos</button></div>`};
+const mediaDepo=()=>{const L=(DP||[]).filter(d=>d.aprovado);return L.length?`${L.length} no site · média ${(L.reduce((a,d)=>a+ +d.nota,0)/L.length).toFixed(1).replace('.',',')} de 5`:'Nenhum depoimento ainda.'};
+const cartaoDepo=()=>`<div class="card"><h2>Depoimentos</h2><p class="vz" style="margin-bottom:12px">${dpErro?'Ainda não ligados no servidor.':mediaDepo()}</p><button class="b ghost small" data-ag="ir" data-t="depo" type="button">Ver depoimentos</button></div>`;
 const LINKD=new URL('../#depoimento',location.href).href;
-function telaDepo(t){const c=d=>`<div class="ev ${d.aprovado?'ok':'pe'}"><div class="evh"><b>${esc(d.nome)}</b><span class="st">${d.aprovado?'No site':'Aguardando'}</span></div><p style="margin:0;color:#8a5700" role="img" aria-label="${+d.nota} de 5 estrelas">${'★'.repeat(d.nota)}${'☆'.repeat(5-d.nota)}</p>
+function telaDepo(t){const pede=d=>'https://wa.me/5524981100262?text='+encodeURIComponent(`Oi, Kauã! Pedido de análise de depoimento no site da Viva Festa Kids.\nDe: ${d.nome}, ${new Date(d.criado_em).toLocaleDateString('pt-BR')}\nTexto: "${d.texto}"\nCódigo: ${d.id}\nMotivo (ofensa, propaganda, dado pessoal ou falso): `);
+ const c=d=>`<div class="ev ${d.aprovado?'ok':'pe'}"><div class="evh"><b>${esc(d.nome)}</b><span class="st">${d.aprovado?'No site':'Fora do site'}</span></div><p style="margin:0;color:#8a5700" role="img" aria-label="${+d.nota} de 5 estrelas">${'★'.repeat(d.nota)}${'☆'.repeat(5-d.nota)}</p>
   <p style="margin:6px 0;overflow-wrap:anywhere">${esc(d.texto)}</p><p class="num" style="margin:0">${d.evento?esc(d.evento)+' · ':''}${esc(new Date(d.criado_em).toLocaleDateString('pt-BR'))}</p>
-  <div class="acts"><button class="b small ${d.aprovado?'ghost':''}" data-dp="${d.aprovado?'tira':'aprova'}" data-id="${esc(d.id)}" type="button">${d.aprovado?'Tirar do site':'Mostrar no site'}</button><button class="b ghost small" data-dp="apaga" data-id="${esc(d.id)}" type="button">Apagar</button></div></div>`;
- const E=(DP||[]).filter(d=>!d.aprovado),N=(DP||[]).filter(d=>d.aprovado);
- t.innerHTML=`<h1 class="tit">Depoimentos</h1><p class="lead">Quem contratou escreve pelo site. Só aparece depois que você aprova.</p>${dpErro?'<div class="note bad">Os depoimentos ainda não estão ligados no servidor. Fale com o Kauã.</div>':''}
+  ${d.aprovado?`<div class="acts"><a class="b ghost small" href="${esc(pede(d))}" target="_blank" rel="noopener">Pedir análise</a></div>`:''}</div>`;
+ t.innerHTML=`<h1 class="tit">Depoimentos</h1><p class="lead">Entram no site na hora, com qualquer nota. Ninguém escolhe quais ficam.</p>${dpErro?'<div class="note bad">Os depoimentos ainda não estão ligados no servidor. Fale com o Kauã.</div>':''}
  <div class="card"><h2>Peça para quem já contratou</h2><p class="vz" style="margin-bottom:12px">Mande este link depois da festa:<br><b style="overflow-wrap:anywhere;font-weight:500;color:var(--ink)">${esc(LINKD)}</b></p><button class="b ghost small" data-dp="copia" type="button">Copiar link</button></div>
- <div class="card"><h2>Aguardando aprovação <span class="cnt">${E.length}</span></h2>${E.map(c).join('')||'<p class="vz">Nenhum por enquanto.</p>'}</div>
- <div class="card"><h2>No site <span class="cnt">${N.length}</span></h2>${N.map(c).join('')||'<p class="vz">Nenhum por enquanto.</p>'}</div>`;marca()}
-$('tela').addEventListener('click',async e=>{const b=e.target.closest('[data-dp]');if(!b)return;const a=b.dataset.dp,id=b.dataset.id;
- if(a==='copia'){try{await navigator.clipboard.writeText(LINKD);toast('Link copiado.')}catch(x){toast('Segure o dedo no link para copiar.',true)}return}
- if(a==='apaga'&&!confirm('Apagar este depoimento? Não dá para desfazer.'))return;b.disabled=true;
- const q=a==='apaga'?sb.from(DPT).delete():sb.from(DPT).update({aprovado:a==='aprova'}),{data,error}=await q.eq('id',id).select('id');
- if(error||!data?.length){b.disabled=false;return toast(error?traduz(error):'Não foi possível salvar.',true)}
- toast({aprova:'Pronto. Já está no site.',tira:'Saiu do site.',apaga:'Apagado.'}[a]);carregaDepo()});
+ <div class="card"><h2>Recebidos <span class="cnt">${(DP||[]).length}</span></h2><p class="vz" style="margin-bottom:12px">Nota baixa não é motivo para sair. Peça análise só em caso de ofensa, propaganda, dado pessoal ou depoimento falso.</p>${(DP||[]).map(c).join('')||'<p class="vz">Nenhum por enquanto.</p>'}</div>`;marca()}
+$('tela').addEventListener('click',async e=>{if(!e.target.closest('[data-dp=copia]'))return;
+ try{await navigator.clipboard.writeText(LINKD);toast('Link copiado.')}catch(x){toast('Segure o dedo no link para copiar.',true)}});
 
 /* ---------- agenda e visão geral ---------- */
 const AGT='vfk_agenda';
