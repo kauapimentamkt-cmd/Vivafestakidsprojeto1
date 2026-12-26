@@ -328,7 +328,7 @@ desenha();busca();addEventListener('load',preenche);setTimeout(preenche,1500);do
 <div class="dl" id="dL" hidden tabindex="0" role="region" aria-label="Depoimentos de clientes"></div>
 </div></section>
 <script>{
-// depoimentos: o visitante envia e já aparece aqui; a equipe não escolhe quais ficam
+// depoimentos: o visitante envia, a equipe aprova no painel e só então aparece aqui
 const U='https://oobymwilxmlnrfnytezl.supabase.co/rest/v1/vfk_depoimentos',KEY='sb_publishable_YFuCHZzuT1sNTTC-Ap-juw_Hw0vPkuK';
 const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const est=n=>'★'.repeat(n)+'☆'.repeat(5-n);
@@ -340,7 +340,7 @@ $('dF').onsubmit=async e=>{e.preventDefault();erro('');const f=e.target,v=Object
  const b=$('dB');b.disabled=true;b.textContent='Enviando…';
  const ok=v.site?true:await fetch(U,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(o)}).then(async r=>r.ok||((await r.json()).message||'').match(/^vfk: (.+)/)?.[1]||false).catch(()=>false);
  if(typeof ok==='string'){b.disabled=false;b.textContent='Enviar depoimento';return erro(ok)}
- if(ok){$('depoimento').innerHTML='<div class="agok" role="status"><b>Obrigado!</b><p>Seu depoimento já está no site.</p></div>';lista().then(()=>$('dL').scrollTo({left:0}));return}
+ if(ok){$('depoimento').innerHTML='<div class="agok" role="status"><b>Obrigado!</b><p>Recebemos seu depoimento. Assim que a gente conferir, ele aparece aqui.</p></div>';lista().then(()=>$('dL').scrollTo({left:0}));return}
  const w=document.querySelector('#wa [data-w]')?.dataset.w||'5524992148745',m=`Oi! Quero deixar meu depoimento.\nNota: ${o.nota} de 5\nNome: ${o.nome}${o.evento?'\nEvento: '+o.evento:''}\n${o.texto}\nPodem mostrar meu nome e o depoimento no site.`;
  $('depoimento').innerHTML=`<div class="agok" role="status"><b>Quase lá!</b><p>Falta só mandar pelo WhatsApp. A mensagem já vai pronta.</p><a class="btn" style="margin-top:22px" href="https://wa.me/${w}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">Abrir o WhatsApp</a></div>`};
 }</script>
