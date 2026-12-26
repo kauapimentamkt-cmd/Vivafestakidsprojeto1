@@ -15,6 +15,7 @@
 <link rel="icon" type="image/png" href="img/icone.png">
 <link rel="apple-touch-icon" href="img/icone.png">
 <meta name="theme-color" content="#86b0df">
+<link rel="preload" as="image" href="img/v-mickey3.webp" fetchpriority="high"><link rel="preload" as="image" href="img/v-minnie2.webp" fetchpriority="high">
 <link rel="preload" href="fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Gabarito;src:url(fontes/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
@@ -73,7 +74,7 @@ nav div a:hover,nav div a:active,nav div a:focus-visible{background:#ffffff38}na
 .hero{--hb:min(80svh,43vw,760px)}
 .bon{position:absolute;bottom:clamp(10px,2.4svh,30px);height:var(--hb);z-index:2;pointer-events:none}.bm{left:0;aspect-ratio:592/960}.bn{right:clamp(0px,1.5vw,40px);aspect-ratio:688/960}
 .bon::before{content:"";position:absolute;left:12%;right:8%;bottom:-1.6%;height:7%;background:radial-gradient(50% 50%,#0c1f3d59,#0c1f3d00);z-index:-1}.bn::before{left:26%;right:30%}
-.bon img,.bon canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.bon canvas{opacity:0}.bon.on canvas{opacity:1}.bon.on img{opacity:0}
+.bon video{position:absolute;width:2px;height:2px;left:50%;bottom:0;opacity:.01}.bon img,.bon canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.bon canvas{opacity:0}.bon.on canvas{opacity:1}.bon.on img,.bon.vem img{opacity:0}
 .hero .ht{padding-block:0 6svh}.hero .ht h1{font-size:min(6.5vw,12.4svh,118px);line-height:.95;max-width:5.9em;margin-inline:auto}.hero .ht p{font-size:clamp(17px,1.35vw,21px);max-width:24em;margin-top:clamp(14px,2.6svh,26px)}.hero .hb{margin-top:clamp(16px,3svh,32px)}
 @media(max-width:860px){.hero{--hb:min(46svh,86vw,560px)}.hero>.ht.ht{margin-block:0 auto;padding-top:clamp(16px,3.4svh,40px);padding-bottom:calc(var(--hb) + 5svh)}.hero .ht h1{font-size:min(12.6vw,7.4svh,76px);max-width:none}.bn{right:-2vw}}
 @media(max-width:860px) and (max-height:700px){.hero{--hb:min(39svh,80vw)}.hero>.ht.ht{padding-top:10px;padding-bottom:calc(var(--hb) + 3svh)}.hero .ht p{font-size:16px;margin-top:10px}.hero .hb{margin-top:14px}.hb .btn{min-height:46px}}
@@ -107,8 +108,29 @@ nav div a:active,nav .btn:active{transform:scale(.95)}
 <div class="palco" id="palco"><section class="hero" id="inicio">
 <nav class="w" aria-label="Menu"><b><img src="img/logo.webp" width="44" height="44" alt="" style="border-radius:50%">Viva Festa Kids</b><div><a href="#quem">Sobre</a><a href="#personagens">Personagens</a><a class="dk" href="#onde">Eventos</a><a href="#agenda">Agenda</a><a class="dk" href="#duvidas">Dúvidas</a></div><a class="btn" href="#contato">Pedir orçamento</a></nav>
 <div class="ht w c"><h1 id="h1">A magia da sua festa <br>começa aqui.</h1><p id="hsub">Mais que personagens, momentos que ficam. Em Angra dos Reis, Rio de Janeiro, Sorocaba e região.</p><div class="hb"><a class="btn" href="#agenda">Ver dias livres</a><a class="btn cl" href="#personagens">Conhecer a turma</a></div></div>
-<div class="bon bm" data-v="video/mickey3.mp4" data-w="592" data-h="960"><img src="img/v-mickey3.webp" width="592" height="960" alt="Mickey acenando" fetchpriority="high"></div><div class="bon bn" data-v="video/minnie2.mp4" data-w="688" data-h="960"><img src="img/v-minnie2.webp" width="688" height="960" alt="Minnie acenando" fetchpriority="high"></div>
+<div class="bon bm" data-w="474" data-h="768"><video src="video/mickey4.mp4" muted autoplay loop playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video><img src="img/v-mickey3.webp" width="592" height="960" alt="Mickey acenando" fetchpriority="high"></div><div class="bon bn" data-w="550" data-h="768"><video src="video/minnie4.mp4" muted autoplay loop playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video><img src="img/v-minnie2.webp" width="688" height="960" alt="Minnie acenando" fetchpriority="high"></div>
 </section>
+<script>{
+// vídeos da capa: cada quadro traz a cor de um lado e o recorte do outro; o WebGL junta os dois com fundo transparente
+const leve=matchMedia('(prefers-reduced-motion:reduce)'),capa=document.querySelector('.hero');
+const VS='attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}',FS='precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(clamp(u.x*.5,.001,.499),u.y)).rgb;float a=smoothstep(.04,.96,texture2D(t,vec2(clamp(.5+u.x*.5,.501,.999),u.y)).g);gl_FragColor=vec4(c*a,a);}';
+const V=[...document.querySelectorAll('.bon')].map(b=>{
+ const v=b.querySelector('video');if(leve.matches){v.autoplay=false;v.preload='none';v.pause();v.removeAttribute('src');v.load();return}const c=document.createElement('canvas');c.width=b.dataset.w;c.height=b.dataset.h;c.setAttribute('aria-hidden','true');
+ const g=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});if(!g)return;
+ const pr=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,FS]]){const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);g.attachShader(pr,x)}g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return;g.useProgram(pr);b.classList.add('vem');setTimeout(()=>b.classList.remove('vem'),1500);
+ g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);const l=g.getAttribLocation(pr,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+ g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const k of[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE);for(const k of[g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,k,g.LINEAR);
+ v.muted=true;v.defaultPlaybackRate=v.playbackRate=.92;b.append(c);
+ let ult=-1;const pinta=()=>{if(v.readyState<2||v.currentTime===ult)return;ult=v.currentTime;try{g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,v);g.drawArrays(g.TRIANGLE_STRIP,0,4);b.classList.add('on')}catch(e){}};
+ c.addEventListener('webglcontextlost',()=>b.classList.remove('on','vem'));v.addEventListener('error',()=>b.classList.remove('vem'));return{v,pinta}}).filter(Boolean);
+let q=0,ver=false;const anda=()=>{V.forEach(x=>x.pinta());q=ver?requestAnimationFrame(anda):0};
+const toca=()=>{V.forEach(x=>x.v.play().catch(()=>{}));q||(q=requestAnimationFrame(anda))},para=()=>V.forEach(x=>x.v.pause());
+// só roda enquanto a capa está à vista
+const checa=()=>{const n=!document.hidden&&(document.getElementById('sobre')?.getBoundingClientRect().top??99)>8;if(n===ver)return;ver=n;ver?toca():para()};
+if(V.length){checa();addEventListener('scroll',checa,{passive:true});document.addEventListener('visibilitychange',checa);
+ // economia de bateria no iPhone segura o vídeo até o primeiro toque
+ addEventListener('touchstart',()=>{if(ver)toca()},{passive:true,once:true})}
+}</script>
 
 <style>
 .vis{padding-top:clamp(24px,3vw,40px);max-width:none}.vis h2{font-size:clamp(28px,min(8.8vw,26px + 4vw),92px);text-wrap:nowrap}
@@ -142,7 +164,7 @@ nav div a:active,nav .btn:active{transform:scale(.95)}
 @media(max-width:760px){.tur .hi{width:max(100%,600px)}}
 </style>
 <section class="tur" id="turma"><div class="w"><div class="top c"><h2>A turma toda, pronta para a sua festa.</h2><p>Toque em um personagem para ver ele pular.</p></div></div>
-<div class="hi"><img src="img/topo.webp" width="1800" height="900" alt=""><div class="tu" id="tu"><div class="fa"><img src="img/t01.webp" alt="Hulk" style="left:0.000%;bottom:0.214%;width:27.090%;--n:0"><img src="img/t02.webp" alt="Buzz Lightyear" style="left:23.263%;bottom:2.680%;width:17.422%;--n:1"><img src="img/t03.webp" alt="Woody" style="left:37.513%;bottom:3.537%;width:14.502%;--n:2"><img src="img/t04.webp" alt="Rapunzel" style="left:48.389%;bottom:4.823%;width:13.394%;--n:3"><img src="img/t05.webp" alt="Hello Kitty" style="left:58.510%;bottom:4.823%;width:13.595%;--n:4"><img src="img/t06.webp" alt="Angel" style="left:68.530%;bottom:5.681%;width:16.616%;--n:5"><img src="img/t07.webp" alt="Stitch" style="left:80.866%;bottom:5.252%;width:19.134%;--n:6"></div><div class="fb"><img src="img/t08b.webp" alt="Minnie" style="left:-0.9%;bottom:4.6%;width:19.577%;z-index:2;--n:7"><img src="img/t09b.webp" alt="Mickey" style="left:9.2%;bottom:4.2%;width:21.693%;z-index:1;--n:8"><img src="img/t10.webp" alt="Bob Esponja" style="left:26.022%;bottom:6.324%;width:20.605%;--n:9"><img src="img/t11.webp" alt="Galinha Pintadinha" style="left:42.220%;bottom:6.109%;width:18.163%;--n:10"><img src="img/t12.webp" alt="Branca de Neve" style="left:54.434%;bottom:4.823%;width:18.906%;--n:11"><img src="img/t13.webp" alt="Homem-Aranha" style="left:67.711%;bottom:1.822%;width:12.427%;--n:12"><img src="img/t14.webp" alt="Homem de Ferro" style="left:78.014%;bottom:-0.107%;width:21.986%;--n:13"></div></div></div></section>
+<div class="hi"><img src="img/topo.webp" loading="lazy" width="1800" height="900" alt=""><div class="tu" id="tu"><div class="fa"><img src="img/t01.webp" loading="lazy" alt="Hulk" style="left:0.000%;bottom:0.214%;width:27.090%;--n:0"><img src="img/t02.webp" loading="lazy" alt="Buzz Lightyear" style="left:23.263%;bottom:2.680%;width:17.422%;--n:1"><img src="img/t03.webp" loading="lazy" alt="Woody" style="left:37.513%;bottom:3.537%;width:14.502%;--n:2"><img src="img/t04.webp" loading="lazy" alt="Rapunzel" style="left:48.389%;bottom:4.823%;width:13.394%;--n:3"><img src="img/t05.webp" loading="lazy" alt="Hello Kitty" style="left:58.510%;bottom:4.823%;width:13.595%;--n:4"><img src="img/t06.webp" loading="lazy" alt="Angel" style="left:68.530%;bottom:5.681%;width:16.616%;--n:5"><img src="img/t07.webp" loading="lazy" alt="Stitch" style="left:80.866%;bottom:5.252%;width:19.134%;--n:6"></div><div class="fb"><img src="img/t08b.webp" loading="lazy" alt="Minnie" style="left:-0.9%;bottom:4.6%;width:19.577%;z-index:2;--n:7"><img src="img/t09b.webp" loading="lazy" alt="Mickey" style="left:9.2%;bottom:4.2%;width:21.693%;z-index:1;--n:8"><img src="img/t10.webp" loading="lazy" alt="Bob Esponja" style="left:26.022%;bottom:6.324%;width:20.605%;--n:9"><img src="img/t11.webp" loading="lazy" alt="Galinha Pintadinha" style="left:42.220%;bottom:6.109%;width:18.163%;--n:10"><img src="img/t12.webp" loading="lazy" alt="Branca de Neve" style="left:54.434%;bottom:4.823%;width:18.906%;--n:11"><img src="img/t13.webp" loading="lazy" alt="Homem-Aranha" style="left:67.711%;bottom:1.822%;width:12.427%;--n:12"><img src="img/t14.webp" loading="lazy" alt="Homem de Ferro" style="left:78.014%;bottom:-0.107%;width:21.986%;--n:13"></div></div></div></section>
 
 <style>
 .per{background:var(--ceu)}.pg{display:grid;grid-template-columns:minmax(0,620px) minmax(0,400px);gap:clamp(36px,8vw,130px);align-items:center;justify-content:center}
@@ -435,7 +457,7 @@ function dados(d){if(!d||!d.turmas)return;D=turmasNovas(d);
 dados(D);
 // carrossel: mostra 5 arcos, o do meio é o maior; os outros esperam escondidos nas pontas
 const car=$('car');let cur=0;
-let it=[];const monta=()=>{if(cur>=N)cur=0;car.innerHTML=C.map(([f,n],i)=>`<button class="arch" data-i="${i}" aria-label="${esc(n)}"><img src="${esc(f)}" alt="${esc(n)}" draggable="false"></button>`).join('');it=[...car.children]};monta();
+let it=[];const monta=()=>{if(cur>=N)cur=0;car.innerHTML=C.map(([f,n],i)=>`<button class="arch" data-i="${i}" aria-label="${esc(n)}"><img src="${esc(f)}" alt="${esc(n)}" draggable="false" fetchpriority="low"></button>`).join('');it=[...car.children]};monta();
 function lay(){const W=car.clientWidth,m=W<700,ws=m?[.6,.42,.3]:[.254,.194,.147],hs=m?[1.12,.86,.66]:[.487,.4,.325],g=m?12:W*.0155;
  car.style.height=W*hs[0]+'px';
  it.forEach((e,i)=>{const d=(i-cur+N+2)%N-2,h=Math.abs(d)>2,a=Math.min(2,Math.abs(d)),s=Math.sign(d);let x=W/2;if(a>0)x+=s*(W*ws[0]/2+g+W*ws[1]/2);if(a>1)x+=s*(W*ws[1]/2+g+W*ws[2]/2);
@@ -462,7 +484,7 @@ const cena=t=>{pq=0;const y=prox.getBoundingClientRect().top,H=innerHeight;$('ba
 const pede=()=>{pq||(pq=requestAnimationFrame(cena))};
 const ho=new ResizeObserver(()=>{cp.style.setProperty('--hh',cp.offsetHeight+'px');pede()});ho.observe(cp);
 addEventListener('scroll',()=>{if(!pq)ult=performance.now()-16;pede()},{passive:true});addEventListener('resize',pede);pede();
-const escolhas=()=>{$('ch').innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}" aria-label="${esc(t[1])}" title="${esc(t[1])}"><img src="${esc(t[0])}" alt=""></button>`).join('');$('ch').style.gridTemplateColumns=`repeat(${N>5?Math.min(5,Math.ceil(N/2)):N},1fr)`};escolhas();
+const escolhas=()=>{$('ch').innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}" aria-label="${esc(t[1])}" title="${esc(t[1])}"><img src="${esc(t[0])}" alt="" loading="lazy"></button>`).join('');$('ch').style.gridTemplateColumns=`repeat(${N>5?Math.min(5,Math.ceil(N/2)):N},1fr)`};escolhas();
 function per(){const n=$('nome').value.trim(),q=+$('conv').value.replace(/\D/g,''),t=T[th>=N?(th=0):th][1],k=q?`${q} ${q==1?'ano':'anos'}`:'';$('pi').src=T[th][0];$('pi').alt=t;
  $('pn').textContent=n||'Helena';$('pt').textContent=(k||(n?'':'5 anos')?(k||'5 anos')+', com ':'Com ')+t;
  const m=`Oi! Quero um orçamento de personagens vivos.${quis||n?` Turma: ${t}.`:''}${n?` Aniversariante: ${n}${k?', '+k:''}.`:''}`;$('msg').textContent=m;
@@ -491,27 +513,6 @@ for(const n of['touchstart','touchmove'])document.addEventListener(n,touch,{pass
 for(const n of['touchend','touchcancel'])document.addEventListener(n,leave,{passive:true});
 
 }</script><script>{
-// vídeos da capa: cada quadro traz a cor de um lado e o recorte do outro; o WebGL junta os dois com fundo transparente
-const leve=matchMedia('(prefers-reduced-motion:reduce)'),capa=document.querySelector('.hero');
-const VS='attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}',FS='precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(clamp(u.x*.5,.001,.499),u.y)).rgb;float a=smoothstep(.04,.96,texture2D(t,vec2(clamp(.5+u.x*.5,.501,.999),u.y)).g);gl_FragColor=vec4(c*a,a);}';
-const V=[...document.querySelectorAll('.bon')].map(b=>{
- if(leve.matches)return;const c=document.createElement('canvas');c.width=b.dataset.w;c.height=b.dataset.h;c.setAttribute('aria-hidden','true');
- const g=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});if(!g)return;
- const pr=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,FS]]){const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);g.attachShader(pr,x)}g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return;g.useProgram(pr);
- g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);const l=g.getAttribLocation(pr,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
- g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const k of[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE);for(const k of[g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,k,g.LINEAR);
- const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.defaultPlaybackRate=v.playbackRate=.92;v.src=b.dataset.v;b.append(c);
- let ult=-1;const pinta=()=>{if(v.readyState<2||v.currentTime===ult)return;ult=v.currentTime;try{g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,v);g.drawArrays(g.TRIANGLE_STRIP,0,4);b.classList.add('on')}catch(e){}};
- c.addEventListener('webglcontextlost',()=>b.classList.remove('on'));return{v,pinta}}).filter(Boolean);
-let q=0,ver=false;const anda=()=>{V.forEach(x=>x.pinta());q=ver?requestAnimationFrame(anda):0};
-const toca=()=>{V.forEach(x=>x.v.play().catch(()=>{}));q||(q=requestAnimationFrame(anda))},para=()=>V.forEach(x=>x.v.pause());
-// só roda enquanto a capa está à vista
-const checa=()=>{const n=!document.hidden&&document.getElementById('sobre').getBoundingClientRect().top>8;if(n===ver)return;ver=n;ver?toca():para()};
-if(V.length){checa();addEventListener('scroll',checa,{passive:true});document.addEventListener('visibilitychange',checa);
- // economia de bateria no iPhone segura o vídeo até o primeiro toque
- addEventListener('touchstart',()=>{if(ver)toca()},{passive:true,once:true})}
-}</script>
-<script>{
 // a frase do Sobre acende palavra por palavra conforme a leitura
 const p=document.getElementById('stx'),leve=matchMedia('(prefers-reduced-motion:reduce)');let W=[],f=0;
 const parte=()=>{if(leve.matches)return;const t=p.textContent;if(p.dataset.t===t&&p.firstElementChild)return;p.dataset.t=t;p.textContent='';t.split(/(\s+)/).forEach(x=>{if(!x.trim()){p.append(x);return}const i=document.createElement('i');i.textContent=x;p.append(i)});W=[...p.children];luz()};
