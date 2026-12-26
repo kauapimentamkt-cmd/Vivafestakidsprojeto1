@@ -37,6 +37,8 @@ function briefing(d){
   troca(d.quem,'img','img/quem.webp','img/quem2.webp');
   troca(d.contato,'sub',"Orçamentos pelo WhatsApp, em Angra dos Reis e região.","Orçamentos pelo WhatsApp, todos os dias. Atendemos Angra, Paraty, Mangaratiba, Volta Redonda, Rio e Sorocaba.");
   troca(d,'rodape',"Angra dos Reis e região","Viva a magia. Viva o momento. Viva Festa Kids.");
+  const ev={'img/g4.webp':'img/ev-festa.webp','img/g2.webp':'img/ev-hotel.webp','img/g5.webp':'img/ev-loja.webp'};
+  if(d.onde)d.onde.forEach(o=>{if(ev[o.img]){o.img=ev[o.img];o.pos='50% 50%'}});
   if(d.onde)d.onde.forEach(o=>{if(o.titulo==='Lojas e eventos'){o.titulo='Lojas e inaugurações';troca(o,'texto','Inaugurações, promoções e datas especiais.','Movimento na porta em inaugurações e promoções.')}});
   if(d.quem)d.quem.socios??=VFK.socios.map(x=>({...x}));
   d.lista??=VFK.lista;d.tipos??=VFK.tipos;d.faq??=VFK.faq.map(x=>({...x}));

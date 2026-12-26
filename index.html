@@ -191,13 +191,13 @@ label,.lb{font-size:14px;color:var(--soft);display:grid;gap:6px}input{font:400 1
 
 <style>
 .sv{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,36px)}.sv .arch{aspect-ratio:.8;--v:40%;margin-bottom:22px}.sv h3{font-size:clamp(24px,2.3vw,34px)}@media(min-width:761px){.sv article:nth-child(3n+2){margin-top:clamp(40px,6vw,96px)}}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.sv .arch img,.qf .arch img{animation:fundo linear both;animation-timeline:view()}@keyframes fundo{from{scale:1.14;translate:0 -4%}to{scale:1.14;translate:0 4%}}}}.sv article p{max-width:22em}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.sv .arch img,.qf .arch img{animation:fundo linear both;animation-timeline:view()}@keyframes fundo{from{scale:1.14;translate:0 -4%}to{scale:1.14;translate:0 4%}}.sv .arch img{animation-name:fundo2}@keyframes fundo2{from{scale:1.05;translate:0 -2%}to{scale:1.05;translate:0 2%}}}}.sv article p{max-width:22em}
 @media(max-width:760px){.sv{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:12px 20px 8px;scrollbar-width:none}.sv::-webkit-scrollbar{display:none}.sv article{flex:0 0 74%;scroll-snap-align:center}}
 </style>
 <section class="w" id="onde"><div class="top"><h2>Onde tem gente reunida, a magia chega.</h2></div>
-<div class="sv" id="sv"><article><div class="arch"><img src="img/g4.webp" style="object-position:50% 30%" alt="Astronauta e caubói em uma festa infantil"></div><h3>Festas infantis</h3><p>Entrada surpresa, parabéns e foto com o aniversariante.</p></article>
-<article><div class="arch"><img src="img/g2.webp" style="object-position:50% 100%" alt="Stitch e Angel na entrada de um hotel"></div><h3>Hotéis e restaurantes</h3><p>Recepção que vira lembrança para as famílias.</p></article>
-<article><div class="arch"><img src="img/g5.webp" alt="Stitch e Angel de mãos dadas em frente a uma loja"></div><h3>Lojas e inaugurações</h3><p>Movimento na porta em inaugurações e promoções.</p></article></div>
+<div class="sv" id="sv"><article><div class="arch"><img src="img/ev-festa.webp" alt="Astronauta e caubói em uma festa infantil"></div><h3>Festas infantis</h3><p>Entrada surpresa, parabéns e foto com o aniversariante.</p></article>
+<article><div class="arch"><img src="img/ev-hotel.webp" alt="Stitch e Angel na entrada de um hotel"></div><h3>Hotéis e restaurantes</h3><p>Recepção que vira lembrança para as famílias.</p></article>
+<article><div class="arch"><img src="img/ev-loja.webp" alt="Stitch e Angel de mãos dadas em frente a uma loja"></div><h3>Lojas e inaugurações</h3><p>Movimento na porta em inaugurações e promoções.</p></article></div>
 <div class="tb"><div><h3>Também vamos em</h3><p>Seu evento é diferente? Fale com a gente.</p></div><ul class="chp" id="tp"><li>Shoppings</li><li>Escolas e creches</li><li>Eventos corporativos</li><li>Eventos da prefeitura</li><li>Casamentos</li><li>Chá revelação</li><li>Natal</li><li>Páscoa</li></ul></div></section>
 
 <style>
