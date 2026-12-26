@@ -360,7 +360,7 @@ $('tela').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  else if(b.dataset.a==='del'){const n=L[i].nome||L[i].titulo||'este item';if(confirm(`Remover "${n}"? Só sai do site depois de publicar.`)){L.splice(i,1);desenha()}}
  else if(b.dataset.pos){L[i].pos=b.dataset.pos;desenha()}
  else if(b.id==='addQ'){const y=scrollY;D.faq.push({p:'',r:''});desenha();scrollTo(0,y)}
- else if(b.id==='addT'){D.turmas.push({img:'img/azul.webp',nome:'Nova turma',desc:'Escreva uma frase curta sobre a turma.'});desenha();scrollTo(0,document.body.scrollHeight);toast('Turma criada. Troque a foto, o nome e a descrição.')}
+ else if(b.id==='addT'){D.turmas.push({img:'img/azul2.webp',nome:'Nova turma',desc:'Escreva uma frase curta sobre a turma.'});desenha();scrollTo(0,document.body.scrollHeight);toast('Turma criada. Troque a foto, o nome e a descrição.')}
  else if(b.id==='addL'){D.onde.push({img:'img/g3.webp',pos:'50% 50%',titulo:'Novo tipo de evento',texto:'Escreva uma frase curta.'});desenha();scrollTo(0,document.body.scrollHeight)}
  else if(b.id==='addC'){D.contato.pessoas.push({nome:'',fone:''});desenha();scrollTo(0,document.body.scrollHeight)}});
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{aba=b.dataset.t;desenha()});

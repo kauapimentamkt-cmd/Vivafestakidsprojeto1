@@ -3,13 +3,13 @@
 function turmasNovas(d){
   const antiga='Dupla azul e rosa|Esponja divertida|Casal clássico|Gatinha do laço|Princesa da trança|Princesa da maçã|Galinha azul';
   if(d&&d.turmas&&d.turmas.map(t=>t.nome).join('|')===antiga)d.turmas=[
-    ['azul','Stitch e Angel','Fofura em dobro para abraçar e dançar.'],
-    ['esponja','Bob Esponja','Gargalhada garantida do começo ao fim.'],
-    ['casal','Mickey e Minnie','Os favoritos de todas as idades.'],
-    ['gatinha','Hello Kitty','Delicada, fofa e pronta para a foto.'],
-    ['princesa-tranca','Rapunzel','Um encontro de conto de fadas.'],
-    ['princesa-maca','Branca de Neve','O encanto do clássico, ao vivo na festa.'],
-    ['galinha','Galinha Pintadinha','A alegria dos pequenininhos.'],
+    ['azul2','Stitch e Angel','Fofura em dobro para abraçar e dançar.'],
+    ['esponja2','Bob Esponja','Gargalhada garantida do começo ao fim.'],
+    ['casal2','Mickey e Minnie','Os favoritos de todas as idades.'],
+    ['gatinha2','Hello Kitty','Delicada, fofa e pronta para a foto.'],
+    ['princesa-tranca2','Rapunzel','Um encontro de conto de fadas.'],
+    ['princesa-maca2','Branca de Neve','O encanto do clássico, ao vivo na festa.'],
+    ['galinha2','Galinha Pintadinha','A alegria dos pequenininhos.'],
     ['herois2','Hulk e Homem-Aranha','Força e aventura na mesma festa.'],
     ['armadura2','Homem de Ferro','Uma entrada que ninguém esquece.'],
     ['toy2','Buzz e Woody','Amizade e aventura para todas as idades.']
@@ -32,6 +32,8 @@ function briefing(d){
   troca(d.hero,'sub',"Personagens vivos para festas e eventos em Angra dos Reis e região.","Mais que personagens, momentos que ficam. Em Angra dos Reis, Rio de Janeiro, Sorocaba e região.");
   troca(d.sobre,'texto',"O personagem preferido da criança chega de verdade: abraça, dança, tira foto e deixa a festa inteira sorrindo. Viva essa magia!","Sua festa pode até ter um personagem. Uma experiência inesquecível é outra história: aqui ele interage, encanta, tira foto e faz parte do momento.");
   troca(d.quem,'texto','A Viva Festa Kids é do Nathan Reis e do Paulo Ricardo, de Angra dos Reis.\n\nLevamos personagens vivos para festas infantis, hotéis, restaurantes, lojas e eventos da região. Você combina tudo pelo WhatsApp, direto com um dos dois.',VFK.quem);
+  // recortes refeitos em 25/12: mesma turma, foto nova
+  if(d.turmas)d.turmas.forEach(x=>{x.img=String(x.img||'').replace(/^img\/(azul|casal|esponja|gatinha|galinha|princesa-tranca|princesa-maca)\.webp$/,'img/$12.webp')});
   troca(d.quem,'img','img/quem.webp','img/quem2.webp');
   troca(d.contato,'sub',"Orçamentos pelo WhatsApp, em Angra dos Reis e região.","Orçamentos pelo WhatsApp, todos os dias. Atendemos Angra, Paraty, Mangaratiba, Volta Redonda, Rio e Sorocaba.");
   troca(d,'rodape',"Angra dos Reis e região","Viva a magia. Viva o momento. Viva Festa Kids.");

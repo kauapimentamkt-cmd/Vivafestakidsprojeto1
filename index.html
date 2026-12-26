@@ -138,7 +138,7 @@ if(V.length){checa();addEventListener('scroll',checa,{passive:true});document.ad
 
 <style>
 .vis{padding-top:clamp(24px,3vw,40px);max-width:none}.vis h2{font-size:clamp(28px,min(8.8vw,26px + 4vw),92px);text-wrap:nowrap}
-.pill{display:inline-block;width:2.3em;height:.86em;border-radius:99px;vertical-align:-.1em;margin:0 .1em;background:url(img/pill.webp) center/cover}
+.pill{display:inline-block;width:2.3em;height:.86em;border-radius:99px;vertical-align:-.1em;margin:0 .1em;background:url(img/pill2.webp) center/cover}
 .vis p{max-width:23em;text-wrap:balance;margin:clamp(32px,4vw,60px) auto 0;font:500 clamp(23px,2.7vw,40px)/1.24 var(--ti);letter-spacing:-.018em;color:var(--ink)}.vis p i{font-style:normal;transition:opacity .35s linear}
 </style>
 <section class="vis w c" id="sobre"><h2>Onde a alegria<br>encontra a <span class="pill" role="img" aria-label="personagens"></span> festa.</h2>
@@ -159,7 +159,7 @@ if(V.length){checa();addEventListener('scroll',checa,{passive:true});document.ad
 .brr::before{width:100%;background:#e3e6ea}.brr i{width:calc(var(--k)*100%);background:var(--ink);transition:width .5s cubic-bezier(.3,.8,.2,1),height .25s,margin .25s}
 .brr u{position:absolute;top:50%;left:calc(var(--k)*100%);width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--vp),#0b0c0e;box-shadow:var(--vps),0 0 0 4px #fff;transition:left .5s cubic-bezier(.3,.8,.2,1),scale .25s}
 .brr:hover u{scale:1.12}.brr.pega{cursor:grabbing}.brr.pega::before,.brr.pega i{height:8px;margin-top:-4px}.brr.pega i{transition:height .25s,margin .25s}.brr.pega u{scale:1.3;transition:scale .25s}.brr:focus-visible{outline-offset:0;border-radius:22px}
-.ctl b{display:block;font:600 26px var(--ti);letter-spacing:-.01em;line-height:1.3}.ctl span{color:var(--soft);font-size:15px;display:block;min-height:3.1em}
+.ctl b{display:block;font:600 26px var(--ti);letter-spacing:-.01em;line-height:1.3}.ctl span{color:var(--soft);font-size:15px;display:block;min-height:3.1em}@media(min-width:761px){.ctl span{min-height:1.6em}}
 </style>
 <section class="fest" id="personagens"><div class="w"><div class="top c"><h2>Feitos para serem abraçados.</h2></div>
 <div class="car" id="car" aria-label="Personagens"></div>
@@ -187,7 +187,7 @@ label,.lb{font-size:14px;color:var(--soft);display:grid;gap:6px}input{font:400 1
 <section class="per" id="convite"><div class="w pg"><div><h2>Monte o convite em segundos.</h2><p>Escreva o nome da criança e escolha quem vai chegar na festa.</p>
 <div class="f"><label for="nome">Nome da criança<input id="nome" maxlength="16" placeholder="Ex.: Helena" autocomplete="off"></label><label for="conv">Idade<input id="conv" inputmode="numeric" maxlength="2" placeholder="5" autocomplete="off"></label></div>
 <div class="lb" id="tl">Turma</div><div class="ch" id="ch" role="group" aria-labelledby="tl"></div><a class="btn" href="#agenda">Escolher a data dessa festa</a></div>
-<div class="pv"><div class="arch"><img id="pi" src="img/azul.webp" alt=""></div><div class="tag" aria-live="polite"><small>Festa de</small><b id="pn"></b><span id="pt"></span></div></div></div></section>
+<div class="pv"><div class="arch"><img id="pi" src="img/azul2.webp" alt=""></div><div class="tag" aria-live="polite"><small>Festa de</small><b id="pn"></b><span id="pt"></span></div></div></div></section>
 
 <style>
 .sv{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,36px)}.sv .arch{aspect-ratio:.8;--v:40%;margin-bottom:22px}.sv h3{font-size:clamp(24px,2.3vw,34px)}@media(min-width:761px){.sv article:nth-child(3n+2){margin-top:clamp(40px,6vw,96px)}}
@@ -443,7 +443,7 @@ window.vfkMusica=m=>{const at=L[i]?.url;L=(m?.faixas||[]).filter(f=>/^https:\/\/
 // conteúdo: vem do painel (Supabase); o que está no HTML é só o ponto de partida
 const SB='https://oobymwilxmlnrfnytezl.supabase.co',KEY='sb_publishable_YFuCHZzuT1sNTTC-Ap-juw_Hw0vPkuK';
 const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let C=[['img/azul.webp','Stitch e Angel','Fofura em dobro para abraçar e dançar.'],['img/esponja.webp','Bob Esponja','Gargalhada garantida do começo ao fim.'],['img/casal.webp','Mickey e Minnie','Os favoritos de todas as idades.'],['img/gatinha.webp','Hello Kitty','Delicada, fofa e pronta para a foto.'],['img/princesa-tranca.webp','Rapunzel','Um encontro de conto de fadas.'],['img/princesa-maca.webp','Branca de Neve','O encanto do clássico, ao vivo na festa.'],['img/galinha.webp','Galinha Pintadinha','A alegria dos pequenininhos.'],['img/herois2.webp','Hulk e Homem-Aranha','Força e aventura na mesma festa.'],['img/armadura2.webp','Homem de Ferro','Uma entrada que ninguém esquece.'],['img/toy2.webp','Buzz e Woody','Amizade e aventura para todas as idades.']],T=C,N=C.length;
+let C=[['img/azul2.webp','Stitch e Angel','Fofura em dobro para abraçar e dançar.'],['img/esponja2.webp','Bob Esponja','Gargalhada garantida do começo ao fim.'],['img/casal2.webp','Mickey e Minnie','Os favoritos de todas as idades.'],['img/gatinha2.webp','Hello Kitty','Delicada, fofa e pronta para a foto.'],['img/princesa-tranca2.webp','Rapunzel','Um encontro de conto de fadas.'],['img/princesa-maca2.webp','Branca de Neve','O encanto do clássico, ao vivo na festa.'],['img/galinha2.webp','Galinha Pintadinha','A alegria dos pequenininhos.'],['img/herois2.webp','Hulk e Homem-Aranha','Força e aventura na mesma festa.'],['img/armadura2.webp','Homem de Ferro','Uma entrada que ninguém esquece.'],['img/toy2.webp','Buzz e Woody','Amizade e aventura para todas as idades.']],T=C,N=C.length;
 const WAI='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.6 2.8 6.4 6.4 6.4l.9-1.7-2-1.1-1 .9a5 5 0 0 1-2.3-2.3l.9-1-1.1-2z"/></svg>';
 const fone=f=>{f=String(f).replace(/\D/g,'');return f.length>=10?`(${f.slice(0,2)}) ${f.slice(2,-4)}-${f.slice(-4)}`:f};
 let D=null;try{D=JSON.parse(localStorage.getItem('vfk'))}catch(e){}
