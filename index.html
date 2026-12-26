@@ -16,8 +16,11 @@
 <link rel="apple-touch-icon" href="img/icone.png">
 <meta name="theme-color" content="#86b0df">
 <link rel="preload" as="image" href="img/v-mickey3.webp" fetchpriority="high"><link rel="preload" as="image" href="img/v-minnie2.webp" fetchpriority="high">
+<link rel="preload" href="fontes/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* título da capa. Quando houver licença da Oblisk, troque só o arquivo desta linha */
+@font-face{font-family:Capa;src:url(fontes/anton.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Gabarito;src:url(fontes/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:Figtree;src:url(fontes/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 /* uma cor só, a do céu da capa, do claro ao noturno. O colorido vem dos personagens */
@@ -75,9 +78,9 @@ nav div a:hover,nav div a:active,nav div a:focus-visible{background:#ffffff38}na
 .bon{position:absolute;bottom:clamp(10px,2.4svh,30px);height:var(--hb);z-index:2;pointer-events:none}.bm{left:0;aspect-ratio:592/960}.bn{right:clamp(0px,1.5vw,40px);aspect-ratio:688/960}
 .bon::before{content:"";position:absolute;left:12%;right:8%;bottom:-1.6%;height:7%;background:radial-gradient(50% 50%,#0c1f3d59,#0c1f3d00);z-index:-1}.bn::before{left:26%;right:30%}
 .bon video{position:absolute;width:2px;height:2px;left:50%;bottom:0;opacity:.01}.bon img,.bon canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.bon canvas{opacity:0}.bon.on canvas{opacity:1}.bon.on img,.bon.vem img{opacity:0}
-.hero .ht{padding-block:0 6svh}.hero .ht h1{font-size:min(6.5vw,12.4svh,118px);line-height:.95;max-width:5.9em;margin-inline:auto}.hero .ht p{font-size:clamp(17px,1.35vw,21px);max-width:24em;margin-top:clamp(14px,2.6svh,26px)}.hero .hb{margin-top:clamp(16px,3svh,32px)}
-@media(max-width:860px){.hero{--hb:min(46svh,86vw,560px)}.hero>.ht.ht{margin-block:0 auto;padding-top:clamp(16px,3.4svh,40px);padding-bottom:calc(var(--hb) + 5svh)}.hero .ht h1{font-size:min(12.6vw,7.4svh,76px);max-width:none}.bn{right:-2vw}}
-@media(max-width:860px) and (max-height:700px){.hero{--hb:min(39svh,80vw)}.hero>.ht.ht{padding-top:10px;padding-bottom:calc(var(--hb) + 3svh)}.hero .ht p{font-size:16px;margin-top:10px}.hero .hb{margin-top:14px}.hb .btn{min-height:46px}}
+.hero .ht{padding-block:0 6svh}.hero .ht h1{font:400 min(8.3vw,16svh,164px)/1.02 Capa,Impact,sans-serif;letter-spacing:-.004em;text-transform:uppercase;max-width:5.2em;margin-inline:auto}.hero .ht p{font-size:clamp(17px,1.35vw,21px);max-width:24em;margin-top:clamp(24px,4.4svh,48px)}.hero .hb{margin-top:clamp(16px,3svh,32px)}
+@media(max-width:860px){.hero{--hb:min(38svh,82vw,560px)}.hero>.ht.ht{margin-block:0 auto;padding-top:clamp(12px,2svh,40px);padding-bottom:calc(var(--hb) + 3.4svh)}.hero .ht h1{font-size:min(16.4vw,7.9svh,104px)}.hero .ht p{margin-top:20px}.hero .hb{margin-top:18px}.bn{right:-2vw}}
+@media(max-width:860px) and (max-height:700px){.hero{--hb:min(35svh,78vw)}.hero>.ht.ht{padding-top:10px;padding-bottom:calc(var(--hb) + 3svh)}.hero .ht h1{font-size:min(14.6vw,7.6svh)}.hero .ht p{font-size:16px;margin-top:16px}.hero .hb{margin-top:14px}.hb .btn{min-height:46px}}
 @media(prefers-reduced-motion:no-preference){
 .palco .hero{position:sticky;top:min(0px,calc(100svh - var(--hh,100svh)));z-index:0;min-height:100svh;display:flex;flex-direction:column}.palco .hero>.w{width:100%}.palco .hero>nav{margin-block:0}.palco .hero>.ht{margin-block:auto}
 .palco .vis,.palco .fest{position:relative;z-index:1;background:#fff}
