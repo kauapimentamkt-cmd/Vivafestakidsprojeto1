@@ -66,7 +66,7 @@ nav div a:hover,nav div a:active,nav div a:focus-visible{background:#ffffff38}na
 .hi .tu div{position:absolute;bottom:0;aspect-ratio:var(--r)}
 .fa{left:-0.027%;width:52.805%;--r:1986/933}.fb{left:49.960%;width:50.066%;--r:1883/933}
 .hi .tu div::before{content:"";position:absolute;inset:auto 1% -2.5% 1%;height:9%;background:radial-gradient(50% 50%,#2b3d6652,#2b3d6600);transition:opacity .6s}
-.hi .tu img{position:absolute;height:auto;transform-origin:50% 100%;-webkit-mask:none;mask:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hi .tu img{position:absolute;height:auto;transform-origin:50% 100%;-webkit-mask:none;mask:none;pointer-events:none}
 @media(max-width:760px){.hi{padding-top:clamp(64px,calc(64px + (96vw - 374px)*.75),114px);margin-top:0}.hi .tu{width:min(96vw,440px);left:50%;translate:-50% 0;bottom:3%;aspect-ratio:auto;height:0;top:auto}
  .hi .tu div{width:100%;left:0}.hi .tu .fa{width:97%;left:1.5%;bottom:calc(min(96vw,440px)*.335)}.hi .tu .fb{bottom:0}.hi .tu .fa::before{display:none}}
 @media(min-width:761px){.hi{width:clamp(760px,calc((100svh - 490px)*2.05),1500px);max-width:100%;margin-top:14px}.hi>img{-webkit-mask:linear-gradient(#000 48%,#000c 62%,#0007 76%,#0002 90%,#0000 99%),linear-gradient(90deg,#0000,#000 9% 91%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#000 48%,#000c 62%,#0007 76%,#0002 90%,#0000 99%) intersect,linear-gradient(90deg,#0000,#000 9% 91%,#0000)}
@@ -94,8 +94,7 @@ nav div a:hover,nav div a:active,nav div a:focus-visible{background:#ffffff38}na
 .palco .vis>*{will-change:translate,opacity;opacity:calc(.15 + var(--q,1)*.85);translate:0 calc((1 - var(--q,1))*64px)}
 }
 @media(max-width:760px){.palco .vis{border-radius:calc(36px*(1 - var(--r,0))) calc(36px*(1 - var(--r,0))) 0 0}}
-@keyframes pulo{0%,100%{transform:none}18%{transform:scale(1.05,.94)}48%{transform:translateY(-13%) scale(.97,1.04)}78%{transform:scale(1.05,.95)}}
-.hi .tu img.p{animation:pulo .6s ease-in-out;z-index:2}
+
 </style><header class="bar" id="bar"><nav class="w" aria-label="Menu fixo"><b><img src="img/logo.webp" width="40" height="40" alt="" style="border-radius:50%">Viva Festa Kids</b><div><a href="#quem">Sobre</a><a href="#personagens">Personagens</a><a class="dk" href="#onde">Eventos</a><a href="#agenda">Agenda</a><a class="dk" href="#duvidas">Dúvidas</a></div><a class="btn" href="#contato">Pedir orçamento</a></nav></header>
 <style>
 /* vidro do menu, no estilo do iPhone */
@@ -172,7 +171,7 @@ if(V.length){checa();addEventListener('scroll',checa,{passive:true});document.ad
 .tur{position:relative;z-index:1;overflow:hidden;padding-bottom:clamp(28px,4vw,64px);background:linear-gradient(#fff,#fff0 38%,#eff6fd00 62%,var(--ceu) 96%),url(img/sky.webp) center 30%/cover}.tur .top{margin-bottom:0}.tur .top p{color:var(--ink);text-wrap:balance}.tur .hi{width:min(100%,1320px)}.tur .hi>img{animation:none}
 @media(max-width:760px){.tur .hi{width:max(100%,600px)}}
 </style>
-<section class="tur" id="turma"><div class="w"><div class="top c"><h2>A turma toda, pronta para a sua festa.</h2><p>Toque em um personagem para ver ele pular.</p></div></div>
+<section class="tur" id="turma"><div class="w"><div class="top c"><h2>A turma toda, pronta para a sua festa.</h2><p>Escolha os preferidos da criançada e peça o orçamento.</p></div></div>
 <div class="hi"><img src="img/topo.webp" loading="lazy" width="1800" height="900" alt=""><div class="tu" id="tu"><div class="fa"><img src="img/t01.webp" loading="lazy" alt="Hulk" style="left:0.000%;bottom:0.214%;width:27.090%;--n:0"><img src="img/t02.webp" loading="lazy" alt="Buzz Lightyear" style="left:23.263%;bottom:2.680%;width:17.422%;--n:1"><img src="img/t03.webp" loading="lazy" alt="Woody" style="left:37.513%;bottom:3.537%;width:14.502%;--n:2"><img src="img/t04.webp" loading="lazy" alt="Rapunzel" style="left:48.389%;bottom:4.823%;width:13.394%;--n:3"><img src="img/t05.webp" loading="lazy" alt="Hello Kitty" style="left:58.510%;bottom:4.823%;width:13.595%;--n:4"><img src="img/t06.webp" loading="lazy" alt="Angel" style="left:68.530%;bottom:5.681%;width:16.616%;--n:5"><img src="img/t07.webp" loading="lazy" alt="Stitch" style="left:80.866%;bottom:5.252%;width:19.134%;--n:6"></div><div class="fb"><img src="img/t08b.webp" loading="lazy" alt="Minnie" style="left:-0.9%;bottom:4.6%;width:19.577%;z-index:2;--n:7"><img src="img/t09b.webp" loading="lazy" alt="Mickey" style="left:9.2%;bottom:4.2%;width:21.693%;z-index:1;--n:8"><img src="img/t10.webp" loading="lazy" alt="Bob Esponja" style="left:26.022%;bottom:6.324%;width:20.605%;--n:9"><img src="img/t11.webp" loading="lazy" alt="Galinha Pintadinha" style="left:42.220%;bottom:6.109%;width:18.163%;--n:10"><img src="img/t12.webp" loading="lazy" alt="Branca de Neve" style="left:54.434%;bottom:4.823%;width:18.906%;--n:11"><img src="img/t13.webp" loading="lazy" alt="Homem-Aranha" style="left:67.711%;bottom:1.822%;width:12.427%;--n:12"><img src="img/t14.webp" loading="lazy" alt="Homem de Ferro" style="left:78.014%;bottom:-0.107%;width:21.986%;--n:13"></div></div></div></section>
 
 <style>
@@ -539,8 +538,4 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  L.addEventListener('pointermove',e=>{const b=e.target.closest('button'),s=b&&F[b.textContent.trim()];X=Math.min(innerWidth-210,e.clientX+26);Y=Math.min(innerHeight-260,Math.max(70,e.clientY-122));
   if(s){if(im.getAttribute('src')!==s)im.src=s;if(!c.classList.contains('on')){x=X;y=Y;c.classList.add('on')}}else c.classList.remove('on');q||(q=requestAnimationFrame(anda))});
  L.addEventListener('pointerleave',()=>c.classList.remove('on'));addEventListener('scroll',()=>c.classList.remove('on'),{passive:true})}
-}</script><script>{
-// tocar num personagem faz ele pular
-const tu=document.getElementById('tu');
-tu.addEventListener('pointerdown',e=>{const f=e.target.closest('img');if(!f)return;f.classList.remove('p');void f.offsetWidth;f.classList.add('p')});tu.addEventListener('animationend',e=>e.target.classList.remove('p'));
 }</script></body></html>
