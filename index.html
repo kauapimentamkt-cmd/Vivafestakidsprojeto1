@@ -72,7 +72,7 @@ nav div a:hover,nav div a:active,nav div a:focus-visible{background:#ffffff38}na
 @media(min-width:761px){.hi{width:clamp(760px,calc((100svh - 490px)*2.05),1500px);max-width:100%;margin-top:14px}.hi>img{-webkit-mask:linear-gradient(#000 48%,#000c 62%,#0007 76%,#0002 90%,#0000 99%),linear-gradient(90deg,#0000,#000 9% 91%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#000 48%,#000c 62%,#0007 76%,#0002 90%,#0000 99%) intersect,linear-gradient(90deg,#0000,#000 9% 91%,#0000)}
  .hi .tu{width:min(94vw,112%);left:50%;translate:-50% 0}}
 /* a capa fica presa e avança; a próxima tela sobe por cima */
-.palco{position:relative}
+.palco{position:relative;overflow-x:clip}
 /* capa: os dois animados nas pontas, título no meio. O Mickey encosta na borda porque a mão dele sai da tela no aceno */
 .hero{--hb:min(80svh,43vw,760px)}
 .bon{position:absolute;bottom:clamp(10px,2.4svh,30px);height:var(--hb);z-index:2;pointer-events:none}.bm{left:0;aspect-ratio:592/960}.bn{right:clamp(0px,1.5vw,40px);aspect-ratio:688/960}
@@ -84,10 +84,12 @@ nav div a:hover,nav div a:active,nav div a:focus-visible{background:#ffffff38}na
 @media(prefers-reduced-motion:no-preference){
 .palco .hero{position:sticky;top:min(0px,calc(100svh - var(--hh,100svh)));z-index:0;min-height:100svh;display:flex;flex-direction:column}.palco .hero>.w{width:100%}.palco .hero>nav{margin-block:0}.palco .hero>.ht{margin-block:auto}
 .palco .vis,.palco .fest{position:relative;z-index:1;background:#fff}
-.palco .vis{background:linear-gradient(var(--lilas),#fff 85%);border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;box-shadow:0 -30px 80px -30px #0c1f3d66;padding-top:clamp(56px,7vw,100px);margin-top:10svh}
+.palco .vis{background:linear-gradient(#fff 76px,var(--lilas) 56%,#fff);border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;padding-top:clamp(56px,7vw,100px);margin-top:10svh}
 /* --p rolagem da capa, --q chegada da próxima tela */
-.hero.vai .ht{will-change:opacity,translate;opacity:calc(1 - var(--p)*3);translate:0 calc(var(--p)*-120px)}
-.palco .hero::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:#0c1f3d;opacity:calc(var(--r,0)*.12)}
+.hero.vai .ht{will-change:opacity,translate;opacity:calc(1 - var(--p)*4.6);translate:0 calc(var(--p)*-46px)}
+/* luz branca que sobe com a próxima tela e funde as duas */
+.palco .hero::after{content:"";position:absolute;inset:0 0 auto;height:200%;z-index:4;pointer-events:none;will-change:translate;translate:0 calc(50% - var(--g,0)*95%);background:linear-gradient(#fff0,#ffffff0d 6%,#ffffff2b 12%,#fff6 20%,#ffffffa6 28%,#ffffffde 36%,#fff 45%)}
+.palco .vis::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:min(50svh,460px);margin-bottom:-64px;z-index:-1;pointer-events:none;background:linear-gradient(to top,#fff 20%,#ffffffe6 30%,#fffb 42%,#ffffff75 56%,#ffffff38 71%,#ffffff12 86%,#fff0);opacity:min(1,var(--r,0)*22)}
 .palco .vis{border-radius:calc(56px*(1 - var(--r,0))) calc(56px*(1 - var(--r,0))) 0 0}
 .palco .vis>*{will-change:translate,opacity;opacity:calc(.15 + var(--q,1)*.85);translate:0 calc((1 - var(--q,1))*64px)}
 }
@@ -478,11 +480,11 @@ $('quero').onclick=()=>{th=cur;quis=true;per()};
 const cp=document.querySelector('.hero'),pc=$('palco'),prox=$('sobre'),leve=matchMedia('(prefers-reduced-motion:reduce)');let pq=0,ult=0,P=0,Q=0;
 const lim=x=>Math.min(1,Math.max(0,x)),suave=x=>x*x*(3-2*x);
 const cena=t=>{pq=0;const y=prox.getBoundingClientRect().top,H=innerHeight;$('bar').classList.toggle('on',y<70);
- if(leve.matches){cp.classList.remove('vai');pc.style.setProperty('--p',0);pc.style.setProperty('--q',1);pc.style.setProperty('--r',0);return}
+ if(leve.matches){cp.classList.remove('vai');pc.style.setProperty('--p',0);pc.style.setProperty('--q',1);pc.style.setProperty('--r',0);pc.style.setProperty('--g',0);return}
  const ini=Math.max(0,cp.offsetHeight-H),a=lim((scrollY-ini)/(H*.95)),b=lim((H-y)/(H-60));
  const dt=Math.min(64,Math.max(8,t-ult||16)),k=1-Math.exp(-dt/85);ult=t;
  P+=(a-P)*k;Q+=(b-Q)*k;const fim=Math.abs(a-P)<.0008&&Math.abs(b-Q)<.0008;if(fim){P=a;Q=b}
- cp.classList.toggle('vai',P>0);pc.style.setProperty('--p',suave(P).toFixed(4));pc.style.setProperty('--q',(1-(1-Q)**2).toFixed(4));pc.style.setProperty('--r',Q.toFixed(4));
+ cp.classList.toggle('vai',P>0);pc.style.setProperty('--p',suave(P).toFixed(4));pc.style.setProperty('--q',(1-(1-Q)**2).toFixed(4));pc.style.setProperty('--r',Q.toFixed(4));pc.style.setProperty('--g',Math.pow(Q,.62).toFixed(4));
  if(!fim)pede()};
 const pede=()=>{pq||(pq=requestAnimationFrame(cena))};
 const ho=new ResizeObserver(()=>{cp.style.setProperty('--hh',cp.offsetHeight+'px');pede()});ho.observe(cp);
