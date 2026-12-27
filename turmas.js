@@ -6,6 +6,7 @@ function turmasNovas(d){
     ['azul2','Stitch e Angel','Fofura em dobro para abraçar e dançar.'],
     ['esponja2','Bob Esponja','Gargalhada garantida do começo ao fim.'],
     ['casal2','Mickey e Minnie','Os favoritos de todas as idades.'],
+    ['mario','Mario Bros','Pronto para pular de alegria na festa.'],
     ['gatinha2','Hello Kitty','Delicada, fofa e pronta para a foto.'],
     ['princesa-tranca2','Rapunzel','Um encontro de conto de fadas.'],
     ['princesa-maca2','Branca de Neve','O encanto do clássico, ao vivo na festa.'],
