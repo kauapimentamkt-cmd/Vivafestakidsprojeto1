@@ -1,5 +1,5 @@
 // Guarda só a casca do painel. Os dados sempre vêm do servidor.
-const V = 'viva-painel-16';
+const V = 'viva-painel-17';
 const CASCA = ['./', './index.html', './supabase.js', './manifest.webmanifest', './i192.png', './i512.png', './i180.png'];
 
 self.addEventListener('install', e => {

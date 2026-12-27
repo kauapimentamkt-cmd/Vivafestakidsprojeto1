@@ -33,8 +33,8 @@ function briefing(d){
   troca(d.hero,'sub',"Personagens vivos para festas e eventos em Angra dos Reis e região.","Mais que personagens, momentos que ficam. Em Angra dos Reis, Rio de Janeiro, Sorocaba e região.");
   troca(d.sobre,'texto',"O personagem preferido da criança chega de verdade: abraça, dança, tira foto e deixa a festa inteira sorrindo. Viva essa magia!","Sua festa pode até ter um personagem. Uma experiência inesquecível é outra história: aqui ele interage, encanta, tira foto e faz parte do momento.");
   troca(d.quem,'texto','A Viva Festa Kids é do Nathan Reis e do Paulo Ricardo, de Angra dos Reis.\n\nLevamos personagens vivos para festas infantis, hotéis, restaurantes, lojas e eventos da região. Você combina tudo pelo WhatsApp, direto com um dos dois.',VFK.quem);
-  // Mario chegou em 27/12: entra na lista enquanto ninguém publicou pelo painel (depois disso, vale a lista dos donos)
-  if(d.turmas&&!d._em&&!d.turmas.some(x=>/mario/i.test(x.nome))){const i=d.turmas.findIndex(x=>x.nome==='Mickey e Minnie');d.turmas.splice(i<0?d.turmas.length:i+1,0,{img:'img/mario.webp',nome:'Mario Bros',desc:'Pronto para pular de alegria na festa.'})}
+  // Mario chegou em 27/12: entra na lista enquanto ninguém publicou pelo painel (o painel sempre grava as perguntas) (depois disso, vale a lista dos donos)
+  if(d.turmas&&!d.faq&&!d.turmas.some(x=>/mario/i.test(x.nome))){const i=d.turmas.findIndex(x=>x.nome==='Mickey e Minnie');d.turmas.splice(i<0?d.turmas.length:i+1,0,{img:'img/mario.webp',nome:'Mario Bros',desc:'Pronto para pular de alegria na festa.'})}
   // recortes refeitos em 25/12: mesma turma, foto nova
   if(d.turmas)d.turmas.forEach(x=>{x.img=String(x.img||'').replace(/^img\/(azul|casal|esponja|gatinha|galinha|princesa-tranca|princesa-maca)\.webp$/,'img/$12.webp')});
   troca(d.quem,'img','img/quem.webp','img/quem2.webp');
