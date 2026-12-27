@@ -11,6 +11,7 @@ function turmasNovas(d){
     ['princesa-tranca2','Rapunzel','Um encontro de conto de fadas.'],
     ['princesa-maca2','Branca de Neve','O encanto do clássico, ao vivo na festa.'],
     ['galinha2','Galinha Pintadinha','A alegria dos pequenininhos.'],
+    ['bita','Bita','Cartola, bigode e muita música na festa.'],
     ['herois2','Hulk e Homem-Aranha','Força e aventura na mesma festa.'],
     ['armadura2','Homem de Ferro','Uma entrada que ninguém esquece.'],
     ['toy2','Buzz e Woody','Amizade e aventura para todas as idades.']
@@ -35,6 +36,8 @@ function briefing(d){
   troca(d.quem,'texto','A Viva Festa Kids é do Nathan Reis e do Paulo Ricardo, de Angra dos Reis.\n\nLevamos personagens vivos para festas infantis, hotéis, restaurantes, lojas e eventos da região. Você combina tudo pelo WhatsApp, direto com um dos dois.',VFK.quem);
   // Mario chegou em 27/12: entra na lista enquanto ninguém publicou pelo painel (o painel sempre grava as perguntas) (depois disso, vale a lista dos donos)
   if(d.turmas&&!d.faq&&!d.turmas.some(x=>/mario/i.test(x.nome))){const i=d.turmas.findIndex(x=>x.nome==='Mickey e Minnie');d.turmas.splice(i<0?d.turmas.length:i+1,0,{img:'img/mario.webp',nome:'Mario Bros',desc:'Pronto para pular de alegria na festa.'})}
+  // Bita: mesma regra do Mario; entra depois da Galinha Pintadinha
+  if(d.turmas&&!d.faq&&!d.turmas.some(x=>/bita/i.test(x.nome))){const i=d.turmas.findIndex(x=>/galinha/i.test(x.nome));d.turmas.splice(i<0?d.turmas.length:i+1,0,{img:'img/bita.webp',nome:'Bita',desc:'Cartola, bigode e muita música na festa.'})}
   // recortes refeitos em 25/12: mesma turma, foto nova
   if(d.turmas)d.turmas.forEach(x=>{x.img=String(x.img||'').replace(/^img\/(azul|casal|esponja|gatinha|galinha|princesa-tranca|princesa-maca)\.webp$/,'img/$12.webp')});
   troca(d.quem,'img','img/quem.webp','img/quem2.webp');
