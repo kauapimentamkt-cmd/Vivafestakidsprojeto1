@@ -541,4 +541,10 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  L.addEventListener('pointermove',e=>{const b=e.target.closest('button'),s=b&&F[b.textContent.trim()];X=Math.min(innerWidth-210,e.clientX+26);Y=Math.min(innerHeight-260,Math.max(70,e.clientY-122));
   if(s){if(im.getAttribute('src')!==s)im.src=s;if(!c.classList.contains('on')){x=X;y=Y;c.classList.add('on')}}else c.classList.remove('on');q||(q=requestAnimationFrame(anda))});
  L.addEventListener('pointerleave',()=>c.classList.remove('on'));addEventListener('scroll',()=>c.classList.remove('on'),{passive:true})}
-}</script></body></html>
+}</script><script>{
+// link direto para uma seção: reposiciona depois que textos e fotos assentam, se a pessoa ainda não mexeu
+let mexeu=false;for(const e of['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>mexeu=true,{passive:true,once:true});
+const vai=()=>{const id=location.hash.slice(1),a=id&&id!=='privacidade'&&document.getElementById(id);if(a&&!mexeu)a.scrollIntoView({behavior:'instant',block:'start'})};
+if(location.hash)for(const t of[0,500,1200,2200])addEventListener('load',()=>setTimeout(vai,t));
+}</script>
+</body></html>
