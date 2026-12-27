@@ -20,7 +20,7 @@ function turmasNovas(d){
 // Textos do briefing (25/12/2026). Mesma regra: só troca o que ainda está com o texto provisório.
 const VFK={
   // sem foto, o sócio não aparece no site
-  socios:[{nome:'Nathan Reis',img:'img/nathan.webp'},{nome:'Paulo Ricardo',img:'img/paulo.webp'}],
+  socios:[{nome:'Nathan Reis',img:'img/nathan2.webp'},{nome:'Paulo Ricardo',img:'img/paulo.webp'}],
   quem:"A Viva Festa Kids nasceu em junho de 2025, em Angra dos Reis, com quatro personagens: Mickey, Minnie, Stitch e Angel.\n\nO primeiro evento foi em Paraty. Não foi o maior, mas foi ali que nós, Nathan Reis e Paulo Ricardo, entendemos o que é entrar na festa de uma família e fazer parte daquele sonho.\n\nHoje são quase 40 personagens, em aniversários, shoppings, mercados e lojas como McDonald's e Bob's. E a turma chegou a Sorocaba, com a nossa filial no interior de São Paulo.\n\nO propósito é o mesmo do primeiro dia: levar alegria, realizar sonhos e criar memórias.",
   lista:"Mickey\nMinnie\nStitch\nAngel\nPatrulha Canina\nBob Esponja\nGalinha Pintadinha\nBita\nBlue\nBolofofos (gata e polvo)\nHello Kitty\nSonic\nMario Bros\nBuzz Lightyear\nWoody\nDinossauro com filhote\nHomem-Aranha\nHulk\nHomem de Ferro\nCapitão América\nBranca de Neve\nCinderela\nRapunzel\nAnna\nElsa\nA Bela e a Fera\nFada\nPapai Noel\nCoelho da Páscoa",
   tipos:"Shoppings\nEscolas e creches\nEventos corporativos\nEventos da prefeitura\nCasamentos\nChá revelação\nNatal\nPáscoa",
@@ -41,6 +41,7 @@ function briefing(d){
   if(d.onde)d.onde.forEach(o=>{if(ev[o.img]){o.img=ev[o.img];o.pos='50% 50%'}});
   if(d.onde)d.onde.forEach(o=>{if(o.titulo==='Lojas e eventos'){o.titulo='Lojas e inaugurações';troca(o,'texto','Inaugurações, promoções e datas especiais.','Movimento na porta em inaugurações e promoções.')}});
   if(d.quem)d.quem.socios??=VFK.socios.map(x=>({...x}));
+  if(d.quem)d.quem.socios.forEach(x=>troca(x,'img','img/nathan.webp','img/nathan2.webp'));
   d.lista??=VFK.lista;d.tipos??=VFK.tipos;d.faq??=VFK.faq.map(x=>({...x}));
   return d;
 }
