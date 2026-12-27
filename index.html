@@ -440,7 +440,7 @@ window.vfkMusica=m=>{const at=L[i]?.url;L=(m?.faixas||[]).filter(f=>/^https:\/\/
 <div class="fm"><b><img src="img/logo.webp" width="44" height="44" alt="" style="border-radius:50%">Viva Festa Kids</b><div><a href="#personagens">Personagens</a><a href="#onde">Eventos</a><a href="#agenda">Agenda</a><a href="#quem">Quem somos</a><a href="#duvidas">Dúvidas</a><a href="#depoimentos">Depoimentos</a></div></div>
 <div class="lg"><span>CNPJ 61.073.073/0001-06</span><a href="#privacidade" data-priv>Política de privacidade</a></div></div></footer>
 
-<script src="turmas.js"></script>
+<script src="turmas.js?v=a993af11"></script>
 <script>{
 // conteúdo: vem do painel (Supabase); o que está no HTML é só o ponto de partida
 const SB='https://oobymwilxmlnrfnytezl.supabase.co',KEY='sb_publishable_YFuCHZzuT1sNTTC-Ap-juw_Hw0vPkuK';
@@ -448,7 +448,7 @@ const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=
 let C=[['img/azul2.webp','Stitch e Angel','Fofura em dobro para abraçar e dançar.'],['img/esponja2.webp','Bob Esponja','Gargalhada garantida do começo ao fim.'],['img/casal2.webp','Mickey e Minnie','Os favoritos de todas as idades.'],['img/gatinha2.webp','Hello Kitty','Delicada, fofa e pronta para a foto.'],['img/princesa-tranca2.webp','Rapunzel','Um encontro de conto de fadas.'],['img/princesa-maca2.webp','Branca de Neve','O encanto do clássico, ao vivo na festa.'],['img/galinha2.webp','Galinha Pintadinha','A alegria dos pequenininhos.'],['img/herois2.webp','Hulk e Homem-Aranha','Força e aventura na mesma festa.'],['img/armadura2.webp','Homem de Ferro','Uma entrada que ninguém esquece.'],['img/toy2.webp','Buzz e Woody','Amizade e aventura para todas as idades.']],T=C,N=C.length;
 const WAI='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.6 2.8 6.4 6.4 6.4l.9-1.7-2-1.1-1 .9a5 5 0 0 1-2.3-2.3l.9-1-1.1-2z"/></svg>';
 const fone=f=>{f=String(f).replace(/\D/g,'');return f.length>=10?`(${f.slice(0,2)}) ${f.slice(2,-4)}-${f.slice(-4)}`:f};
-let D=null;try{D=JSON.parse(localStorage.getItem('vfk'))}catch(e){}
+let D=null;try{D=turmasNovas(JSON.parse(localStorage.getItem('vfk')))}catch(e){}
 function dados(d){if(!d||!d.turmas)return;D=turmasNovas(d);
  if(d.turmas.length)C=T=d.turmas.map(t=>[t.img,t.nome,t.desc]),N=C.length;
  const h=d.hero||{};if(h.titulo)$('h1').innerHTML=esc(h.titulo).replace(/\n/g,' <br>');if(h.sub)$('hsub').textContent=h.sub;
