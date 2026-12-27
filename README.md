@@ -1,5 +1,8 @@
-# Viva Festa Kids, projeto 1 (interativo)
+# Viva Festa Kids
 
-Demonstração de site. Abra o `index.html` ou publique pelo GitHub Pages (branch `main`, pasta raiz).
+Site oficial: https://vivafestakids.com.br
 
-As imagens ficam em `img/`. Os números de WhatsApp estão no `index.html`.
+- `index.html` e `turmas.js`: site
+- `admin/`: painel dos donos
+- `img/`, `video/`, `fontes/`: arquivos do site
+- `supabase/`: regras do banco
