@@ -1,2 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://vivafestakids.com.br/</loc><lastmod>2026-12-27</lastmod></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url>
+<loc>https://vivafestakids.com.br/</loc>
+<lastmod>2026-12-27</lastmod>
+<image:image><image:loc>https://vivafestakids.com.br/img/previa-turma.jpg</image:loc></image:image>
+<image:image><image:loc>https://vivafestakids.com.br/img/azul2.webp</image:loc></image:image>
+<image:image><image:loc>https://vivafestakids.com.br/img/esponja2.webp</image:loc></image:image>
+<image:image><image:loc>https://vivafestakids.com.br/img/casal2.webp</image:loc></image:image>
+<image:image><image:loc>https://vivafestakids.com.br/img/mario.webp</image:loc></image:image>
+<image:image><image:loc>https://vivafestakids.com.br/img/gatinha2.webp</image:loc></image:image>
+<image:image><image:loc>https://vivafestakids.com.br/img/princesa-tranca2.webp</image:loc></image:image>
+<image:image><image:loc>https://vivafestakids.com.br/img/princesa-maca2.webp</image:loc></image:image>
+<image:image><image:loc>https://vivafestakids.com.br/img/galinha2.webp</image:loc></image:image>
+<image:image><image:loc>https://vivafestakids.com.br/img/bita.webp</image:loc></image:image>
+<image:image><image:loc>https://vivafestakids.com.br/img/bolofofos.webp</image:loc></image:image>
+<image:image><image:loc>https://vivafestakids.com.br/img/herois2.webp</image:loc></image:image>
+<image:image><image:loc>https://vivafestakids.com.br/img/armadura2.webp</image:loc></image:image>
+<image:image><image:loc>https://vivafestakids.com.br/img/toy2.webp</image:loc></image:image>
+</url>
+</urlset>
