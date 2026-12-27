@@ -27,7 +27,7 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em}
 /* entrar */
 .login{min-height:100dvh;display:grid;align-content:center;padding:32px 20px calc(32px + var(--safe))}
 .login .box{max-width:400px;width:100%;margin:0 auto}
-.login img{width:190px;height:auto;display:block;margin-bottom:20px}
+.login img{width:72px;height:72px;border-radius:50%;display:block;margin-bottom:20px}
 .login h1{font-size:28px}
 .login p.sub{color:var(--soft);margin:6px 0 26px}
 .f{display:grid;gap:6px;margin-bottom:14px;font-size:14px;color:var(--soft)}
@@ -49,7 +49,7 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em}
 header.top{position:sticky;top:0;z-index:10;background:#f3f6faeb;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid #0000;transition:border-color .2s}
 header.top.sc{border-color:var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
-header.top img{height:42px;width:auto;display:block}
+header.top img{width:36px;height:36px;border-radius:50%}
 header.top b{font-weight:600;font-size:17px;flex:1;letter-spacing:-.02em}
 header.top a,header.top button{font-size:14px}
 main{padding:18px 0 calc(170px + var(--safe))}
@@ -158,7 +158,7 @@ details.card summary h2{margin:0}details.card summary h2::after{content:" ›";c
 <!-- ENTRAR -->
 <section class="login" id="vLogin" hidden>
  <div class="box">
-  <img src="../img/logo2.webp" alt="Viva Festa Kids">
+  <img src="../img/logo4.webp" alt="">
   <h1 id="lgT">Painel do site</h1>
   <p class="sub" id="lgS">Entre para cuidar da agenda, dos textos e das fotos do site da Viva Festa Kids.</p>
   <div class="note" id="lgMsg" hidden></div>
@@ -174,7 +174,7 @@ details.card summary h2{margin:0}details.card summary h2::after{content:" ›";c
 <!-- NOVA SENHA -->
 <section class="login" id="vNova" hidden>
  <div class="box">
-  <img src="../img/logo2.webp" alt="Viva Festa Kids">
+  <img src="../img/logo4.webp" alt="">
   <h1>Nova senha</h1>
   <p class="sub">Escolha a senha que vai usar para entrar no painel.</p>
   <div class="note" id="nvMsg" hidden></div>
@@ -184,7 +184,7 @@ details.card summary h2{margin:0}details.card summary h2::after{content:" ›";c
 
 <!-- APP -->
 <div id="vApp" hidden>
- <header class="top" id="hd"><div class="wrap"><b><img src="../img/logo2.webp" alt="Viva Festa Kids"></b><a class="b ghost small" href="../" target="_blank" rel="noopener">Ver site</a><button class="b ghost small" id="sair" type="button">Sair</button></div></header>
+ <header class="top" id="hd"><div class="wrap"><img src="../img/logo4.webp" alt=""><b>Viva Festa Kids</b><a class="b ghost small" href="../" target="_blank" rel="noopener">Ver site</a><button class="b ghost small" id="sair" type="button">Sair</button></div></header>
  <main><div class="wrap" id="tela"></div></main>
  <div class="pub" id="pub"><div class="wrap"><span id="pubT">Você tem alterações que ainda não estão no site.</span><button class="b small" id="pubB" type="button">Publicar</button></div></div>
  <nav class="tabs" aria-label="Seções"><div class="wrap">
