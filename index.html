@@ -45,7 +45,7 @@ p{margin:0;color:var(--soft)}a{color:inherit}img{display:block}
 .hero{padding:0;position:relative;overflow:hidden;background:#fff}
 .hero::before{content:"";position:absolute;inset:0;background:url(img/sky.webp) top center/100% 100%}
 nav{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:20px}
-nav b .mc{height:64px;width:auto;display:block}.bar nav b .mc{height:50px}.fm b .mr{width:132px;height:auto;display:block}nav b{display:flex;align-items:center;gap:10px;font:600 21px var(--ti);letter-spacing:-.01em;color:var(--ink)}
+nav b .mc{height:56px;width:56px;border-radius:50%;display:block}.bar nav b .mc{height:44px;width:44px;box-shadow:0 0 0 1px var(--line)}.fm b .mr{width:132px;height:auto;display:block}nav b{display:flex;align-items:center;gap:10px;font:600 21px var(--ti);letter-spacing:-.01em;color:var(--ink)}
 nav div{display:flex;gap:10px}nav div a{color:#fff;text-decoration:none;font-size:15px;padding:0 16px;min-height:44px;display:flex;align-items:center;border-radius:99px;transition:background .2s}
 nav div a:hover,nav div a:active,nav div a:focus-visible{background:#ffffff38}nav .btn{justify-self:end;min-height:44px;padding:0 20px}
 .ht{position:relative;z-index:2;color:var(--ink);padding-top:clamp(30px,4.4vw,60px)}
@@ -56,7 +56,7 @@ nav div a:hover,nav div a:active,nav div a:focus-visible{background:#ffffff38}na
 .hi .tu img{-webkit-mask:none;mask:none;animation:none;display:block}.hi .tu canvas{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}.hi .tu.oi canvas{visibility:visible}.hi .tu.oi img{opacity:0}
 .hi .tu{animation:up 1.1s cubic-bezier(.2,.8,.2,1) both;position:absolute;width:49%;left:25%;bottom:5.5%;-webkit-mask:linear-gradient(#000 78%,#0009 93%,#0003);mask:linear-gradient(#000 78%,#0009 93%,#0003);animation-delay:.18s}
 @keyframes up{from{transform:translateY(36px);opacity:0}}
-@media(max-width:760px){.hb{gap:8px}.hb .btn{padding:0 18px;font-size:15px}nav{grid-template-columns:1fr auto;padding-block:16px 0}nav b{font-size:17px;gap:8px}nav b .mc{height:50px}nav .btn{padding:0 16px;font-size:14px}nav div{grid-column:1/-1;grid-row:2;justify-content:center;margin-top:6px}.ht{padding-top:22px}.hi{margin-top:18px}}
+@media(max-width:760px){.hb{gap:8px}.hb .btn{padding:0 18px;font-size:15px}nav{grid-template-columns:1fr auto;padding-block:16px 0}nav b{font-size:17px;gap:8px}nav b .mc{height:48px;width:48px}nav .btn{padding:0 16px;font-size:14px}nav div{grid-column:1/-1;grid-row:2;justify-content:center;margin-top:6px}.ht{padding-top:22px}.hi{margin-top:18px}}
 </style>
 <style>
 .bar{position:fixed;inset:0 0 auto;z-index:20;background:#ffffffe8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-101%);visibility:hidden;transition:transform .3s,visibility .3s}
@@ -98,7 +98,7 @@ nav div a:hover,nav div a:active,nav div a:focus-visible{background:#ffffff38}na
 }
 @media(max-width:760px){.palco .vis{border-radius:calc(36px*(1 - var(--r,0))) calc(36px*(1 - var(--r,0))) 0 0}}
 
-</style><header class="bar" id="bar"><nav class="w" aria-label="Menu fixo"><b><img class="mc" src="img/logo2.webp" width="520" height="245" alt="Viva Festa Kids"></b><div><a href="#quem">Sobre</a><a href="#personagens">Personagens</a><a class="dk" href="#onde">Eventos</a><a href="#agenda">Agenda</a><a class="dk" href="#duvidas">Dúvidas</a></div><a class="btn" href="#contato">Pedir orçamento</a></nav></header>
+</style><header class="bar" id="bar"><nav class="w" aria-label="Menu fixo"><b><img class="mc" src="img/logo-redonda.webp" width="256" height="256" alt="Viva Festa Kids"></b><div><a href="#quem">Sobre</a><a href="#personagens">Personagens</a><a class="dk" href="#onde">Eventos</a><a href="#agenda">Agenda</a><a class="dk" href="#duvidas">Dúvidas</a></div><a class="btn" href="#contato">Pedir orçamento</a></nav></header>
 <style>
 /* vidro do menu, no estilo do iPhone */
 nav div a,nav .btn{position:relative;-webkit-backdrop-filter:blur(16px) saturate(115%);backdrop-filter:blur(16px) saturate(115%);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
@@ -112,7 +112,7 @@ nav div a:active,nav .btn:active{transform:scale(.95)}
 @media(prefers-reduced-transparency:reduce){.hero nav div a{background:#fff}nav .btn{background:#111215}}
 </style>
 <div class="palco" id="palco"><section class="hero" id="inicio">
-<nav class="w" aria-label="Menu"><b><img class="mc" src="img/logo2.webp" width="520" height="245" alt="Viva Festa Kids"></b><div><a href="#quem">Sobre</a><a href="#personagens">Personagens</a><a class="dk" href="#onde">Eventos</a><a href="#agenda">Agenda</a><a class="dk" href="#duvidas">Dúvidas</a></div><a class="btn" href="#contato">Pedir orçamento</a></nav>
+<nav class="w" aria-label="Menu"><b><img class="mc" src="img/logo-redonda.webp" width="256" height="256" alt="Viva Festa Kids"></b><div><a href="#quem">Sobre</a><a href="#personagens">Personagens</a><a class="dk" href="#onde">Eventos</a><a href="#agenda">Agenda</a><a class="dk" href="#duvidas">Dúvidas</a></div><a class="btn" href="#contato">Pedir orçamento</a></nav>
 <div class="ht w c"><h1 id="h1">A magia da sua festa <br>começa aqui.</h1><p id="hsub">Mais que personagens, momentos que ficam. Em Angra dos Reis, Rio de Janeiro, Sorocaba e região.</p><div class="hb"><a class="btn" href="#agenda">Ver dias livres</a><a class="btn cl" href="#personagens">Conhecer a turma</a></div></div>
 <div class="bon bm" data-w="474" data-h="768"><video src="video/mickey4.mp4" muted autoplay loop playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video><img src="img/v-mickey3.webp" width="592" height="960" alt="Mickey acenando" fetchpriority="high"></div><div class="bon bn" data-w="550" data-h="768"><video src="video/minnie4.mp4" muted autoplay loop playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video><img src="img/v-minnie2.webp" width="688" height="960" alt="Minnie acenando" fetchpriority="high"></div>
 </section>
