@@ -12,6 +12,7 @@ function turmasNovas(d){
     ['princesa-maca2','Branca de Neve','O encanto do clássico, ao vivo na festa.'],
     ['galinha2','Galinha Pintadinha','A alegria dos pequenininhos.'],
     ['bita','Bita','Cartola, bigode e muita música na festa.'],
+    ['bolofofos','Bolofofos','A gatinha e o polvo que as crianças cantam junto.'],
     ['herois2','Hulk e Homem-Aranha','Força e aventura na mesma festa.'],
     ['armadura2','Homem de Ferro','Uma entrada que ninguém esquece.'],
     ['toy2','Buzz e Woody','Amizade e aventura para todas as idades.']
@@ -24,7 +25,7 @@ const VFK={
   // sem foto, o sócio não aparece no site
   socios:[{nome:'Nathan Reis',img:'img/nathan2.webp'},{nome:'Paulo Ricardo',img:'img/paulo.webp'}],
   quem:"A Viva Festa Kids nasceu em junho de 2025, em Angra dos Reis, com quatro personagens: Mickey, Minnie, Stitch e Angel.\n\nO primeiro evento foi em Paraty. Não foi o maior, mas foi ali que nós, Nathan Reis e Paulo Ricardo, entendemos o que é entrar na festa de uma família e fazer parte daquele sonho.\n\nHoje são quase 40 personagens, em aniversários, shoppings, mercados e lojas como McDonald's e Bob's. E a turma chegou a Sorocaba, com a nossa filial no interior de São Paulo.\n\nO propósito é o mesmo do primeiro dia: levar alegria, realizar sonhos e criar memórias.",
-  lista:"Mickey\nMinnie\nStitch\nAngel\nPatrulha Canina\nBob Esponja\nGalinha Pintadinha\nBita\nBlue\nBolofofos (gata e polvo)\nHello Kitty\nSonic\nMario Bros\nBuzz Lightyear\nWoody\nDinossauro com filhote\nHomem-Aranha\nHulk\nHomem de Ferro\nCapitão América\nBranca de Neve\nCinderela\nRapunzel\nAnna\nElsa\nA Bela e a Fera\nFada\nPapai Noel\nCoelho da Páscoa",
+  lista:"Mickey\nMinnie\nStitch\nAngel\nPatrulha Canina\nBob Esponja\nGalinha Pintadinha\nBita\nBlue\nBolofofos\nHello Kitty\nSonic\nMario Bros\nBuzz Lightyear\nWoody\nDinossauro com filhote\nHomem-Aranha\nHulk\nHomem de Ferro\nCapitão América\nBranca de Neve\nCinderela\nRapunzel\nAnna\nElsa\nA Bela e a Fera\nFada\nPapai Noel\nCoelho da Páscoa",
   tipos:"Shoppings\nEscolas e creches\nEventos corporativos\nEventos da prefeitura\nCasamentos\nChá revelação\nNatal\nPáscoa",
   faq:[{"p": "Quanto custa?", "r": "Depende dos personagens, da data e da cidade. Mande os detalhes pelo WhatsApp e a gente passa o valor."}, {"p": "Como garanto a minha data?", "r": "Com um sinal de 50% na contratação. O restante é pago no dia do evento, antes da apresentação. Tudo fica por escrito em contrato."}, {"p": "Quais são as formas de pagamento?", "r": "Pix, dinheiro, cartão de débito e cartão de crédito. No crédito dá para parcelar em até 10 vezes, com os juros da máquina."}, {"p": "Quais cidades vocês atendem?", "r": "Angra dos Reis, Paraty, Mangaratiba, Volta Redonda, Rio de Janeiro, Sorocaba e região. Fora de Angra há taxa de deslocamento, que depende da distância."}, {"p": "Em quais dias vocês trabalham?", "r": "Todos os dias da semana, incluindo feriados. Os dias livres estão na agenda aqui em cima."}, {"p": "E se eu desistir?", "r": "O sinal reserva a data só para você e não é devolvido em caso de desistência, respeitados os direitos previstos em lei. As condições completas ficam no contrato."}]
 };
@@ -38,6 +39,8 @@ function briefing(d){
   if(d.turmas&&!d.faq&&!d.turmas.some(x=>/mario/i.test(x.nome))){const i=d.turmas.findIndex(x=>x.nome==='Mickey e Minnie');d.turmas.splice(i<0?d.turmas.length:i+1,0,{img:'img/mario.webp',nome:'Mario Bros',desc:'Pronto para pular de alegria na festa.'})}
   // Bita: mesma regra do Mario; entra depois da Galinha Pintadinha
   if(d.turmas&&!d.faq&&!d.turmas.some(x=>/bita/i.test(x.nome))){const i=d.turmas.findIndex(x=>/galinha/i.test(x.nome));d.turmas.splice(i<0?d.turmas.length:i+1,0,{img:'img/bita.webp',nome:'Bita',desc:'Cartola, bigode e muita música na festa.'})}
+  // Bolofofos: mesma regra; entram depois do Bita
+  if(d.turmas&&!d.faq&&!d.turmas.some(x=>/bolofofo/i.test(x.nome))){const i=d.turmas.findIndex(x=>/bita/i.test(x.nome));d.turmas.splice(i<0?d.turmas.length:i+1,0,{img:'img/bolofofos.webp',nome:'Bolofofos',desc:'A gatinha e o polvo que as crianças cantam junto.'})}
   // recortes refeitos em 25/12: mesma turma, foto nova
   if(d.turmas)d.turmas.forEach(x=>{x.img=String(x.img||'').replace(/^img\/(azul|casal|esponja|gatinha|galinha|princesa-tranca|princesa-maca)\.webp$/,'img/$12.webp')});
   troca(d.quem,'img','img/quem.webp','img/quem2.webp');
