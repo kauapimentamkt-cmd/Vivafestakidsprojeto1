@@ -151,6 +151,7 @@ details.card summary h2{margin:0}details.card summary h2::after{content:" ›";c
 .mu audio{width:100%;height:44px;display:block;margin-top:4px}
 .up{position:relative}.up input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0;width:100%}.up:focus-within{outline:3px solid #7aa6d6;outline-offset:2px}.up.load{opacity:.6;pointer-events:none}
 .sw{display:flex;align-items:center;gap:14px;cursor:pointer}.sw div{flex:1}.sw b{font-weight:500}.sw small{display:block;color:var(--soft);font-size:14px;margin-top:2px}.sw input{appearance:none;-webkit-appearance:none;margin:0;width:50px;height:30px;border-radius:15px;background:#cfd8e3;position:relative;flex:none;cursor:pointer;transition:background .2s}.sw input::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}.sw input:checked{background:var(--ok)}.sw input:checked::after{transform:translateX(20px)}
+select[data-c]{display:block;width:100%;min-height:48px;margin-top:6px;padding:0 12px;border:1px solid #cfd6e0;border-radius:12px;background:#fff;color:inherit;font:inherit;font-size:16px}
 </style>
 </head>
 <body>
@@ -200,7 +201,7 @@ details.card summary h2{margin:0}details.card summary h2::after{content:" ›";c
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="supabase.js"></script>
-<script src="../turmas.js?v=a25eed1b"></script>
+<script src="../turmas.js?v=85b59a75"></script>
 <script>
 const SB='https://oobymwilxmlnrfnytezl.supabase.co',KEY='sb_publishable_YFuCHZzuT1sNTTC-Ap-juw_Hw0vPkuK',BUCKET='vfk';
 const sb=supabase.createClient(SB,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'vfk-painel'}});
@@ -341,9 +342,9 @@ function desenha(){const t=$('tela');document.querySelectorAll('nav.tabs button'
   ${M.length<MAXMUS?`<label class="b ${M.length?'ghost':''} up"><span>Adicionar músicas</span><input type="file" id="muF" accept=".mp3,.m4a,audio/mpeg,audio/mp4,audio/x-m4a" multiple></label><p class="meta" style="margin:10px 0 14px">Arquivos MP3 ou M4A, até ${MAXMB} MB cada. Dá para escolher várias de uma vez.</p>`:`<p class="meta">Limite de ${MAXMUS} músicas. Remova uma para adicionar outra.</p>`}
   ${M.length?`<div class="card"><label class="sw"><div><b>Começar sozinha</b><small>Começa no primeiro toque da pessoa na tela. Desligado, só toca se ela apertar o botão.</small></div><input type="checkbox" role="switch" id="muA" ${D.musica.auto!==false?'checked':''}></label></div>`:''}`}
  if(aba==='contatos'){const c=D.contato;t.innerHTML=`<h1 class="tit">Contatos</h1><p class="lead">Os botões de WhatsApp do site levam a esses números, com a mensagem do orçamento já pronta.</p>
-  ${c.pessoas.map((p,i)=>`<div class="card"><div class="num">WhatsApp ${i+1}</div>${campo('Nome',`contato.pessoas.${i}.nome`,p.nome,{max:40})}${campo('WhatsApp com DDD',`contato.pessoas.${i}.fone`,fone(p.fone),{tipo:'tel',max:20,dica:'Exemplo: (24) 99214-8745'})}
+  ${c.pessoas.map((p,i)=>`<div class="card"><div class="num">WhatsApp ${i+1}</div>${campo('Nome',`contato.pessoas.${i}.nome`,p.nome,{max:40})}${campo('WhatsApp com DDD',`contato.pessoas.${i}.fone`,fone(p.fone),{tipo:'tel',max:20,dica:'Exemplo: (24) 99214-8745'})}<label class="f">Atende qual cidade?<select data-c="contato.pessoas.${i}.cidade"><option value="Angra dos Reis">Angra dos Reis e região</option><option value="Sorocaba" ${p.cidade==='Sorocaba'?'selected':''}>Sorocaba e região</option></select></label>
   <div class="acts">${ic('up',i,'Subir',i===0)}${ic('down',i,'Descer',i===c.pessoas.length-1)}${ic('del',i,'Remover contato',c.pessoas.length<=1)}</div></div>`).join('')}
-  ${c.pessoas.length<3?'<button class="b ghost" id="addC" type="button" style="margin-bottom:14px">Adicionar WhatsApp</button>':''}
+  ${c.pessoas.length<6?'<button class="b ghost" id="addC" type="button" style="margin-bottom:14px">Adicionar WhatsApp</button>':''}
   <div class="card"><h2>Outros</h2>${campo('Frase da área de contato','contato.sub',c.sub,{area:1,rows:2,max:120})}${campo('Instagram','contato.instagram','@'+String(c.instagram||'').replace(/^@/,''),{max:40,dica:'O link do Instagram no rodapé do site.'})}</div>`}
  scrollTo(0,0);marca()}
 const fone=f=>{f=String(f||'').replace(/\D/g,'');if(f.length>11&&f.startsWith('55'))f=f.slice(2);return f.length>=10?`(${f.slice(0,2)}) ${f.slice(2,-4)}-${f.slice(-4)}`:f};
