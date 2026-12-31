@@ -46,7 +46,7 @@ function briefing(d){
   troca(d.quem,'img','img/quem.webp','img/quem2.webp');
   troca(d.contato,'sub',"Orçamentos pelo WhatsApp, em Angra dos Reis e região.","Orçamentos pelo WhatsApp, todos os dias. Fale direto com quem atende a sua cidade.");
   // Sorocaba (29/12): contato próprio, separado do de Angra; só entra enquanto ninguém publicou pelo painel
-  if(d.contato?.pessoas&&!d.faq&&!d.contato.pessoas.some(p=>p.cidade==='Sorocaba'))d.contato.pessoas.push({nome:'Equipe Sorocaba',fone:'15997914264',cidade:'Sorocaba'});
+  if(d.contato?.pessoas&&!d.faq&&!d.contato.pessoas.some(p=>p.cidade==='Sorocaba'))d.contato.pessoas.push({nome:'Silmaria',fone:'15997914264',cidade:'Sorocaba'});
   troca(d,'rodape',"Angra dos Reis e região","Viva a magia. Viva o momento. Viva Festa Kids.");
   const ev={'img/g4.webp':'img/ev-festa-azul.webp','img/g2.webp':'img/ev-hotel-azul.webp','img/g5.webp':'img/ev-loja-azul.webp'};
   if(d.onde)d.onde.forEach(o=>{o.img=String(o.img||'').replace(/^img\/ev-(festa|hotel|loja)(2|-cinza)?\.webp$/,'img/ev-$1-azul.webp')});
